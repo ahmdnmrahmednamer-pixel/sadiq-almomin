@@ -84,6 +84,9 @@ class _FullScreenStudioPlayerState extends State<FullScreenStudioPlayer>
     );
 
     _audioService.addListener(_onAudioUpdate);
+    // Load the download registry so an already downloaded recording is not
+    // shown as missing when this player opens first.
+    unawaited(_audioService.init());
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) unawaited(_audioService.containLegacyAdhkarPlayback());
     });
