@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../core/services/quran_english_source.dart';
+import '../../../core/services/on_demand_asset_reader.dart';
 
 class QuranEnglishScreen extends StatefulWidget {
   final int surah, ayah, ayahCount;
@@ -14,7 +15,7 @@ class _QuranEnglishScreenState extends State<QuranEnglishScreen> {
   bool _loading=true;
   String? _error;
   int _generation=0;
-  @override void initState(){super.initState();_ayah=widget.ayah;_source=widget.source??QuranEnglishSource();_load();}
+  @override void initState(){super.initState();_ayah=widget.ayah;_source=widget.source??QuranEnglishSource(readAsset: OnDemandAssetReader.instance.readString);_load();}
   Future<void> _load()async {
     final generation=++_generation;setState((){_loading=true;_verse=null;_error=null;});
     try{
