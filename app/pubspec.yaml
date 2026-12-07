@@ -76,7 +76,22 @@ flutter:
     - assets/data/juz.json
     - assets/data/quran_ayahs.json
     - assets/data/surahs/
-    - assets/audio/
+    # Only small, offline-critical sounds stay in the APK. Adhan and adhkar
+    # recordings are downloaded on demand and cached on the device.
+    - assets/audio/duaa_sharawi_post_prayer.mp3
+    - assets/audio/reminder_qiyam.mp3
+    - assets/audio/reminder_duha.mp3
+    - assets/audio/reminder_sunrise.mp3
+    - assets/audio/reminder_istighfar.mp3
+    - assets/audio/reminder_salawat.mp3
+    - assets/audio/takbeerat.mp3
+    - assets/audio/iqamah.mp3
+    - assets/audio/approaching_fajr.mp3
+    - assets/audio/approaching_dhuhr.mp3
+    - assets/audio/approaching_maghrib.mp3
+    - assets/audio/approaching_isha.mp3
+    - assets/audio/approaching_asr.mp3
+    - assets/audio/tasbih_click.mp3
     - assets/images/backgrounds/
     - assets/images/patterns/
     - assets/images/brand/
@@ -107,4 +122,3 @@ flutter:
     - family: AmiriQuran
       fonts:
         - asset: assets/fonts/AmiriQuran-Regular.ttf
-
