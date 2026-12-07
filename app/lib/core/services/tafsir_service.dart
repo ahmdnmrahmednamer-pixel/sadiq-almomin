@@ -1,5 +1,6 @@
 import 'quran_repository.dart';
 import 'bundled_tafsir_source.dart';
+import 'on_demand_asset_reader.dart';
 import 'verse_source_client.dart';
 import 'package:flutter/foundation.dart';
 
@@ -62,8 +63,8 @@ class TafsirService {
   static void setClientForTesting(AlQuranCloudTafsirClient? client) {
     _client = client ?? AlQuranCloudTafsirClient();
   }
-  static BundledTafsirSource _bundled=BundledTafsirSource();
-  @visibleForTesting static void setBundledSourceForTesting(BundledTafsirSource? source){_bundled=source??BundledTafsirSource();}
+  static BundledTafsirSource _bundled=BundledTafsirSource(readAsset: OnDemandAssetReader.instance.readString);
+  @visibleForTesting static void setBundledSourceForTesting(BundledTafsirSource? source){_bundled=source??BundledTafsirSource(readAsset: OnDemandAssetReader.instance.readString);}
   // Other imported editions remain in preparation until source boundaries are reviewed.
   static const _bundledEditions={'muyassar':'muyassar_witness','waseet':'azhar_spans_private','al_durrah':'durra_spans_private','saadi':'saadi_roots','jalalayn':'jalalayn_corrected','ibn_kathir':'ibn_kathir_pages','tabari':'tabari_roots','baghawi':'baghawi_roots','qurtubi':'qurtubi_printed'};
   static Future<List<BundledTafsirBookSection>> getBookSections(String editionId)async {
