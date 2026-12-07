@@ -20,6 +20,9 @@ class _StoryDetailScreenState extends State<StoryDetailScreen> {
   @override
   void initState() {
     super.initState();
+    // Load the download index: a story already on the device must not be shown
+    // as if it still needed downloading when this screen opens first.
+    StoriesService.instance.init();
     StoriesService.instance.setLastReadStory(widget.story.id);
   }
 
