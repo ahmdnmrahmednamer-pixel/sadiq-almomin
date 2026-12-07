@@ -34,6 +34,21 @@ enum AudioClarityPreset {
   }
 }
 
+/// Asset paths kept in the catalog for metadata but deliberately not shipped
+/// inside the APK. These recordings are downloaded on demand and cached on
+/// the device, so they still play offline once downloaded.
+const Set<String> downloadOnlyAudioAssets = <String>{
+  'assets/audio/adhan_makkah.mp3',
+  'assets/audio/adhan_madinah.mp3',
+  'assets/audio/adhan_aqsa.mp3',
+  'assets/audio/adhan_cairo_refaat.mp3',
+  'assets/audio/adhan_hussary.mp3',
+  'assets/audio/adhan_fajr.mp3',
+  'assets/audio/adhkar_evening_full.mp3',
+  'assets/audio/adhkar_morning_full.mp3',
+  'assets/audio/adhkar_sleep_full.mp3',
+};
+
 class IslamicAudioTrack {
   final String id;
   final String title;
@@ -82,4 +97,8 @@ class IslamicAudioTrack {
   });
 
   bool get isBundled => assetPath != null;
+
+  /// True only when the recording is actually packaged inside the APK.
+  bool get isShippedInApk =>
+      assetPath != null && !downloadOnlyAudioAssets.contains(assetPath);
 }
