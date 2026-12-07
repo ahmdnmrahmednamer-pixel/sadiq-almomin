@@ -2,7 +2,8 @@ name: Lint zero (temporary)
 
 on:
   push:
-    branches: [ 'chore/lint-setup' ]
+    branches: [ 'main' ]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -72,8 +73,6 @@ jobs:
         run: |
           git config user.name "instinct-build"
           git config user.email "instinct-build@users.noreply.github.com"
-          git rm -q --cached .github/workflows/lint-fix.yml
-          rm -f .github/workflows/lint-fix.yml
           git checkout -b chore/lint-zero-fixes
           git add -A
           git commit -m "chore(lint): clear the lint debt so flutter analyze is clean"
