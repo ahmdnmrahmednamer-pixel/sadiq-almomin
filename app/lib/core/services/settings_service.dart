@@ -4,6 +4,7 @@ import '../logging/app_logger.dart';
 import '../localization/app_localizations.dart';
 import '../notifications/prayer_notification_service.dart';
 import 'adhkar_service.dart';
+import 'tafsir_service.dart';
 import '../utils/serial_task_queue.dart';
 
 class ReciterInfo {
@@ -708,7 +709,12 @@ class SettingsService extends ChangeNotifier {
     _audioQualityPreset = _prefs?.getString('audio_quality_preset') ?? 'studio_hd';
     _defaultPlaybackSpeed = _prefs?.getDouble('default_playback_speed') ?? 1.0;
     _ayahRepeatCount = (_prefs?.getInt('ayah_repeat_count') ?? 1).clamp(1, 10);
-    _defaultTafsirEdition = _prefs?.getString('default_tafsir_edition') ?? 'muyassar';
+    final storedTafsirEdition = _prefs?.getString('default_tafsir_edition');
+    _defaultTafsirEdition = TafsirService.availableEditions.any(
+      (edition) => edition.id == storedTafsirEdition,
+    )
+        ? storedTafsirEdition!
+        : 'muyassar';
     _fiqhMadhhab = _prefs?.getString('fiqh_madhhab') ?? 'shafii_egypt';
     _autoSilentDuringPrayer = _prefs?.getBool('auto_silent_prayer') ?? false;
     _sunanRawatibReminderEnabled = _prefs?.getBool('sunan_rawatib_reminder') ?? true;
