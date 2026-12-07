@@ -428,6 +428,11 @@ void _verifyFooterAndHeaderContainment(
   }
 }
 
+RenderParagraph _paragraphOf(WidgetTester tester, Finder textFinder) =>
+    tester.renderObject<RenderParagraph>(
+      find.descendant(of: textFinder, matching: find.byType(RichText)),
+    );
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -1024,7 +1029,7 @@ void main() {
                 if (scrollableState.position.pixels > initialPixels + 20.0 &&
                     ayahTextFinder.evaluate().isNotEmpty) {
                   final ayahPara =
-                      tester.renderObject<RenderParagraph>(ayahTextFinder);
+                      _paragraphOf(tester, ayahTextFinder);
                   final ayahLines = extractGlobalLineBands(ayahPara);
                   final visibleAyahLines =
                       countCompleteLinesInClip(ayahPara, listClipRect);
@@ -1046,7 +1051,7 @@ void main() {
                     '[${sc.label}] Real pointer drag must scroll past dropdowns to Ayah text',
               );
               final ayahPara =
-                  tester.renderObject<RenderParagraph>(ayahTextFinder);
+                  _paragraphOf(tester, ayahTextFinder);
               final ayahAllBands = extractGlobalLineBands(ayahPara);
               final visibleAyahLines =
                   countCompleteLinesInClip(ayahPara, listClipRect);
@@ -1074,7 +1079,7 @@ void main() {
               for (int step = 0; step < 40; step++) {
                 if (tafsirTextFinder.evaluate().isNotEmpty) {
                   final tafsirPara =
-                      tester.renderObject<RenderParagraph>(tafsirTextFinder);
+                      _paragraphOf(tester, tafsirTextFinder);
                   visibleTafsirLines =
                       countCompleteLinesInClip(tafsirPara, listClipRect);
                   final tafsirTop = tester.getRect(tafsirTextFinder).top;
@@ -1099,7 +1104,7 @@ void main() {
                     '[${sc.label}] Real pointer drag must advance further into Tafsir exegesis text',
               );
               final tafsirPara =
-                  tester.renderObject<RenderParagraph>(tafsirTextFinder);
+                  _paragraphOf(tester, tafsirTextFinder);
               final tafsirAllBands = extractGlobalLineBands(tafsirPara);
               visibleTafsirLines =
                   countCompleteLinesInClip(tafsirPara, listClipRect);
@@ -1131,8 +1136,20 @@ void main() {
                 await tester.drag(listFinder, const Offset(0, -90));
                 await tester.pump();
               }
-              final finalTafsirPara =
-                  tester.renderObject<RenderParagraph>(tafsirTextFinder);
+              // The sheet renders one span per source page, so the end of the
+              // exegesis is the last span paragraph, not the first one.
+              final finalTafsirFinder = find
+                  .descendant(
+                    of: find.byWidgetPredicate(
+                      (w) =>
+                          w is Semantics &&
+                          (w.properties.label?.startsWith('شرح التفسير:') ??
+                              false),
+                    ),
+                    matching: find.byType(Text),
+                  )
+                  .last;
+              final finalTafsirPara = _paragraphOf(tester, finalTafsirFinder);
               final finalBands = extractGlobalLineBands(finalTafsirPara);
               expect(finalBands, isNotEmpty);
               final lastBand = finalBands.last;
