@@ -2,6 +2,7 @@ import '../../adhkar/adhkar_audio_screen.dart';
 import '../../../core/services/settings_service.dart';
 import 'package:flutter/material.dart';
 import '../../../core/services/islamic_audio_service.dart';
+import '../../../core/services/downloaded_adhan_sound_store.dart';
 import '../../../core/notifications/prayer_notification_service.dart';
 import '../../../core/theme/app_theme.dart';
 
@@ -35,6 +36,10 @@ class _IslamicAudioPlayerSheetState extends State<IslamicAudioPlayerSheet> {
   void initState() {
     super.initState();
     _selectedType = widget.initialFilter;
+    // Load the download registry: without this scan, an already downloaded
+    // recording looks missing in this sheet until another screen initializes
+    // the service.
+    _audioService.init();
     _audioService.addListener(_onServiceUpdate);
     _notifService.addListener(_onServiceUpdate);
   }
@@ -199,7 +204,18 @@ class _IslamicAudioPlayerSheetState extends State<IslamicAudioPlayerSheet> {
                   final track = filteredTracks[idx];
                   final isCurrent = currentTrack?.id == track.id;
                   final isCurrentlyPlaying = isCurrent && isPlaying;
-                  final isDefaultAdhan = _notifService.selectedAdhanVoice == track.rawNotificationSound;
+                  // A downloaded (pinned) recording is assigned by its own ID.
+                  // Bundled voices keep their raw notification sound key.
+                  final assignableId = track.rawNotificationSound ??
+                      (DownloadedAdhanSoundStore.isPinnedAdhanTrack(track)
+                          ? track.id
+                          : null);
+                  final assignReason = assignableId == null
+                      ? null
+                      : PrayerNotificationService
+                          .adhanAssignmentUnavailableReason(assignableId);
+                  final isDefaultAdhan = assignableId != null &&
+                      _notifService.selectedAdhanVoice == assignableId;
 
                   return Container(
                     padding: const EdgeInsets.all(14),
@@ -336,11 +352,14 @@ class _IslamicAudioPlayerSheetState extends State<IslamicAudioPlayerSheet> {
                                               constraints: const BoxConstraints(),
                                               onPressed: () async {
                                                 final ok = await _audioService.downloadTrack(track.id);
-                                                if (ok && context.mounted) {
-                                                  ScaffoldMessenger.of(context).showSnackBar(
-                                                    SnackBar(content: Text('تم تنزيل ${track.title} بنجاح للاستماع دون إنترنت')),
-                                                  );
-                                                }
+                                                if (!context.mounted) return;
+                                                ScaffoldMessenger.of(context).showSnackBar(
+                                                  SnackBar(
+                                                    content: Text(ok
+                                                        ? 'تم تنزيل ${track.title} بنجاح للاستماع دون إنترنت'
+                                                        : 'تعذر تنزيل ${track.title}. تحقق من اتصالك بالإنترنت ثم أعد المحاولة.'),
+                                                  ),
+                                                );
                                               },
                                             ),
                                           ],
@@ -417,7 +436,7 @@ class _IslamicAudioPlayerSheetState extends State<IslamicAudioPlayerSheet> {
                         ],
 
                         // Footer Buttons: Default Adhan Setter
-                        if (track.rawNotificationSound != null) ...[
+                        if (assignableId != null) ...[
                           const SizedBox(height: 10),
                           Wrap(
                             alignment: WrapAlignment.end,
@@ -446,20 +465,42 @@ class _IslamicAudioPlayerSheetState extends State<IslamicAudioPlayerSheet> {
                                     ],
                                   ),
                                 )
+                              else if (assignReason != null)
+                                Text(
+                                  assignReason,
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w600,
+                                    color: isDark
+                                        ? Colors.white60
+                                        : AppColors.mutedText,
+                                  ),
+                                )
                               else
                                 InkWell(
                                   borderRadius: BorderRadius.circular(10),
                                   onTap: () async {
-                                    await _notifService.setSelectedAdhanVoice(track.rawNotificationSound!);
-                                    if (context.mounted) {
+                                    try {
+                                      await _notifService
+                                          .setSelectedAdhanVoice(assignableId!);
+                                    } catch (_) {
+                                      if (!context.mounted) return;
                                       ScaffoldMessenger.of(context).showSnackBar(
-                                        SnackBar(
-                                          content: Text('تم اعتماد "${track.title}" كنغمة التنبيه للصلوات 🕌'),
-                                          backgroundColor: AppColors.primaryGreen,
-                                          duration: const Duration(seconds: 2),
+                                        const SnackBar(
+                                          content: Text(
+                                              'تعذر تعيين هذا التسجيل كأذان للتنبيه. أعد تحميل التسجيل أو اختر صوتاً مرفقاً ثم حاول مرة أخرى.'),
                                         ),
                                       );
+                                      return;
                                     }
+                                    if (!context.mounted) return;
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      SnackBar(
+                                        content: Text('تم اعتماد "${track.title}" كنغمة التنبيه للصلوات 🕌'),
+                                        backgroundColor: AppColors.primaryGreen,
+                                        duration: const Duration(seconds: 2),
+                                      ),
+                                    );
                                   },
                                   child: Container(
                                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),

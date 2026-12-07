@@ -381,7 +381,16 @@ class _PrayerMuezzinPickerSheetState extends State<_PrayerMuezzinPickerSheet>
   }
 
   Future<void> _assign(IslamicAudioTrack track) async {
-    if (_closing || (!widget.isIqamah && PrayerNotificationService.adhanAssignmentUnavailableReason(track.id) != null) || IslamicAudioService.unavailableRecordingReason(track.id) != null) return;
+    if (_closing) return;
+    final unavailable = IslamicAudioService.unavailableRecordingReason(track.id) ??
+        (widget.isIqamah
+            ? null
+            : PrayerNotificationService.adhanAssignmentUnavailableReason(track.id));
+    if (unavailable != null) {
+      // Never leave the tap without an answer: say why it cannot be assigned.
+      setState(() => _previewError = unavailable);
+      return;
+    }
     setState(() => _closing = true);
     try {
       await _stopPreview();
