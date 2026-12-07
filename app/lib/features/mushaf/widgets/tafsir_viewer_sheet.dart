@@ -609,41 +609,52 @@ class _TafsirViewerSheetState extends State<TafsirViewerSheet> {
         children: [
           Expanded(
             flex: 3,
-            child: AppDropdownField<String>(
-              label: 'التفسير',
-              value: _selectedEditionId,
-              dense: true,
-              prefixIcon: Icons.auto_stories_rounded,
-              options: TafsirService.availableEditions
-                  .map((ed) => AppDropdownOption<String>(
-                        value: ed.id,
-                        label: ed.nameAr,
-                      ))
-                  .toList(),
-              onChanged: (val) {
-                setState(() => _selectedEditionId = val);
-                _loadTafsir();
-              },
+            child: MergeSemantics(
+              child: Semantics(
+                label:
+                    'التفسير، الاختيار الحالي: ${TafsirService.getEdition(_selectedEditionId).nameAr}',
+                child: AppDropdownField<String>(
+                  label: 'التفسير',
+                  value: _selectedEditionId,
+                  dense: true,
+                  prefixIcon: Icons.auto_stories_rounded,
+                  options: TafsirService.availableEditions
+                      .map((ed) => AppDropdownOption<String>(
+                            value: ed.id,
+                            label: ed.nameAr,
+                          ))
+                      .toList(),
+                  onChanged: (val) {
+                    setState(() => _selectedEditionId = val);
+                    _loadTafsir();
+                  },
+                ),
+              ),
             ),
           ),
           const SizedBox(width: 10),
           Expanded(
             flex: 2,
-            child: AppDropdownField<int>(
-              label: 'رقم الآية',
-              value: _currentAyahNumber,
-              dense: true,
-              options: List.generate(
-                widget.surah.ayahCount,
-                (idx) => AppDropdownOption<int>(
-                  value: idx + 1,
-                  label: 'آية ${idx + 1}',
+            child: MergeSemantics(
+              child: Semantics(
+                label: 'رقم الآية، الاختيار الحالي: آية $_currentAyahNumber',
+                child: AppDropdownField<int>(
+                  label: 'رقم الآية',
+                  value: _currentAyahNumber,
+                  dense: true,
+                  options: List.generate(
+                    widget.surah.ayahCount,
+                    (idx) => AppDropdownOption<int>(
+                      value: idx + 1,
+                      label: 'آية ${idx + 1}',
+                    ),
+                  ),
+                  onChanged: (val) {
+                    setState(() => _currentAyahNumber = val);
+                    _loadTafsir();
+                  },
                 ),
               ),
-              onChanged: (val) {
-                setState(() => _currentAyahNumber = val);
-                _loadTafsir();
-              },
             ),
           ),
         ],
