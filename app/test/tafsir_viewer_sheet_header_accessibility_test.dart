@@ -764,11 +764,13 @@ void main() {
           await _openTafsirSheet(tester);
 
           // Scroll ListView so tafsir body text is built inside the viewport
-          final tafsirSemanticsFinder = find.byWidgetPredicate(
-            (w) =>
-                w is Semantics &&
-                (w.properties.label?.startsWith('شرح التفسير:') ?? false),
-          );
+          final tafsirSemanticsFinder = find
+              .byWidgetPredicate(
+                (w) =>
+                    w is Semantics &&
+                    (w.properties.label?.startsWith('شرح التفسير:') ?? false),
+              )
+              .first;
           await _scrollListTargetIntoActualClip(
             tester,
             tafsirSemanticsFinder,
