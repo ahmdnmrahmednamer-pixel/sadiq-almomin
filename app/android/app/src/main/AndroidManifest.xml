@@ -19,6 +19,10 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
 
     <queries>
+        <!-- The downloaded-adhan handoff verifies the system sound reader before
+             granting it read access; package visibility filtering otherwise hides
+             com.android.systemui from PackageManager on Android 11+. -->
+        <package android:name="com.android.systemui" />
         <intent>
             <action android:name="android.speech.RecognitionService" />
         </intent>
