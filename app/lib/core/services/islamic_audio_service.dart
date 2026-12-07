@@ -471,7 +471,7 @@ class IslamicAudioService extends ChangeNotifier {
   /// Downloads all remote Adhan tracks for 100% offline playback
   Future<void> downloadAllAdhanTracks({void Function(int completed, int total)? onProgress}) async {
     final adhanList = _catalog
-        .where((t) => t.type == IslamicAudioType.adhan && t.assetPath == null && !isDownloaded(t.id))
+        .where((t) => t.type == IslamicAudioType.adhan && !t.isShippedInApk && !isDownloaded(t.id))
         .toList();
     int count = 0;
     for (final track in adhanList) {
@@ -930,7 +930,7 @@ class IslamicAudioService extends ChangeNotifier {
         if (success) {
           await _player.setSpeed(_playbackSpeed);
           if (!isCurrent()) return;
-        } else if (track.assetPath != null) {
+        } else if (track.isShippedInApk) {
           // A false result may mean a failed physical stop, not a network
           // error. Reconfirm silence before any bundled fallback.
           focusToken =
@@ -950,7 +950,7 @@ class IslamicAudioService extends ChangeNotifier {
         }
       }
       // 3. Local bundled 44.1kHz Stereo asset
-      else if (track.assetPath != null) {
+      else if (track.isShippedInApk) {
         if (!kIsWeb && File(track.assetPath!).existsSync()) {
           await _player.setFilePath(track.assetPath!);
         } else {
