@@ -327,7 +327,7 @@ class IslamicAudioService extends ChangeNotifier {
   @visibleForTesting
   Future<void> scanDownloadsForTesting(Directory dir) => _scanStorageDirectory(dir);
 
-  Future<void> _scanStorageDirectory(Directory dir) async {
+  Future<void> _scanStorageDirectory(Directory dir, {int attempt = 0}) async {
     final generation = ++_storageGeneration;
     final paths = <String, String>{};
     final sizes = <String, int>{};
@@ -377,8 +377,12 @@ class IslamicAudioService extends ChangeNotifier {
         }
       }
     }
-    // A concurrent download/deletion or newer scan owns the current state.
-    if (generation != _storageGeneration) return;
+    // A concurrent download or deletion changed storage while this scan was
+    // running, so this result is stale. Scan again instead of dropping it: an
+    // empty index makes already downloaded files look missing to the players.
+    if (generation != _storageGeneration && attempt < 3) {
+      return _scanStorageDirectory(dir, attempt: attempt + 1);
+    }
     _downloadedLocalPaths..clear()..addAll(paths);
     _downloadedFileSizes..clear()..addAll(sizes);
     _retiredRecordingPaths..clear()..addAll(retiredPaths);
