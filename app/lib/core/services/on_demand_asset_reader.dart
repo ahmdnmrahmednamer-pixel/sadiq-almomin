@@ -110,25 +110,3 @@ class OnDemandAssetReader {
     return file.readAsString();
   }
 }
-  Future<String> _downloadAndRead(String assetPath) async {
-    final directory = await _cacheDirectory();
-    if (!directory.existsSync()) {
-      directory.createSync(recursive: true);
-    }
-    final file = File('${directory.path}/${assetPath.replaceAll('/', '__')}');
-    if (!file.existsSync() || file.lengthSync() == 0) {
-      final url = 'https://raw.githubusercontent.com/$repository/'
-          '$sourceRevision/app/$assetPath';
-      final response = await _dio.get<List<int>>(
-        url,
-        options: Options(responseType: ResponseType.bytes),
-      );
-      final bytes = response.data;
-      if (bytes == null || bytes.isEmpty) {
-        throw StateError('Empty download for $assetPath');
-      }
-      await file.writeAsBytes(bytes, flush: true);
-    }
-    return file.readAsString();
-  }
-}
