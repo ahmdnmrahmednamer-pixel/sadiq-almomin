@@ -36,6 +36,10 @@ class _IslamicAudioPlayerSheetState extends State<IslamicAudioPlayerSheet> {
   void initState() {
     super.initState();
     _selectedType = widget.initialFilter;
+    // Load the download registry: without this scan, an already downloaded
+    // recording looks missing in this sheet until another screen initializes
+    // the service.
+    _audioService.init();
     _audioService.addListener(_onServiceUpdate);
     _notifService.addListener(_onServiceUpdate);
   }
