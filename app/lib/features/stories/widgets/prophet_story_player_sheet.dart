@@ -55,6 +55,9 @@ class _ProphetStoryPlayerSheetState extends State<ProphetStoryPlayerSheet> {
   }
 
   Future<void> _initAudio() async {
+    // Load the download index before the first play attempt, so a downloaded
+    // story plays from the device instead of streaming again.
+    await StoriesService.instance.init();
     _playerStateSub = _player.playerStateStream.listen((state) {
       if (!mounted) return;
       setState(() {
