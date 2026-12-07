@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
@@ -43,6 +44,72 @@ class OnDemandAssetReader {
     }
   }
 
+  Future<String> _downloadAndRead(String assetPath) async {
+    final directory = await _cacheDirectory();
+    if (!directory.existsSync()) {
+      directory.createSync(recursive: true);
+    }
+    final file = File('${directory.path}/${assetPath.replaceAll('/', '__')}');
+    final cached = await _readVerified(file);
+    if (cached != null) return cached;
+    return _fetchAndStore(assetPath, file);
+  }
+
+  /// A cache entry counts as complete only while it still holds the byte count
+  /// recorded when it was written. An entry left half written by an interrupted
+  /// download is discarded and fetched again, never served as the whole asset.
+  Future<String?> _readVerified(File file) async {
+    if (!file.existsSync()) return null;
+    final marker = File('${file.path}.length');
+    final recorded = marker.existsSync()
+        ? int.tryParse((await marker.readAsString()).trim())
+        : null;
+    final size = file.lengthSync();
+    if (size == 0 || (recorded != null && recorded != size)) {
+      return _discard(file, marker);
+    }
+    try {
+      final text = await file.readAsString();
+      if (recorded == null && file.path.endsWith('.json')) jsonDecode(text);
+      return text;
+    } on Object {
+      return _discard(file, marker);
+    }
+  }
+
+  Future<String?> _discard(File file, File marker) async {
+    for (final stale in [file, marker, File('${file.path}.part')]) {
+      try {
+        if (stale.existsSync()) stale.deleteSync();
+      } on FileSystemException {
+        // The next write replaces it anyway.
+      }
+    }
+    return null;
+  }
+
+  Future<String> _fetchAndStore(String assetPath, File file) async {
+    final url = 'https://raw.githubusercontent.com/$repository/'
+        '$sourceRevision/app/$assetPath';
+    final response = await _dio.get<List<int>>(
+      url,
+      options: Options(responseType: ResponseType.bytes),
+    );
+    final bytes = response.data;
+    if (bytes == null || bytes.isEmpty) {
+      throw StateError('Empty download for $assetPath');
+    }
+    final temporary = File('${file.path}.part');
+    if (temporary.existsSync()) temporary.deleteSync();
+    await temporary.writeAsBytes(bytes, flush: true);
+    // The rename is atomic, so the published name never points at a partial
+    // write; the length marker records what a complete entry must measure.
+    temporary.renameSync(file.path);
+    await File('${file.path}.length')
+        .writeAsString('${bytes.length}', flush: true);
+    return file.readAsString();
+  }
+}
   Future<String> _downloadAndRead(String assetPath) async {
     final directory = await _cacheDirectory();
     if (!directory.existsSync()) {
