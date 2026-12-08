@@ -41,7 +41,7 @@ call flutter pub get
 
 echo.
 echo 🔨 بناء حزمة Production Release الموحدة المخففة (ARM64 + ARMv7 فائقة الصغر ~29MB)...
-call flutter build apk --release --target-platform android-arm,android-arm64 --android-skip-build-dependency-validation
+call flutter build apk --release --flavor prod --target-platform android-arm,android-arm64 --android-skip-build-dependency-validation
 if errorlevel 1 (
     echo ❌ حدث خطأ أثناء تجميع الـ Release APK.
     subst X: /D > nul 2>&1
@@ -55,10 +55,10 @@ del /q "%~dp0*v1.1.0*.apk" 2>nul
 del /q "%~dp0*v1.2.0*.apk" 2>nul
 del /q "%~dp0app-*.apk" 2>nul
 
-if exist "build\app\outputs\flutter-apk\app-release.apk" (
-    copy /y "build\app\outputs\flutter-apk\app-release.apk" "%~dp0صديق_المؤمن_Latest.apk" > nul
+if exist "build\app\outputs\flutter-apk\app-prod-release.apk" (
+    copy /y "build\app\outputs\flutter-apk\app-prod-release.apk" "%~dp0صديق_المؤمن_Latest.apk" > nul
 ) else (
-    copy /y "build\app\outputs\flutter-apk\app-arm64-v8a-release.apk" "%~dp0صديق_المؤمن_Latest.apk" > nul
+    copy /y "build\app\outputs\flutter-apk\app-prod-arm64-v8a-release.apk" "%~dp0صديق_المؤمن_Latest.apk" > nul
 )
 
 subst X: /D > nul 2>&1
@@ -71,4 +71,3 @@ echo    %~dp0صديق_المؤمن_Latest.apk
 echo 💡 تم تنظيف وحذف كافة الإصدارات القديمة لضمان عدم تثبيت أي نسخة سابقة.
 echo ======================================================================
 pause
-

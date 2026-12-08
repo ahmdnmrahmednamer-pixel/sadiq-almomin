@@ -127,11 +127,11 @@ def main():
 
     # 5. Build APK
     print("\n🔨 جاري تجميع وبناء ملف APK (النسخة التجريبية الأولى)...")
-    build_cmd = [flutter_bin, "build", "apk", "--debug"]
+    build_cmd = [flutter_bin, "build", "apk", "--debug", "--flavor", "prod"]
     res_build = subprocess.run(build_cmd, cwd=APP_DIR)
     
     if res_build.returncode == 0:
-        apk_output = os.path.join(APP_DIR, "build", "app", "outputs", "flutter-apk", "app-debug.apk")
+        apk_output = os.path.join(APP_DIR, "build", "app", "outputs", "flutter-apk", "app-prod-debug.apk")
         print("\n" + "=" * 70)
         print(f"🎉 تم بناء أول نسخة APK بنجاح!")
         print(f"📍 مسار الملف: {apk_output}")
