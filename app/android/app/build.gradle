@@ -61,10 +61,10 @@ android {
         prod {
             dimension "distribution"
         }
-        testv {
+        preview {
             dimension "distribution"
-            applicationIdSuffix ".testv"
-            versionNameSuffix "-testv"
+            applicationIdSuffix ".preview"
+            versionNameSuffix "-preview"
         }
     }
 
