@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../core/services/audio_download_service.dart';
-import '../../core/services/islamic_audio_service.dart';
+import '../../core/services/downloads_library.dart';
 import '../../core/services/settings_service.dart';
-import '../../core/services/stories_service.dart';
 import '../../core/theme/app_theme.dart';
 
 /// Downloads tab: a single spoken summary followed by four destinations,
@@ -14,7 +12,12 @@ import '../../core/theme/app_theme.dart';
 /// Every destination is a plain button with an explicit label and count so a
 /// screen reader announces what the page holds before the user opens it.
 class DownloadsHubScreen extends StatelessWidget {
-  const DownloadsHubScreen({super.key});
+  const DownloadsHubScreen({super.key, this.library});
+
+  /// مصدر البيانات الواحد؛ قابل للاستبدال في الاختبارات.
+  final DownloadsLibrary? library;
+
+  DownloadsLibrary get _library => library ?? DownloadsLibrary.instance;
 
   @override
   Widget build(BuildContext context) {
@@ -35,33 +38,20 @@ class DownloadsHubScreen extends StatelessWidget {
           centerTitle: true,
         ),
         body: AnimatedBuilder(
-          animation: Listenable.merge([
-            AudioDownloadService.instance,
-            StoriesService.instance,
-            IslamicAudioService.instance,
-          ]),
+          animation: _library.source,
           builder: (context, _) {
-            final quranDownloads =
-                AudioDownloadService.instance.getDownloadedSurahsList();
-            final storyDownloads = StoriesService.instance.getDownloadedStories();
-            final tracks = IslamicAudioService.instance.getDownloadedTracks();
-            final adhanCount =
-                tracks.where((t) => t.type == IslamicAudioType.adhan).length;
-            final adhkarCount =
-                tracks.where((t) => t.type != IslamicAudioType.adhan).length;
-            final totalBytes = AudioDownloadService.instance
-                    .totalStorageUsedBytes +
-                StoriesService.instance.totalDownloadedStoriesBytes +
-                IslamicAudioService.instance.totalDownloadedBytes;
+            final quranDownloads = _library.quranSurahs;
+            final storyDownloads = _library.stories;
+            final adhanCount = _library.adhanTracks.length;
+            final adhkarCount = _library.adhkarTracks.length;
+            final totalBytes = _library.totalBytes;
 
             return ListView(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
               children: [
                 _SummaryCard(
                   totalBytes: totalBytes,
-                  totalFiles: quranDownloads.length +
-                      storyDownloads.length +
-                      tracks.length,
+                  totalFiles: _library.totalFiles,
                   isDark: isDark,
                 ),
                 const SizedBox(height: 18),
