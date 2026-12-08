@@ -56,7 +56,7 @@ void main() {
       PrayerService.instance.stopLiveTicker();
     });
 
-    testWidgets('AppNavigationDrawer search filter narrows navigation options', (tester) async {
+    testWidgets('AppNavigationDrawer keeps four entries and drops search and chips', (tester) async {
       tester.view.physicalSize = const Size(1080, 2400);
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.resetPhysicalSize);
@@ -71,62 +71,23 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-
-      final scaffoldState = tester.state<ScaffoldState>(find.byType(Scaffold));
-      scaffoldState.openDrawer();
+      tester.state<ScaffoldState>(find.byType(Scaffold)).openDrawer();
       await tester.pumpAndSettle();
 
-      // Verify search input field exists
-      expect(find.byType(TextField), findsOneWidget);
-      expect(find.text('ابحث عن أي قسم أو خدمة في التطبيق...'), findsOneWidget);
-
-      // Enter search query "تفسير"
-      await tester.enterText(find.byType(TextField), 'تفسير');
-      await tester.pumpAndSettle();
-
-      // Verify matching results appear
-      expect(find.textContaining('تفسير'), findsWidgets);
-
-      // Clear search
-      await tester.tap(find.byIcon(Icons.clear));
-      await tester.pumpAndSettle();
-
-      // All sections are back
-      expect(find.text('المصحف الشريف وتلاوة الآيات'), findsOneWidget);
-    });
-
-    testWidgets('AppNavigationDrawer category filter chips filter by section', (tester) async {
-      tester.view.physicalSize = const Size(1080, 2400);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
-
-      await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(
-            drawer: AppNavigationDrawer(),
-            body: Center(child: Text('الرئيسية')),
-          ),
-        ),
-      );
-      await tester.pumpAndSettle();
-
-      final scaffoldState = tester.state<ScaffoldState>(find.byType(Scaffold));
-      scaffoldState.openDrawer();
-      await tester.pumpAndSettle();
-
-      // Find 'القرآن' choice chip which is adjacent to 'الكل'
-      final quranChip = find.widgetWithText(ChoiceChip, 'القرآن');
-      expect(quranChip, findsOneWidget);
-
-      await tester.tap(quranChip);
-      await tester.pumpAndSettle();
-
-      // Verify Quran tile exists
-      expect(find.text('المصحف الشريف وتلاوة الآيات'), findsOneWidget);
-
-      // Verify Prayer tile is filtered out
-      expect(find.text('أصوات الأذان والمؤذنون الـ 7'), findsNothing);
+      // The 26-entry catalogue lives in the tabs now, so the menu needs no
+      // live search field and no category chips.
+      expect(find.byType(TextField), findsNothing);
+      expect(find.byType(ChoiceChip), findsNothing);
+      expect(find.text('مزيد من الاختيارات'), findsOneWidget);
+      for (final label in const [
+        'الإعدادات',
+        'عن التطبيق',
+        'عن المطور',
+        'تواصل مع المطور',
+      ]) {
+        expect(find.text(label), findsOneWidget);
+      }
+      expect(find.text('المصحف الشريف وتلاوة الآيات'), findsNothing);
     });
   });
 }
