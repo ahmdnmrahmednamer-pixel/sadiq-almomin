@@ -3,6 +3,7 @@ import '../../core/models/prophet_story.dart';
 import '../../core/services/audio_download_service.dart';
 import '../../core/services/islamic_audio_service.dart';
 import '../../core/services/downloaded_adhan_assignments.dart';
+import '../../core/services/downloads_library.dart';
 import '../../core/services/settings_service.dart';
 import '../../core/services/stories_service.dart';
 import '../../core/theme/app_theme.dart';
@@ -26,6 +27,7 @@ class DownloadsManagerScreen extends StatefulWidget {
     this.initialFilter = DownloadFilterType.all,
     this.adhanOnly = false,
     this.showFilterChips = true,
+    this.library,
   });
 
   /// Preset category when the screen is opened from a downloads tab section.
@@ -37,20 +39,23 @@ class DownloadsManagerScreen extends StatefulWidget {
   /// Hidden when a section screen already decided the category.
   final bool showFilterChips;
 
+  /// مصدر البيانات الواحد؛ قابل للاستبدال في الاختبارات.
+  final DownloadsLibrary? library;
+
   @override
   State<DownloadsManagerScreen> createState() => _DownloadsManagerScreenState();
 }
 
 class _DownloadsManagerScreenState extends State<DownloadsManagerScreen> {
   late DownloadFilterType _activeFilter;
+  late final DownloadsLibrary _library;
 
   @override
   void initState() {
     super.initState();
     _activeFilter = widget.initialFilter;
-    AudioDownloadService.instance.init();
-    StoriesService.instance.init();
-    IslamicAudioService.instance.init();
+    _library = widget.library ?? DownloadsLibrary.instance;
+    _library.init();
   }
 
   Future<void> _confirmDeleteAdhkar(IslamicAudioTrack track) async {
@@ -290,23 +295,15 @@ class _DownloadsManagerScreenState extends State<DownloadsManagerScreen> {
           centerTitle: true,
         ),
         body: AnimatedBuilder(
-          animation: Listenable.merge([
-            AudioDownloadService.instance,
-            StoriesService.instance,
-            IslamicAudioService.instance,
-          ]),
+          animation: _library.source,
           builder: (context, _) {
-            final quranDownloads = AudioDownloadService.instance.getDownloadedSurahsList();
-            final storyDownloads = StoriesService.instance.getDownloadedStories();
-            final adhkarDownloads = IslamicAudioService.instance
-                .getDownloadedTracks()
+            final quranDownloads = _library.quranSurahs;
+            final storyDownloads = _library.stories;
+            final adhkarDownloads = _library.tracks
                 .where((t) => !widget.adhanOnly || t.type == IslamicAudioType.adhan)
                 .toList();
 
-            final totalQuranBytes = AudioDownloadService.instance.totalStorageUsedBytes;
-            final totalStoryBytes = StoriesService.instance.totalDownloadedStoriesBytes;
-            final totalAdhkarBytes = IslamicAudioService.instance.totalDownloadedBytes;
-            final combinedBytes = totalQuranBytes + totalStoryBytes + totalAdhkarBytes;
+            final combinedBytes = _library.totalBytes;
             final formattedCombined = _formatTotalBytes(combinedBytes);
             final retiredRecordingCount = IslamicAudioService.instance.retiredRecordingCount;
             final unavailableRecordingCount = IslamicAudioService.instance.unavailableRecordingCount;
