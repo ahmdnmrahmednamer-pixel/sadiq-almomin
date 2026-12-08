@@ -136,7 +136,7 @@ void main() {
   });
 
   group('Repair 1: Full-Page Navigation & Accessibility Focus Isolation', () {
-    test('All feature/detail routes are root-isolated outside ShellRoute; ShellRoute retains only 5 hubs + alias', () {
+    test('All feature/detail routes are root-isolated outside ShellRoute; ShellRoute retains only 6 hubs + alias', () {
       final topLevelRoutes = appRouter.configuration.routes;
       final shellRoutes = topLevelRoutes.whereType<ShellRoute>().toList();
       expect(shellRoutes.length, equals(1), reason: 'Exactly one ShellRoute should host the hub tabs');
@@ -149,9 +149,9 @@ void main() {
       expect(
         shellChildPaths,
         equals(kHubShellRoutePaths),
-        reason: 'ShellRoute must contain ONLY the 5 top-level hubs plus /quran-hub alias',
+        reason: 'ShellRoute must contain ONLY the 6 top-level hubs plus /quran-hub alias',
       );
-      expect(shellChildPaths.length, equals(6));
+      expect(shellChildPaths.length, equals(7));
 
       final topLevelGoRoutes = topLevelRoutes.whereType<GoRoute>().toList();
       final standalonePaths = {'/momen-duaa', '/duaa', '/onboarding', '/adhan-control', '/scholars-audio'};
