@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   build:
-    if: ${{ github.event_name == 'workflow_dispatch' || !startsWith(github.event.head_commit.message, 'apk:') }}
+    if: ${{ github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, 'variant:') }}
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -28,12 +28,12 @@ jobs:
           cache: true
       - name: Install dependencies
         run: flutter pub get
-      - name: Build the test variant
-        run: flutter build apk --release --flavor testv --target-platform android-arm64
+      - name: Build the preview variant
+        run: flutter build apk --release --flavor preview --target-platform android-arm64
       - name: Publish the APK in parts
         run: |
           set -euo pipefail
-          APK=build/app/outputs/flutter-apk/app-testv-release.apk
+          APK=build/app/outputs/flutter-apk/app-preview-release.apk
           ls -l "$APK"
           sha256sum "$APK" > /tmp/apk.sha256
           split -b 8000000 -d -a 2 "$APK" /tmp/part-
