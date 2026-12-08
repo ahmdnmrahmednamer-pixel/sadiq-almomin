@@ -12,8 +12,9 @@ void main() {
     await SettingsService.instance.init();
   });
 
-  group('Comprehensive AppNavigationDrawer Tests', () {
-    testWidgets('Drawer renders all user-requested sections and features', (tester) async {
+  group('AppNavigationDrawer after the menu reduction', () {
+    testWidgets('keeps only the four "مزيد من الاختيارات" entries',
+        (tester) async {
       tester.view.physicalSize = const Size(1080, 2400);
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.resetPhysicalSize);
@@ -33,84 +34,75 @@ void main() {
       scaffoldState.openDrawer();
       await tester.pumpAndSettle();
 
-      // Verify Header & Tribute
+      // The memorial tribute stays at the top of the menu.
       expect(find.textContaining('الدعاء للمرحوم مؤمن'), findsOneWidget);
+      expect(find.text('مزيد من الاختيارات'), findsOneWidget);
 
-      // Verify Quran & Reciters
-      expect(find.text('المصحف الشريف وتلاوة الآيات'), findsOneWidget);
-      expect(find.text('قراء القرآن الكريم والاستماع (61 قارئاً)'), findsOneWidget);
+      for (final label in const [
+        'الإعدادات',
+        'عن التطبيق',
+        'عن المطور',
+        'تواصل مع المطور',
+      ]) {
+        expect(find.text(label), findsOneWidget, reason: '$label must stay');
+      }
 
-      // Verify Adhan & 7 Muezzins & Sha'rawi Duaa
-      await tester.scrollUntilVisible(
-        find.text('أصوات الأذان والمؤذنون الـ 7'),
-        200,
-        scrollable: find.byType(Scrollable).last,
+      for (final removed in const [
+        'المصحف الشريف وتلاوة الآيات',
+        'أصوات الأذان والمؤذنون الـ 7',
+        'أذكار المسلم وحصن المسلم',
+        'السبحة الإلكترونية',
+        'برامج المطور على المتجر',
+        'حساب المطور على الفيس بوك',
+        'دليل وفهرس شاشات التطبيق الشامل',
+      ]) {
+        expect(
+          find.text(removed),
+          findsNothing,
+          reason: '$removed moved to its own tab and must leave the menu',
+        );
+      }
+
+      // The live search field and the category chips served the 26 entries.
+      expect(find.byType(TextField), findsNothing);
+      expect(find.byType(ChoiceChip), findsNothing);
+    });
+
+    testWidgets('the four entries announce themselves as buttons',
+        (tester) async {
+      final semantics = tester.ensureSemantics();
+      tester.view.physicalSize = const Size(1080, 2400);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(
+            drawer: AppNavigationDrawer(),
+            body: Center(child: Text('الرئيسية')),
+          ),
+        ),
       );
-      expect(find.text('أصوات الأذان والمؤذنون الـ 7'), findsOneWidget);
-      expect(find.text('دعاء الشيخ الشعراوي بعد الأذان'), findsOneWidget);
+      await tester.pumpAndSettle();
+      tester.state<ScaffoldState>(find.byType(Scaffold)).openDrawer();
+      await tester.pumpAndSettle();
 
-      // Retired features must not be advertised.
-      expect(find.text('مكتبة كبار العلماء والدروس الإسلامية 🎙️'), findsNothing);
+      final labels = tester.semantics
+          .simulatedAccessibilityTraversal()
+          .map((n) => n.getSemanticsData().label)
+          .where((l) => l.isNotEmpty)
+          .toList();
+      for (final label in const [
+        'الإعدادات',
+        'عن التطبيق',
+        'عن المطور',
+        'تواصل مع المطور',
+      ]) {
+        expect(labels.contains(label), isTrue, reason: '$label must be spoken');
+      }
 
-      expect(find.text('الإذاعة'), findsNothing);
-
-      // Verify Adhkar & Tasbih
-      await tester.scrollUntilVisible(
-        find.text('أذكار المسلم وحصن المسلم'),
-        200,
-        scrollable: find.byType(Scrollable).last,
-      );
-      expect(find.text('أذكار المسلم وحصن المسلم'), findsOneWidget);
-
-      await tester.scrollUntilVisible(
-        find.text('السبحة الإلكترونية'),
-        200,
-        scrollable: find.byType(Scrollable).last,
-      );
-      expect(find.text('السبحة الإلكترونية'), findsOneWidget);
-
-      // Verify Settings, About, Developer, & Support
-      await tester.scrollUntilVisible(
-        find.text('الإعدادات'),
-        200,
-        scrollable: find.byType(Scrollable).last,
-      );
-      expect(find.text('الإعدادات'), findsOneWidget);
-
-      await tester.scrollUntilVisible(
-        find.text('عن التطبيق'),
-        100,
-        scrollable: find.byType(Scrollable).last,
-      );
-      expect(find.text('عن التطبيق'), findsOneWidget);
-
-      await tester.scrollUntilVisible(
-        find.text('عن المطور'),
-        100,
-        scrollable: find.byType(Scrollable).last,
-      );
-      expect(find.text('عن المطور'), findsOneWidget);
-
-      await tester.scrollUntilVisible(
-        find.text('تواصل مع المطور'),
-        100,
-        scrollable: find.byType(Scrollable).last,
-      );
-      expect(find.text('تواصل مع المطور'), findsOneWidget);
-
-      await tester.scrollUntilVisible(
-        find.text('برامج المطور على المتجر'),
-        100,
-        scrollable: find.byType(Scrollable).last,
-      );
-      expect(find.text('برامج المطور على المتجر'), findsOneWidget);
-
-      await tester.scrollUntilVisible(
-        find.text('حساب المطور على الفيس بوك'),
-        100,
-        scrollable: find.byType(Scrollable).last,
-      );
-      expect(find.text('حساب المطور على الفيس بوك'), findsOneWidget);
+      semantics.dispose();
     });
   });
 }
