@@ -1,5 +1,8 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <!-- Preview variant only: a distinct launcher name so it is easy to tell apart
          from the installed app. The application ID is suffixed in build.gradle. -->
-    <application android:label="صديق المؤمن (اختبار)" />
+    <application
+        android:label="صديق المؤمن (اختبار)"
+        tools:replace="android:label" />
 </manifest>
