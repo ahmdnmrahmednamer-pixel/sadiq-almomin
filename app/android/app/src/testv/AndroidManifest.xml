@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Test variant only: a distinct launcher name so it is easy to tell apart
+         from the installed app. The application ID is suffixed in build.gradle. -->
+    <application android:label="صديق المؤمن (اختبار)" />
+</manifest>
