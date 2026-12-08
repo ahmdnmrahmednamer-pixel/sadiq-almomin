@@ -94,7 +94,6 @@ class _AppNavigationDrawerState extends State<AppNavigationDrawer> {
     ];
   }
 
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -107,7 +106,6 @@ class _AppNavigationDrawerState extends State<AppNavigationDrawer> {
         final allItems = _buildAllItems(context);
 
         final filteredItems = allItems;
-        }).toList();
 
         return Semantics(
           label: 'open navigation menu',
@@ -350,7 +348,6 @@ class _AppNavigationDrawerState extends State<AppNavigationDrawer> {
       },
     );
   }
-
 
   Widget _buildDrawerTile({
     required BuildContext context,
