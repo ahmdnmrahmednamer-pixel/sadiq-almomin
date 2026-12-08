@@ -2,11 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/localization/app_localizations.dart';
 import '../../core/services/settings_service.dart';
-import '../../core/services/support_service.dart';
-import '../../core/text/arabic_normalizer.dart';
 import '../../core/theme/app_theme.dart';
 import '../../features/settings/widgets/settings_about_modal.dart';
-import '../../features/settings/widgets/settings_adhan_voice_modal.dart';
 
 class _DrawerItemData {
   final String title;
@@ -40,298 +37,8 @@ class AppNavigationDrawer extends StatefulWidget {
 }
 
 class _AppNavigationDrawerState extends State<AppNavigationDrawer> {
-  final TextEditingController _searchController = TextEditingController();
-  String _searchQuery = '';
-  String _selectedCategory = 'all';
-
-  @override
-  void dispose() {
-    _searchController.dispose();
-    super.dispose();
-  }
-
   List<_DrawerItemData> _buildAllItems(BuildContext context) {
     return [
-      // ================= 1. قسم القرآن الكريم وقراء التلاوة =================
-      _DrawerItemData(
-        title: 'المصحف الشريف وتلاوة الآيات',
-        subtitle: 'قراءة السور بالرسم العثماني والآية متبوعة برقمها',
-        semanticLabel: 'المصحف الشريف وتلاوة الآيات',
-        icon: Icons.menu_book_rounded,
-        color: AppColors.primaryGreen,
-        categoryKey: 'quran',
-        keywords: ['مصحف', 'قرآن', 'سور', 'تلاوة', 'آيات', 'أجزاء'],
-        onTap: () {
-          Navigator.pop(context);
-          context.go('/mushaf');
-        },
-      ),
-      _DrawerItemData(
-        title: 'بوابة القرآن الكريم وعلومه الشاملة',
-        subtitle: 'المحاور الـ ٦: التلاوة، التفسير، الإعراب، وأسباب النزول',
-        semanticLabel: 'بوابة القرآن الكريم وعلومه الشاملة',
-        icon: Icons.dashboard_customize_rounded,
-        color: const Color(0xFF1B6B4E),
-        categoryKey: 'quran',
-        keywords: ['بوابة', 'محاور', 'علوم', 'تفسير', 'إعراب', 'أسباب النزول'],
-        onTap: () {
-          Navigator.pop(context);
-          context.push('/quran-hub');
-        },
-      ),
-      _DrawerItemData(
-        title: 'قراء القرآن الكريم والاستماع (61 قارئاً)',
-        subtitle: 'اختيار القارئ من القائمة المنسدلة والاستماع لعينات التلاوة',
-        semanticLabel: 'قراء القرآن الكريم والاستماع',
-        icon: Icons.record_voice_over_rounded,
-        color: AppColors.accentGold,
-        categoryKey: 'quran',
-        keywords: ['قراء', 'استماع', 'صوتيات', 'مشايخ', 'تلاوات'],
-        onTap: () {
-          Navigator.pop(context);
-          context.push('/audio');
-        },
-      ),
-      _DrawerItemData(
-        title: 'ختمة القرآن الكريم والورد اليومي',
-        subtitle: 'متابعة الختمة وحفظ التقدم وتدبر الآيات',
-        semanticLabel: 'ختمة القرآن الكريم والورد اليومي',
-        icon: Icons.bookmark_added_rounded,
-        color: const Color(0xFF1E8260),
-        categoryKey: 'quran',
-        keywords: ['ختمة', 'ورد', 'حفظ', 'متابعة'],
-        onTap: () {
-          Navigator.pop(context);
-          context.push('/khatma');
-        },
-      ),
-      _DrawerItemData(
-        title: 'مصحف الصحابة في القراءات العشر',
-        subtitle: 'القراءات العشر المتواترة من طريق الشاطبية والدرة وتوجيهها',
-        semanticLabel: 'مصحف الصحابة في القراءات العشر',
-        icon: Icons.auto_stories_rounded,
-        color: const Color(0xFF0F766E),
-        categoryKey: 'quran',
-        keywords: ['قراءات', 'عشر', 'شاطبية', 'درة', 'صحابة'],
-        onTap: () {
-          Navigator.pop(context);
-          context.push('/qiraat');
-        },
-      ),
-
-      // ================= 2. قسم الصلاة والأذان والمؤذنون =================
-      _DrawerItemData(
-        title: 'أصوات الأذان والمؤذنون الـ 7',
-        subtitle:
-            'استماع وتخصيص أذان القطامي، المنشاوي، النقشبندي، عبد الباسط، الحصري، عباد، الدوسري',
-        semanticLabel: 'أصوات الأذان وتخصيص المؤذنين',
-        icon: Icons.mosque_rounded,
-        color: const Color(0xFFD97706),
-        categoryKey: 'prayer',
-        keywords: ['أذان', 'مؤذنون', 'مؤذن', 'صوت', 'تخصيص'],
-        onTap: () {
-          Navigator.pop(context);
-          showSettingsAdhanVoiceModal(context);
-        },
-      ),
-      _DrawerItemData(
-        title: 'دعاء الشيخ الشعراوي بعد الأذان',
-        subtitle: 'استماع فوري وتفعيل التشغيل التلقائي عقب كل أذان',
-        semanticLabel: 'دعاء الشيخ الشعراوي بعد الأذان',
-        icon: Icons.volume_up_rounded,
-        color: AppColors.accentGold,
-        categoryKey: 'prayer',
-        keywords: ['شعراوي', 'دعاء', 'أذان', 'تلقائي', 'وسيلة'],
-        onTap: () {
-          Navigator.pop(context);
-          context.push('/adhan-control');
-        },
-      ),
-      _DrawerItemData(
-        title: 'مواقيت الصلاة وبوصلة القبلة',
-        subtitle: 'المواقيت الدقيقة للصلوات الخمس واتجاه الكعبة',
-        semanticLabel: 'مواقيت الصلاة وبوصلة القبلة',
-        icon: Icons.access_time_filled_rounded,
-        color: const Color(0xFF25739B),
-        categoryKey: 'prayer',
-        keywords: [
-          'مواقيت',
-          'صلاة',
-          'قبلة',
-          'كعبة',
-          'فجر',
-          'ظهر',
-          'عصر',
-          'مغرب',
-          'عشاء'
-        ],
-        onTap: () {
-          Navigator.pop(context);
-          context.go('/prayer');
-        },
-      ),
-      _DrawerItemData(
-        title: 'منبه الفجر وقيام الليل',
-        subtitle: 'إيقاظ دقيق قبل الفجر بنغمات قرآنية وأذكار الاستيقاظ',
-        semanticLabel: 'منبه الفجر وقيام الليل',
-        icon: Icons.alarm_rounded,
-        color: const Color(0xFF3B82F6),
-        categoryKey: 'prayer',
-        keywords: ['منبه', 'فجر', 'قيام', 'استيقاظ', 'سحر'],
-        onTap: () {
-          Navigator.pop(context);
-          context.push('/fajr-qiyam-alarm');
-        },
-      ),
-      _DrawerItemData(
-        title: 'سجل ومتابعة الصلوات والسنن الرواتب',
-        subtitle: 'متابعة أداء الفروض والسنن والتشخيص الإيماني الأسبوعي',
-        semanticLabel: 'سجل ومتابعة الصلوات',
-        icon: Icons.fact_check_rounded,
-        color: const Color(0xFF10B981),
-        categoryKey: 'prayer',
-        keywords: ['سجل', 'متابعة', 'سنن', 'رواتب', 'صلوات'],
-        onTap: () {
-          Navigator.pop(context);
-          context.push('/prayer-tracker');
-        },
-      ),
-
-      // ================= 3. قسم مكتبة العلماء والدروس =================
-      _DrawerItemData(
-        title: 'التراث المصري',
-        subtitle: 'تسجيلات نادرة وعبق التلاوة المصرية الخالدة',
-        semanticLabel: 'التراث المصري',
-        icon: Icons.account_balance_rounded,
-        color: const Color(0xFF8B5CF6),
-        categoryKey: 'scholars',
-        keywords: ['تراث', 'مصر', 'تسجيلات', 'نادرة'],
-        onTap: () {
-          Navigator.pop(context);
-          context.push('/egypt-heritage');
-        },
-      ),
-
-      // ================= 4. قسم الأذكار وحصن المسلم والسبحة =================
-      _DrawerItemData(
-        title: 'أذكار المسلم وحصن المسلم',
-        subtitle: 'أذكار الصباح والمساء والصلوات وحفظ النفس',
-        semanticLabel: 'أذكار المسلم وحصن المسلم',
-        icon: Icons.volunteer_activism_rounded,
-        color: const Color(0xFF059669),
-        categoryKey: 'adhkar',
-        keywords: ['أذكار', 'حصن المسلم', 'صباح', 'مساء', 'دعاء'],
-        onTap: () {
-          Navigator.pop(context);
-          context.go('/adhkar-hub');
-        },
-      ),
-      _DrawerItemData(
-        title: 'السبحة الإلكترونية',
-        subtitle: 'عداد التسبيح مع الاهتزاز وحفظ الأوراد',
-        semanticLabel: 'السبحة الإلكترونية',
-        icon: Icons.fingerprint_rounded,
-        color: const Color(0xFF0D9488),
-        categoryKey: 'adhkar',
-        keywords: ['سبحة', 'تسبيح', 'استغفار', 'عداد'],
-        onTap: () {
-          Navigator.pop(context);
-          context.push('/tasbih');
-        },
-      ),
-      _DrawerItemData(
-        title: 'صيدلية الروح والرقية الشرعية',
-        subtitle: 'أدعية الشفاء وسكينة القلب والمأثورات',
-        semanticLabel: 'صيدلية الروح والرقية الشرعية',
-        icon: Icons.favorite_rounded,
-        color: const Color(0xFF16A34A),
-        categoryKey: 'adhkar',
-        keywords: ['رقية', 'شفاء', 'سكينة', 'علاج', 'أدعية'],
-        onTap: () {
-          Navigator.pop(context);
-          context.push('/spiritual-mood');
-        },
-      ),
-      _DrawerItemData(
-        title: 'مواقيت تنبيهات الأذكار ⏰',
-        subtitle: 'تحديد أوقات إشعارات أذكار الصباح والمساء والنوم',
-        semanticLabel: 'مواقيت تنبيهات الأذكار',
-        icon: Icons.alarm_rounded,
-        color: const Color(0xFFD97706),
-        categoryKey: 'adhkar',
-        keywords: [
-          'تنبيه',
-          'أذكار',
-          'مواقيت',
-          'وقت',
-          'صباح',
-          'مساء',
-          'نوم',
-          'إشعار',
-          'ساعة'
-        ],
-        onTap: () {
-          Navigator.pop(context);
-          context.push('/settings');
-        },
-      ),
-
-      // ================= 5. قسم المكتبة الإسلامية والقصص والفقه =================
-      _DrawerItemData(
-        title: 'رياض العلم',
-        subtitle: 'المكتبة والأدوات',
-        semanticLabel: 'رياض العلم',
-        icon: Icons.auto_stories_rounded,
-        color: const Color(0xFFB45309),
-        categoryKey: 'library',
-        keywords: ['مكتبة', 'حديث', 'سنة', 'رياض الصالحين'],
-        onTap: () {
-          Navigator.pop(context);
-          context.go('/library');
-        },
-      ),
-      _DrawerItemData(
-        title: 'فقه العبادات والزكاة والمواريث',
-        subtitle: 'أحكام الفقه الميسر، حاسبة الزكاة وحساب المواريث',
-        semanticLabel: 'فقه العبادات والزكاة والمواريث',
-        icon: Icons.balance_rounded,
-        color: const Color(0xFF0284C7),
-        categoryKey: 'library',
-        keywords: ['فقه', 'زكاة', 'مواريث', 'ميراث', 'تركات', 'أحكام'],
-        onTap: () {
-          Navigator.pop(context);
-          context.push('/zakat');
-        },
-      ),
-      _DrawerItemData(
-        title: 'المصادر والمراجع القرآنية المعتمدة',
-        subtitle: 'مصحف القراءات، تفسير وإعراب الدرة',
-        semanticLabel: 'المصادر والمراجع القرآنية المعتمدة',
-        icon: Icons.library_books_rounded,
-        color: const Color(0xFFB45309),
-        categoryKey: 'library',
-        keywords: ['مصادر', 'مراجع', 'كتب', 'دار الصحابة'],
-        onTap: () {
-          Navigator.pop(context);
-          context.push('/approved-sources');
-        },
-      ),
-
-      _DrawerItemData(
-        title: 'قارئ الكتب',
-        subtitle: 'الكتب المحمّلة',
-        semanticLabel: 'قارئ الكتب، الكتب المحمّلة',
-        icon: Icons.offline_pin_outlined,
-        color: AppColors.primaryGreen,
-        categoryKey: 'library',
-        keywords: ['قارئ', 'كتب', 'تحميل', 'أوفلاين'],
-        onTap: () {
-          Navigator.pop(context);
-          context.push('/downloaded-books');
-        },
-      ),
-
-      // ================= 6. قسم الإعدادات والتواصل والمطور =================
       _DrawerItemData(
         title: 'الإعدادات',
         subtitle: 'تهيئة الخشوع وإعدادات التطبيق، المظهر، وأوقات الأذكار',
@@ -339,16 +46,7 @@ class _AppNavigationDrawerState extends State<AppNavigationDrawer> {
         icon: Icons.settings_suggest_rounded,
         color: const Color(0xFFB8893A),
         categoryKey: 'settings',
-        keywords: [
-          'إعدادات',
-          'مظهر',
-          'ثيم',
-          'خط',
-          'تخصيص',
-          'أذان',
-          'أذكار',
-          'تهيئة الخشوع وإعدادات التطبيق'
-        ],
+        keywords: ['إعدادات', 'مظهر', 'ثيم', 'خط', 'تخصيص'],
         onTap: () {
           Navigator.pop(context);
           context.push('/settings');
@@ -361,15 +59,7 @@ class _AppNavigationDrawerState extends State<AppNavigationDrawer> {
         icon: Icons.info_outline_rounded,
         color: AppColors.primaryGreen,
         categoryKey: 'settings',
-        keywords: [
-          'عن التطبيق',
-          'معلومات',
-          'إصدار',
-          'وقف',
-          'صدقة جارية',
-          'رؤية',
-          'رسالة التطبيق'
-        ],
+        keywords: ['عن التطبيق', 'معلومات', 'إصدار', 'وقف'],
         onTap: () {
           Navigator.pop(context);
           showSettingsAboutModal(context);
@@ -382,7 +72,7 @@ class _AppNavigationDrawerState extends State<AppNavigationDrawer> {
         icon: Icons.person_rounded,
         color: const Color(0xFF1B6B4E),
         categoryKey: 'settings',
-        keywords: ['عن المطور', 'مطور', 'أحمد إبراهيم', 'github', 'المطور'],
+        keywords: ['عن المطور', 'مطور', 'أحمد إبراهيم', 'github'],
         onTap: () {
           Navigator.pop(context);
           context.push('/about-developer');
@@ -395,72 +85,10 @@ class _AppNavigationDrawerState extends State<AppNavigationDrawer> {
         icon: Icons.mail_outline_rounded,
         color: const Color(0xFF25739B),
         categoryKey: 'settings',
-        keywords: [
-          'تواصل مع المطور',
-          'تواصل',
-          'مقترحات',
-          'دعم',
-          'مطور',
-          'رسالة',
-          'التواصل والمقترحات'
-        ],
+        keywords: ['تواصل مع المطور', 'تواصل', 'مقترحات', 'دعم'],
         onTap: () {
           Navigator.pop(context);
           context.push('/support');
-        },
-      ),
-      _DrawerItemData(
-        title: 'برامج المطور على المتجر',
-        subtitle: 'تطبيقات وبرمجيات المطور على متجر Google Play',
-        semanticLabel: 'برامج المطور على المتجر',
-        icon: Icons.shop_two_rounded,
-        color: const Color(0xFF0284C7),
-        categoryKey: 'settings',
-        keywords: [
-          'برامج المطور على المتجر',
-          'متجر',
-          'جوجل بلاي',
-          'تطبيقات',
-          'store',
-          'google play',
-          'مطور'
-        ],
-        onTap: () async {
-          Navigator.pop(context);
-          await SupportService.openDeveloperPlayStore(context: context);
-        },
-      ),
-      _DrawerItemData(
-        title: 'حساب المطور على الفيس بوك',
-        subtitle: 'الصفحة والحساب الرسمي على Facebook للتواصل والمتابعة',
-        semanticLabel: 'حساب المطور على الفيس بوك',
-        icon: Icons.facebook_rounded,
-        color: const Color(0xFF1877F2),
-        categoryKey: 'settings',
-        keywords: [
-          'حساب المطور على الفيس بوك',
-          'فيسبوك',
-          'فيس بوك',
-          'facebook',
-          'مطور',
-          'تواصل'
-        ],
-        onTap: () async {
-          Navigator.pop(context);
-          await SupportService.openDeveloperFacebook(context: context);
-        },
-      ),
-      _DrawerItemData(
-        title: 'دليل وفهرس شاشات التطبيق الشامل',
-        subtitle: 'فهرسة تفصيلية لجميع الـ ٥٨ شاشة وباباً إيمانياً مع البحث',
-        semanticLabel: 'دليل وفهرس شاشات التطبيق',
-        icon: Icons.grid_view_rounded,
-        color: AppColors.accentGold,
-        categoryKey: 'settings',
-        keywords: ['دليل', 'فهرس', 'شاشات', 'أبواب', 'خريطة'],
-        onTap: () {
-          Navigator.pop(context);
-          context.push('/app-screen-directory');
         },
       ),
     ];
@@ -477,28 +105,7 @@ class _AppNavigationDrawerState extends State<AppNavigationDrawer> {
         final s = SettingsService.instance;
         final allItems = _buildAllItems(context);
 
-        // Filter by search query or category
-        final normQuery = ArabicNormalizer.normalize(_searchQuery, loose: true);
-        final filteredItems = allItems.where((item) {
-          // Category filter
-          if (_selectedCategory != 'all' &&
-              item.categoryKey != _selectedCategory) {
-            return false;
-          }
-          // Search query filter
-          if (normQuery.isEmpty) return true;
-
-          final normTitle = ArabicNormalizer.normalize(item.title, loose: true);
-          final normSubtitle =
-              ArabicNormalizer.normalize(item.subtitle, loose: true);
-          final normKeywords = item.keywords
-              .map((k) => ArabicNormalizer.normalize(k, loose: true))
-              .join(' ');
-
-          return normTitle.contains(normQuery) ||
-              normSubtitle.contains(normQuery) ||
-              normKeywords.contains(normQuery);
-        }).toList();
+        final filteredItems = allItems;
 
         return Semantics(
           label: 'open navigation menu',
@@ -618,72 +225,23 @@ class _AppNavigationDrawerState extends State<AppNavigationDrawer> {
                         ),
                       ),
 
-                      // 2. Live Navigation Filter & Search Bar
+                      const Divider(height: 12),
                       Padding(
-                        padding: const EdgeInsets.fromLTRB(12, 10, 12, 6),
-                        child: TextField(
-                          controller: _searchController,
-                          onChanged: (val) {
-                            setState(() {
-                              _searchQuery = val;
-                            });
-                          },
-                          decoration: InputDecoration(
-                            hintText: 'ابحث عن أي قسم أو خدمة في التطبيق...',
-                            hintStyle: const TextStyle(fontSize: 12),
-                            prefixIcon: const Icon(Icons.search_rounded,
-                                color: AppColors.primaryGreen, size: 20),
-                            suffixIcon: _searchController.text.isNotEmpty
-                                ? IconButton(
-                                    tooltip: 'مسح البحث',
-                                    icon: const Icon(Icons.clear, size: 18),
-                                    onPressed: () {
-                                      _searchController.clear();
-                                      setState(() {
-                                        _searchQuery = '';
-                                      });
-                                    },
-                                  )
-                                : null,
-                            filled: true,
-                            fillColor: isDark
-                                ? Colors.white.withValues(alpha: 0.06)
-                                : Colors.grey.shade100,
-                            contentPadding: const EdgeInsets.symmetric(
-                                horizontal: 12, vertical: 8),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
-                              borderSide: BorderSide.none,
+                        padding: const EdgeInsets.fromLTRB(18, 6, 18, 2),
+                        child: Semantics(
+                          header: true,
+                          child: Text(
+                            'مزيد من الاختيارات',
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w900,
+                              color: isDark
+                                  ? Colors.white
+                                  : AppColors.emerald900,
                             ),
                           ),
                         ),
                       ),
-
-                      // 3. Horizontal Category Filter Chips
-                      SingleChildScrollView(
-                        scrollDirection: Axis.horizontal,
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 12, vertical: 4),
-                        child: Row(
-                          children: [
-                            _buildFilterChip('الكل', 'all'),
-                            const SizedBox(width: 6),
-                            _buildFilterChip('القرآن', 'quran'),
-                            const SizedBox(width: 6),
-                            _buildFilterChip('الصلاة', 'prayer'),
-                            const SizedBox(width: 6),
-                            _buildFilterChip('العلماء', 'scholars'),
-                            const SizedBox(width: 6),
-                            _buildFilterChip('الأذكار', 'adhkar'),
-                            const SizedBox(width: 6),
-                            _buildFilterChip('المكتبة', 'library'),
-                            const SizedBox(width: 6),
-                            _buildFilterChip(
-                                'الإعدادات والمطور', 'settings'),
-                          ],
-                        ),
-                      ),
-                      const Divider(height: 12),
 
                       // 4. Navigation Items List
                       Expanded(
@@ -787,25 +345,6 @@ class _AppNavigationDrawerState extends State<AppNavigationDrawer> {
             ),
           ),
         );
-      },
-    );
-  }
-
-  Widget _buildFilterChip(String label, String categoryKey) {
-    final isSelected = _selectedCategory == categoryKey;
-    return ChoiceChip(
-      label: Text(label, style: const TextStyle(fontSize: 11.5)),
-      selected: isSelected,
-      selectedColor: AppColors.primaryGreen,
-      labelStyle: TextStyle(
-        color: isSelected ? Colors.white : null,
-        fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-      ),
-      visualDensity: VisualDensity.compact,
-      onSelected: (selected) {
-        setState(() {
-          _selectedCategory = categoryKey;
-        });
       },
     );
   }

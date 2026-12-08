@@ -226,7 +226,7 @@ void main() {
     await capture(t, key, 'directory-heritage');
   });
 
-  testWidgets('drawer removes live-radio destination and retains heritage',
+  testWidgets('drawer keeps four entries and never reintroduces radio or heritage',
       (t) async {
     final key = await mount(
         t,
@@ -235,10 +235,19 @@ void main() {
         1);
     t.state<ScaffoldState>(find.byType(Scaffold)).openDrawer();
     await t.pumpAndSettle();
-    await t.enterText(find.byType(TextField), 'تراث');
-    await t.pumpAndSettle();
+    // The menu is down to four entries, so the heritage and radio entries
+    // cannot come back through it at all.
     expect(find.text('الإذاعة'), findsNothing);
-    expect(find.text('التراث المصري'), findsOneWidget);
+    expect(find.text('التراث المصري'), findsNothing);
+    expect(find.text('مزيد من الاختيارات'), findsOneWidget);
+    for (final label in const [
+      'الإعدادات',
+      'عن التطبيق',
+      'عن المطور',
+      'تواصل مع المطور',
+    ]) {
+      expect(find.text(label), findsOneWidget);
+    }
     expect(t.takeException(), isNull);
     await capture(t, key, 'drawer-heritage');
   });

@@ -88,7 +88,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.textContaining('الدعاء للمرحوم مؤمن'), findsOneWidget);
-      expect(find.text('المصحف الشريف وتلاوة الآيات'), findsOneWidget);
+      expect(find.text('الإعدادات'), findsOneWidget);
     });
 
     testWidgets('AppScreenDirectoryScreen renders search and cards with 150% Large Text Scale', (tester) async {

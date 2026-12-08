@@ -23,8 +23,10 @@ void main() {
   });
   test('Navigation and action labels contain names without adjacent emoji', () {
     final drawer=File('lib/app/widgets/app_navigation_drawer.dart').readAsStringSync();
-    expect(drawer, contains("title: 'السبحة الإلكترونية'"));
-    expect(drawer, isNot(contains("title: 'السبحة الإلكترونية 📿'")));
+    for (final label in const ['الإعدادات', 'عن التطبيق', 'عن المطور', 'تواصل مع المطور']) {
+      expect(drawer, contains("title: '$label'"));
+    }
+    expect(drawer, isNot(contains("title: 'الإعدادات ⚙️'")));
     final quick=File('lib/features/prayer/widgets/prayer_audio_quick_card.dart').readAsStringSync();
     expect(quick, contains("label: 'أذان مكة'"));
     expect(quick, isNot(contains('أذان مكة 🕋')));

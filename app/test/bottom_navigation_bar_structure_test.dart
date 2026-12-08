@@ -1,16 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:almomin/app/router.dart';
 import 'package:almomin/app/widgets/app_navigation_drawer.dart';
-import 'package:almomin/core/services/support_service.dart';
 import 'package:almomin/features/settings/settings_screen.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   group('Bottom Navigation Bar & Drawer Settings Tests', () {
-    testWidgets('MainScaffold contains exactly 5 destinations (Settings removed from bottom bar)', (tester) async {
+    testWidgets('MainScaffold contains exactly 6 destinations (Settings removed from bottom bar)', (tester) async {
       await tester.binding.setSurfaceSize(const Size(800, 1400));
       addTearDown(() => tester.binding.setSurfaceSize(null));
 
@@ -29,8 +27,8 @@ void main() {
       expect(navBarFinder, findsOneWidget);
 
       final navBar = tester.widget<NavigationBar>(navBarFinder);
-      // Verify exactly 5 destinations
-      expect(navBar.destinations.length, equals(5));
+      // Verify exactly 6 destinations, the sixth being the downloads tab
+      expect(navBar.destinations.length, equals(6));
 
       // Check all 5 primary worship destinations are present
       expect(find.descendant(of: navBarFinder, matching: find.text('إشراقة اليوم')), findsOneWidget);
@@ -44,7 +42,7 @@ void main() {
       expect(find.descendant(of: navBarFinder, matching: find.byIcon(Icons.settings_outlined)), findsNothing);
     });
 
-    testWidgets('AppNavigationDrawer includes all 6 requested settings, developer, and social items', (tester) async {
+    testWidgets('AppNavigationDrawer includes the four settings, developer, and contact items', (tester) async {
       tester.view.physicalSize = const Size(1080, 2400);
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.resetPhysicalSize);
@@ -82,85 +80,12 @@ void main() {
       await tester.scrollUntilVisible(find.text('تواصل مع المطور'), 100, scrollable: scrollableFinder);
       expect(find.text('تواصل مع المطور'), findsOneWidget);
 
-      // 5. برامج المطور على المتجر
-      await tester.scrollUntilVisible(find.text('برامج المطور على المتجر'), 100, scrollable: scrollableFinder);
-      expect(find.text('برامج المطور على المتجر'), findsOneWidget);
-
-      // 6. حساب المطور على الفيس بوك
-      await tester.scrollUntilVisible(find.text('حساب المطور على الفيس بوك'), 100, scrollable: scrollableFinder);
-      expect(find.text('حساب المطور على الفيس بوك'), findsOneWidget);
+      // The Play Store and Facebook entries moved to /about-developer.
+      expect(find.text('برامج المطور على المتجر'), findsNothing);
+      expect(find.text('حساب المطور على الفيس بوك'), findsNothing);
 
       // Tribute banner remains intact
       expect(find.textContaining('الدعاء للمرحوم مؤمن'), findsOneWidget);
-    });
-
-    testWidgets('Tapping Play Store and Facebook items in drawer triggers launcher', (tester) async {
-      tester.view.physicalSize = const Size(1080, 2400);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
-
-      final originalLauncher = SupportService.urlLauncher;
-      addTearDown(() => SupportService.urlLauncher = originalLauncher);
-      Uri? lastLaunchedUri;
-      SupportService.urlLauncher = (Uri uri, {LaunchMode mode = LaunchMode.externalApplication}) async {
-        lastLaunchedUri = uri;
-        return true;
-      };
-
-      await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(
-            drawer: AppNavigationDrawer(),
-            body: Center(child: Text('الرئيسية')),
-          ),
-        ),
-      );
-      await tester.pumpAndSettle();
-
-      final scaffoldState = tester.state<ScaffoldState>(find.byType(Scaffold));
-      scaffoldState.openDrawer();
-      await tester.pumpAndSettle();
-
-      final scrollableFinder = find.byType(Scrollable).last;
-
-      // Scroll to and tap 'برامج المطور على المتجر'
-      final playStoreItem = find.text('برامج المطور على المتجر');
-      await tester.scrollUntilVisible(playStoreItem, 150, scrollable: scrollableFinder);
-      for (var attempt = 0; playStoreItem.hitTestable().evaluate().isEmpty && attempt < 8; attempt++) {
-        await tester.drag(scrollableFinder, const Offset(0, -160));
-        await tester.pumpAndSettle();
-      }
-      expect(playStoreItem.hitTestable(), findsOneWidget);
-      await tester.tap(playStoreItem);
-      await tester.pumpAndSettle();
-
-      expect(lastLaunchedUri, isNotNull);
-      expect(
-        lastLaunchedUri.toString().contains('play.google.com') ||
-            lastLaunchedUri.toString().contains('market://'),
-        isTrue,
-      );
-
-      // Open drawer again to test Facebook
-      scaffoldState.openDrawer();
-      await tester.pumpAndSettle();
-
-      final fbItem = find.text('حساب المطور على الفيس بوك');
-      await tester.scrollUntilVisible(fbItem, 150, scrollable: scrollableFinder);
-      // Being built at the clipped bottom edge does not make the label tappable.
-      // Clear the previous launch so a missed tap cannot reuse the Store result.
-      lastLaunchedUri = null;
-      for (var attempt = 0; fbItem.hitTestable().evaluate().isEmpty && attempt < 8; attempt++) {
-        await tester.drag(scrollableFinder, const Offset(0, -160));
-        await tester.pumpAndSettle();
-      }
-      expect(fbItem.hitTestable(), findsOneWidget);
-      await tester.tap(fbItem);
-      await tester.pumpAndSettle();
-
-      expect(lastLaunchedUri, isNotNull);
-      expect(lastLaunchedUri.toString(), 'https://www.facebook.com/ahmdnmrahmednamer');
     });
 
     testWidgets('SettingsScreen renders clean header with navigation options', (tester) async {
