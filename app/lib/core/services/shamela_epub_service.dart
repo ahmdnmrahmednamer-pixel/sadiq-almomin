@@ -1091,6 +1091,17 @@ class ShamelaEpubService {
   // Download with Streamed Cap, Redirect Whitelisting, and Atomic Save
   // ==============================================================================
 
+  /// True when the server answered that the resource does not exist.
+  ///
+  /// The search results come from the current site (shamela.ws) while the EPUB
+  /// download still goes through the legacy site (old.shamela.ws). The two
+  /// catalogues differ, so a book found in search can legitimately have no page
+  /// or no EPUB on the legacy host. That is "not available", not a network fault.
+  static bool _isMissingOnServer(DioException e) {
+    final status = e.response?.statusCode;
+    return status == 404 || status == 410;
+  }
+
   void _validateAllowlistedUri(Uri uri) {
     if (uri.scheme.toLowerCase() != 'https') {
       throw ShamelaEpubSecurityException(
@@ -1120,15 +1131,24 @@ class ShamelaEpubService {
     int metaRedirects = 0;
 
     while (true) {
-      metaResp = await _dio.get<String>(
-        metaUri.toString(),
-        options: Options(
-          responseType: ResponseType.plain,
-          followRedirects: false,
-          validateStatus: (s) => s != null && s < 400,
-        ),
-        cancelToken: cancelToken,
-      );
+      try {
+        metaResp = await _dio.get<String>(
+          metaUri.toString(),
+          options: Options(
+            responseType: ResponseType.plain,
+            followRedirects: false,
+            validateStatus: (s) => s != null && s < 400,
+          ),
+          cancelToken: cancelToken,
+        );
+      } on DioException catch (e) {
+        if (_isMissingOnServer(e)) {
+          throw ShamelaEpubUnavailableException(
+              'Book ${book.id} has no page on old.shamela.ws '
+              '(HTTP ${e.response?.statusCode})');
+        }
+        rethrow;
+      }
 
       if (metaResp.statusCode != null &&
           metaResp.statusCode! >= 300 &&
@@ -1163,15 +1183,24 @@ class ShamelaEpubService {
     int redirects = 0;
 
     while (true) {
-      response = await _dio.get<ResponseBody>(
-        currentUri.toString(),
-        options: Options(
-          responseType: ResponseType.stream,
-          followRedirects: false,
-          validateStatus: (s) => s != null && s < 400,
-        ),
-        cancelToken: cancelToken,
-      );
+      try {
+        response = await _dio.get<ResponseBody>(
+          currentUri.toString(),
+          options: Options(
+            responseType: ResponseType.stream,
+            followRedirects: false,
+            validateStatus: (s) => s != null && s < 400,
+          ),
+          cancelToken: cancelToken,
+        );
+      } on DioException catch (e) {
+        if (_isMissingOnServer(e)) {
+          throw ShamelaEpubUnavailableException(
+              'EPUB file for book ${book.id} is missing on the server '
+              '(HTTP ${e.response?.statusCode})');
+        }
+        rethrow;
+      }
 
       if (response.statusCode != null &&
           response.statusCode! >= 300 &&
