@@ -1,0 +1,48 @@
+name: Test variant APK
+
+on:
+  push:
+    branches: [ build/test-variant ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    if: ${{ github.event_name == 'workflow_dispatch' || !startsWith(github.event.head_commit.message, 'apk:') }}
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.47.7"
+          channel: "stable"
+          cache: true
+      - name: Install dependencies
+        run: flutter pub get
+      - name: Build the test variant
+        run: flutter build apk --release --flavor testv --target-platform android-arm64
+      - name: Publish the APK in parts
+        run: |
+          set -euo pipefail
+          APK=build/app/outputs/flutter-apk/app-testv-release.apk
+          ls -l "$APK"
+          sha256sum "$APK" > /tmp/apk.sha256
+          split -b 8000000 -d -a 2 "$APK" /tmp/part-
+          cd ..
+          rm -rf apk-parts && mkdir -p apk-parts
+          cp /tmp/part-* apk-parts/
+          cp /tmp/apk.sha256 apk-parts/
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add apk-parts
+          git commit -m "apk: test variant parts"
+          git push
