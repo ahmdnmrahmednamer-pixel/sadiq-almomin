@@ -248,11 +248,11 @@ void main() {
         size: const Size(800, 1400), boundary: key);
     tester.state<ScaffoldState>(find.byType(Scaffold)).openDrawer();
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(
-        find.text('إذاعات القرآن الكريم (MP3Quran)'), 240,
-        scrollable: find.byType(Scrollable).last);
     absentScholars(tester);
-    expect(find.text('إذاعات القرآن الكريم (MP3Quran)'), findsOneWidget);
+    // The menu carries the four settings entries only; the radio heritage and
+    // Quran destinations live in their own tabs now.
+    expect(find.text('إذاعات القرآن الكريم (MP3Quran)'), findsNothing);
+    expect(find.text('مزيد من الاختيارات'), findsOneWidget);
     await capture(tester, key, 'drawer_800_1x');
     await tester.pumpWidget(const SizedBox());
     final directory = GlobalKey();
