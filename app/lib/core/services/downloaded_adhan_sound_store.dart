@@ -60,7 +60,7 @@ class DownloadedAdhanSoundStore {
 
   static bool get platformSupported =>
       !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
-  static const authority = 'org.almomin.app.testv.downloaded_adhan_audio';
+  static const authority = 'org.almomin.app.preview.downloaded_adhan_audio';
   static const maxBytes = 100 * 1024 * 1024;
   final MethodChannel _channel;
   final List<IslamicAudioTrack> _catalog;
