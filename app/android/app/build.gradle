@@ -56,6 +56,18 @@ android {
         multiDexEnabled true
     }
 
+    flavorDimensions "distribution"
+    productFlavors {
+        prod {
+            dimension "distribution"
+        }
+        testv {
+            dimension "distribution"
+            applicationIdSuffix ".testv"
+            versionNameSuffix "-testv"
+        }
+    }
+
     packaging {
         jniLibs {
             useLegacyPackaging = true
