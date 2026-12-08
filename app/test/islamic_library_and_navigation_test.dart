@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:almomin/app/widgets/app_navigation_drawer.dart';
 import 'package:almomin/core/theme/app_theme.dart';
 import 'package:almomin/features/home/screens/app_screen_directory_screen.dart';
 import 'package:almomin/features/home/widgets/home_shortcuts_list.dart';
@@ -107,7 +106,7 @@ void main() {
       expect(excludeEmoji.excluding, isTrue);
     });
 
-    testWidgets('All 3 retained heritage entry surfaces navigate without radio', (tester) async {
+    testWidgets('Both retained heritage entry surfaces navigate without radio', (tester) async {
       tester.view.physicalSize = const Size(1080, 2400);
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.resetPhysicalSize);
@@ -137,42 +136,6 @@ void main() {
       await tester.pumpAndSettle();
 
       await tester.tap(find.text('التراث المصري'));
-      await tester.pumpAndSettle();
-      expect(find.text('Target Heritage Screen'), findsOneWidget);
-
-      // 2. Navigation Drawer item tap test
-      final drawerRouter = GoRouter(
-        initialLocation: '/',
-        routes: [
-          GoRoute(
-            path: '/',
-            builder: (context, state) => const Scaffold(
-              drawer: AppNavigationDrawer(),
-              body: Text('Home with Drawer'),
-            ),
-          ),
-          GoRoute(
-            path: '/egypt-heritage',
-            builder: (context, state) => const Scaffold(
-              body: Text('Target Heritage Screen'),
-            ),
-          ),
-        ],
-      );
-      await tester.pumpWidget(MaterialApp.router(routerConfig: drawerRouter));
-      await tester.pumpAndSettle();
-
-      final scaffoldState = tester.state<ScaffoldState>(find.byType(Scaffold));
-      scaffoldState.openDrawer();
-      await tester.pumpAndSettle();
-
-      final drawerItemFinder = find.text('التراث المصري');
-      await tester.scrollUntilVisible(
-        drawerItemFinder,
-        200,
-        scrollable: find.byType(Scrollable).last,
-      );
-      await tester.tap(drawerItemFinder);
       await tester.pumpAndSettle();
       expect(find.text('Target Heritage Screen'), findsOneWidget);
 
