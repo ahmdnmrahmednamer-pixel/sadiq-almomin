@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 
+import '../../core/services/book_availability_service.dart';
 import '../../core/services/settings_service.dart';
 import '../../core/services/shamela_epub_service.dart';
 import '../../core/services/shamela_library_service.dart';
@@ -13,12 +14,14 @@ class ShamelaLibraryScreen extends StatefulWidget {
   final String? initialQuery;
   final ShamelaLibraryService? libraryService;
   final ShamelaEpubService? epubService;
+  final BookAvailabilityService? availabilityService;
 
   const ShamelaLibraryScreen({
     super.key,
     this.initialQuery,
     this.libraryService,
     this.epubService,
+    this.availabilityService,
   });
 
   @override
@@ -29,6 +32,7 @@ class _ShamelaLibraryScreenState extends State<ShamelaLibraryScreen>
     with SingleTickerProviderStateMixin {
   late final ShamelaLibraryService _service;
   late final ShamelaEpubService _epubService;
+  late final BookAvailabilityService _availabilityService;
   late final TabController _tabController;
 
   final TextEditingController _searchController = TextEditingController();
@@ -41,6 +45,8 @@ class _ShamelaLibraryScreenState extends State<ShamelaLibraryScreen>
   String? _errorMessage;
   String _lastSearchedQuery = '';
   List<ShamelaBook> _results = [];
+  bool _isCheckingAvailability = false;
+  int _hiddenWithoutEpub = 0;
 
   bool _ignoreTashkeel = true;
   String _filterType = 'all';
@@ -69,6 +75,8 @@ class _ShamelaLibraryScreenState extends State<ShamelaLibraryScreen>
     super.initState();
     _service = widget.libraryService ?? ShamelaLibraryService.instance;
     _epubService = widget.epubService ?? ShamelaEpubService();
+    _availabilityService =
+        widget.availabilityService ?? BookAvailabilityService();
     _tabController = TabController(length: 2, vsync: this);
 
     _loadSavedBooks();
@@ -155,6 +163,8 @@ class _ShamelaLibraryScreenState extends State<ShamelaLibraryScreen>
       _isConnectionError = false;
       _hasSearched = true;
       _lastSearchedQuery = query;
+      _isCheckingAvailability = false;
+      _hiddenWithoutEpub = 0;
     });
 
     _announce('جاري البحث عن $query في الأقسام الشرعية...');
@@ -168,12 +178,17 @@ class _ShamelaLibraryScreenState extends State<ShamelaLibraryScreen>
 
       if (!mounted) return;
 
+      final downloadable = await _filterDownloadable(results);
+
+      if (!mounted) return;
+
       setState(() {
-        _results = results;
+        _results = downloadable;
         _isLoading = false;
+        _isCheckingAvailability = false;
       });
 
-      if (results.isEmpty) {
+      if (downloadable.isEmpty) {
         if (_service.lastError != null) {
           final isConn = _checkIsConnectionError(_service.lastError);
           final msg = isConn
@@ -181,6 +196,13 @@ class _ShamelaLibraryScreenState extends State<ShamelaLibraryScreen>
               : 'حدث خطأ أثناء جلب النتائج، يرجى المحاولة لاحقاً.';
           setState(() {
             _isConnectionError = isConn;
+            _errorMessage = msg;
+          });
+          _announce(msg);
+        } else if (results.isNotEmpty && _hiddenWithoutEpub > 0) {
+          final msg =
+              'كل الكتب المطابقة لـ«$query» ليس لها نسخة EPUB قابلة للتحميل على الشاملة.';
+          setState(() {
             _errorMessage = msg;
           });
           _announce(msg);
@@ -193,7 +215,11 @@ class _ShamelaLibraryScreenState extends State<ShamelaLibraryScreen>
           _announce(msg);
         }
       } else {
-        _announce('تم العثور على ${results.length} كتاب في نتائج البحث.');
+        final hiddenNote = _hiddenWithoutEpub > 0
+            ? ' واستبعدنا $_hiddenWithoutEpub كتاب بدون نسخة EPUB قابلة للتحميل.'
+            : '';
+        _announce(
+            'تم العثور على ${downloadable.length} كتاب قابل للتحميل.$hiddenNote');
       }
     } catch (e) {
       if (!mounted) return;
@@ -203,11 +229,43 @@ class _ShamelaLibraryScreenState extends State<ShamelaLibraryScreen>
           : 'حدث خطأ أثناء البحث، يرجى المحاولة لاحقاً.';
       setState(() {
         _isLoading = false;
+        _isCheckingAvailability = false;
         _isConnectionError = isConn;
         _errorMessage = msg;
         _results = [];
       });
       _announce(msg);
+    }
+  }
+
+  /// يستبعد الكتب التي لا يوجد لها ملف EPUB قابل للتحميل على الشاملة.
+  ///
+  /// الفحص يتم قبل عرض النتائج، ونتيجته تُحفظ في كاش دائم فلا يتكرر لنفس الكتاب.
+  Future<List<ShamelaBook>> _filterDownloadable(List<ShamelaBook> books) async {
+    if (books.isEmpty) return books;
+
+    setState(() => _isCheckingAvailability = true);
+    _announce('جاري التحقق من توفر نسخ التحميل...');
+
+    try {
+      final availability = await _availabilityService.availabilityOf(
+        books.map((book) => book.id).toList(),
+      );
+      final kept = <ShamelaBook>[];
+      var hidden = 0;
+      for (final book in books) {
+        if (availability[book.id] ?? true) {
+          kept.add(book);
+        } else {
+          hidden++;
+        }
+      }
+      _hiddenWithoutEpub = hidden;
+      return kept;
+    } catch (_) {
+      // فشل الفحص لا يخفي الكتب: نعرض النتائج كما هي.
+      _hiddenWithoutEpub = 0;
+      return books;
     }
   }
 
@@ -218,6 +276,8 @@ class _ShamelaLibraryScreenState extends State<ShamelaLibraryScreen>
       _results = [];
       _errorMessage = null;
       _isConnectionError = false;
+      _isCheckingAvailability = false;
+      _hiddenWithoutEpub = 0;
     });
     _announce('تم مسح نص البحث');
     _searchFocusNode.requestFocus();
@@ -747,8 +807,10 @@ class _ShamelaLibraryScreenState extends State<ShamelaLibraryScreen>
     String statusText = '';
     Color statusColor = Colors.grey;
 
-    if (_isLoading) {
-      statusText = 'جاري البحث في فهارس المكتبة الشاملة...';
+    if (_isLoading || _isCheckingAvailability) {
+      statusText = _isCheckingAvailability
+          ? 'جاري التحقق من توفر نسخ التحميل...'
+          : 'جاري البحث في فهارس المكتبة الشاملة...';
       statusColor = AppColors.primaryGreen;
     } else if (_isConnectionError) {
       statusText = 'تعذر الاتصال بالمكتبة الشاملة (تحقق من الشبكة)';
@@ -757,7 +819,9 @@ class _ShamelaLibraryScreenState extends State<ShamelaLibraryScreen>
       statusText = _errorMessage!;
       statusColor = Colors.orange;
     } else if (_hasSearched) {
-      statusText = 'تم العثور على ${_results.length} نتيجة بحث';
+      statusText = _hiddenWithoutEpub > 0
+          ? 'تم العثور على ${_results.length} كتاب قابل للتحميل، واستُبعد $_hiddenWithoutEpub كتاب بدون نسخة EPUB'
+          : 'تم العثور على ${_results.length} نتيجة بحث';
       statusColor = AppColors.primaryGreen;
     }
 
@@ -771,7 +835,7 @@ class _ShamelaLibraryScreenState extends State<ShamelaLibraryScreen>
       color: statusColor.withValues(alpha: isDark ? 0.15 : 0.08),
       child: Row(
         children: [
-          if (_isLoading)
+          if (_isLoading || _isCheckingAvailability)
             const Padding(
               padding: EdgeInsetsDirectional.only(end: 8),
               child: SizedBox(
@@ -898,7 +962,9 @@ class _ShamelaLibraryScreenState extends State<ShamelaLibraryScreen>
               ),
               const SizedBox(height: 14),
               Text(
-                'لم نجد نتائج تطابق «$_lastSearchedQuery»',
+                _hiddenWithoutEpub > 0
+                    ? 'كتب «$_lastSearchedQuery» المطابقة بدون نسخة EPUB قابلة للتحميل'
+                    : 'لم نجد نتائج تطابق «$_lastSearchedQuery»',
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontSize: 16,
