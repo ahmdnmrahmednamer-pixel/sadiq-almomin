@@ -84,7 +84,9 @@ const Set<String> kHubShellRoutePaths = {
   '/prayer',
   '/adhkar-hub',
   '/library',
+  '/downloads',
 };
+
 
 /// Reusable AppBar leading back button for isolated full-page feature screens.
 /// Pops the current route when possible, or falls back to `/home` on direct deep links.
@@ -224,6 +226,9 @@ class _MainScaffoldState extends State<MainScaffold> {
     if (location.startsWith('/library')) {
       return 4;
     }
+    if (location.startsWith('/downloads')) {
+      return 5;
+    }
     return 0;
   }
 
@@ -243,6 +248,9 @@ class _MainScaffoldState extends State<MainScaffold> {
         break;
       case 4:
         context.go('/library');
+        break;
+      case 5:
+        context.go('/downloads');
         break;
     }
   }
@@ -296,7 +304,7 @@ class _MainScaffoldState extends State<MainScaffold> {
   Widget build(BuildContext context) {
     final location = _safeLocation(context);
     final isHubRoute = kHubShellRoutePaths.contains(location);
-    final selectedIndex = _calculateSelectedIndex(context).clamp(0, 4);
+    final selectedIndex = _calculateSelectedIndex(context).clamp(0, 5);
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
@@ -327,6 +335,7 @@ class _MainScaffoldState extends State<MainScaffold> {
           context.tr('nav_prayer'),
           context.tr('nav_adhkar'),
           context.tr('nav_library'),
+          context.tr('nav_downloads'),
         ];
 
         return Scaffold(
@@ -439,6 +448,16 @@ class _MainScaffoldState extends State<MainScaffold> {
                                     label: navLabels[4],
                                     tooltip: context.tr('tooltip_library'),
                                   ),
+                                  NavigationDestination(
+                                    icon: const Icon(
+                                        Icons.download_outlined),
+                                    selectedIcon: const Icon(
+                                      Icons.download_rounded,
+                                      color: AppColors.primaryGreen,
+                                    ),
+                                    label: navLabels[5],
+                                    tooltip: context.tr('nav_downloads'),
+                                  ),
                                 ],
                               ),
                             );
@@ -496,6 +515,7 @@ final GoRouter appRouter = GoRouter(
         GoRoute(path: '/prayer', builder: (context, state) => const PrayerScreen()),
         GoRoute(path: '/adhkar-hub', builder: (context, state) => const AdhkarHubScreen()),
         GoRoute(path: '/library', builder: (context, state) => const IslamicLibraryScreen()),
+        GoRoute(path: '/downloads', builder: (context, state) => const DownloadsManagerScreen()),
       ],
     ),
 
@@ -551,7 +571,6 @@ final GoRouter appRouter = GoRouter(
     _isolatedFeatureRoute(path: '/backup', builder: (context, state) => const BackupRestoreScreen()),
     _isolatedFeatureRoute(path: '/prayer-tracker', builder: (context, state) => const PrayerTrackerScreen()),
     _isolatedFeatureRoute(path: '/fajr-qiyam-alarm', builder: (context, state) => const FajrQiyamAlarmScreen()),
-    _isolatedFeatureRoute(path: '/downloads', builder: (context, state) => const DownloadsManagerScreen()),
     _isolatedFeatureRoute(path: '/notes', builder: (context, state) => const QuranNotesScreen()),
     _isolatedFeatureRoute(
       path: '/memorization',
