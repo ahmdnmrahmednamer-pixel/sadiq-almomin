@@ -21,18 +21,33 @@ enum DownloadFilterType {
 /// Unified Offline Downloads Hub (مركز التنزيلات والاستماع دون إنترنت)
 /// Combines Quran Surah downloads, Prophet Audio Story downloads, and Bundled Adhkar.
 class DownloadsManagerScreen extends StatefulWidget {
-  const DownloadsManagerScreen({super.key});
+  const DownloadsManagerScreen({
+    super.key,
+    this.initialFilter = DownloadFilterType.all,
+    this.adhanOnly = false,
+    this.showFilterChips = true,
+  });
+
+  /// Preset category when the screen is opened from a downloads tab section.
+  final DownloadFilterType initialFilter;
+
+  /// When true only adhan recordings are listed (the adhan section).
+  final bool adhanOnly;
+
+  /// Hidden when a section screen already decided the category.
+  final bool showFilterChips;
 
   @override
   State<DownloadsManagerScreen> createState() => _DownloadsManagerScreenState();
 }
 
 class _DownloadsManagerScreenState extends State<DownloadsManagerScreen> {
-  DownloadFilterType _activeFilter = DownloadFilterType.all;
+  late DownloadFilterType _activeFilter;
 
   @override
   void initState() {
     super.initState();
+    _activeFilter = widget.initialFilter;
     AudioDownloadService.instance.init();
     StoriesService.instance.init();
     IslamicAudioService.instance.init();
@@ -283,7 +298,10 @@ class _DownloadsManagerScreenState extends State<DownloadsManagerScreen> {
           builder: (context, _) {
             final quranDownloads = AudioDownloadService.instance.getDownloadedSurahsList();
             final storyDownloads = StoriesService.instance.getDownloadedStories();
-            final adhkarDownloads = IslamicAudioService.instance.getDownloadedTracks();
+            final adhkarDownloads = IslamicAudioService.instance
+                .getDownloadedTracks()
+                .where((t) => !widget.adhanOnly || t.type == IslamicAudioType.adhan)
+                .toList();
 
             final totalQuranBytes = AudioDownloadService.instance.totalStorageUsedBytes;
             final totalStoryBytes = StoriesService.instance.totalDownloadedStoriesBytes;
@@ -394,6 +412,7 @@ class _DownloadsManagerScreenState extends State<DownloadsManagerScreen> {
                 const SizedBox(height: 14),
 
                 // Category Tabs Filter
+                if (widget.showFilterChips)
                 SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
                   child: Row(

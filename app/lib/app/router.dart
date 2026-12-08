@@ -26,6 +26,7 @@ import '../features/adhkar/spiritual_mood_remedy_screen.dart';
 import '../features/adhkar/tasbih_screen.dart';
 import '../features/audio/audio_screen.dart';
 import '../features/audio/downloads_manager_screen.dart';
+import '../features/downloads/downloads_hub_screen.dart';
 import '../features/audio/widgets/global_mini_player_bar.dart';
 import '../features/mushaf/screens/quran_asbab_nuzul_screen.dart';
 import '../features/mushaf/screens/quran_irab_screen.dart';
@@ -515,7 +516,7 @@ final GoRouter appRouter = GoRouter(
         GoRoute(path: '/prayer', builder: (context, state) => const PrayerScreen()),
         GoRoute(path: '/adhkar-hub', builder: (context, state) => const AdhkarHubScreen()),
         GoRoute(path: '/library', builder: (context, state) => const IslamicLibraryScreen()),
-        GoRoute(path: '/downloads', builder: (context, state) => const DownloadsManagerScreen()),
+        GoRoute(path: '/downloads', builder: (context, state) => const DownloadsHubScreen()),
       ],
     ),
 
@@ -526,6 +527,35 @@ final GoRouter appRouter = GoRouter(
     GoRoute(path: '/scholars-audio', redirect: (context, state) => '/library'),
     _isolatedFeatureRoute(path: '/egypt-heritage', builder: (context, state) => const EgyptianHeritageScreen()),
     _isolatedFeatureRoute(path: '/downloaded-books', builder: (context, state) => const DownloadedBooksScreen()),
+    _isolatedFeatureRoute(
+      path: '/downloads-quran',
+      builder: (context, state) => const DownloadsManagerScreen(
+        initialFilter: DownloadFilterType.quran,
+        showFilterChips: false,
+      ),
+    ),
+    _isolatedFeatureRoute(
+      path: '/downloads-adhkar',
+      builder: (context, state) => const DownloadsManagerScreen(
+        initialFilter: DownloadFilterType.adhkar,
+        showFilterChips: false,
+      ),
+    ),
+    _isolatedFeatureRoute(
+      path: '/downloads-stories',
+      builder: (context, state) => const DownloadsManagerScreen(
+        initialFilter: DownloadFilterType.stories,
+        showFilterChips: false,
+      ),
+    ),
+    _isolatedFeatureRoute(
+      path: '/downloads-adhan',
+      builder: (context, state) => const DownloadsManagerScreen(
+        initialFilter: DownloadFilterType.adhkar,
+        adhanOnly: true,
+        showFilterChips: false,
+      ),
+    ),
     _isolatedFeatureRoute(path: '/fiqh-library', builder: (context, state) => const FiqhLibraryScreen()),
     _isolatedFeatureRoute(path: '/quran-sciences', builder: (context, state) => const QuranSciencesScreen()),
     _isolatedFeatureRoute(path: '/asma-shamail', builder: (context, state) => const AsmaAllahShamailScreen()),
