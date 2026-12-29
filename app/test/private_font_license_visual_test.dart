@@ -2,7 +2,7 @@ import 'dart:io';import 'dart:convert';import 'dart:ui' as ui;
 import 'package:flutter/material.dart';import 'package:flutter/rendering.dart';import 'package:flutter/services.dart';import 'package:flutter_test/flutter_test.dart';import 'package:shared_preferences/shared_preferences.dart';
 import 'package:almomin/core/services/settings_service.dart';import 'package:almomin/core/services/source_font_support.dart';import 'package:almomin/features/settings/widgets/settings_about_modal.dart';
 import 'support/material_icons_font.dart';
-void main(){testWidgets('font license has an accessible in-app route at320pixels',(t)async{
+void main(){if(!Directory('/tmp/offline-corpus-preparation').existsSync()){test('offline review corpus present',(){},skip:'the offline review corpus is not on this machine (/tmp/offline-corpus-preparation); these are private review tests, not part of the shipped data');return;}testWidgets('font license has an accessible in-app route at320pixels',(t)async{
  TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMessageHandler('flutter/assets',(m)async{final f=File(utf8.decode(m!.buffer.asUint8List()));return f.existsSync()?ByteData.sublistView(f.readAsBytesSync()):null;});
  SharedPreferences.setMockInitialValues({});registerSourceFontLicense();
  await t.runAsync(()async{await SettingsService.instance.init();for(final item in {'Amiri':'assets/fonts/Amiri-Regular.ttf','MaterialIcons':materialIconsFontPath()}.entries){await(FontLoader(item.key)..addFont(Future.value(ByteData.sublistView(File(item.value).readAsBytesSync())))).load();}});

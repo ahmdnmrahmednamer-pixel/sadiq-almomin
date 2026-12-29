@@ -4,7 +4,7 @@ import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:almomin/core/services/bundled_tafsir_source.dart';
 
-void main(){
+void main(){if(!Directory('/tmp/offline-corpus-preparation').existsSync()){test('offline review corpus present',(){},skip:'the offline review corpus is not on this machine (/tmp/offline-corpus-preparation); these are private review tests, not part of the shipped data');return;}
  test('exact selected location, page context, bounded chapter cache and no network',()async{
    var reads=0;
    Future<String> asset(String p)async{

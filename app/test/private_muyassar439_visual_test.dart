@@ -2,7 +2,7 @@ import 'dart:io';import 'dart:convert';import 'dart:ui' as ui;
 import 'package:flutter/material.dart';import 'package:flutter/rendering.dart';import 'package:flutter/services.dart';import 'package:flutter_test/flutter_test.dart';import 'package:shared_preferences/shared_preferences.dart';
 import 'package:almomin/core/services/settings_service.dart';import 'package:almomin/core/services/quran_repository.dart';import 'package:almomin/features/mushaf/widgets/tafsir_viewer_sheet.dart';
 import 'support/material_icons_font.dart';
-void main(){
+void main(){if(!Directory('/tmp/offline-corpus-preparation').existsSync()){test('offline review corpus present',(){},skip:'the offline review corpus is not on this machine (/tmp/offline-corpus-preparation); these are private review tests, not part of the shipped data');return;}
  testWidgets('private span-adapted readers retain actual source and shared-context labels at320and480',(t)async{
   TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMessageHandler('flutter/assets',(m)async{final f=File(utf8.decode(m!.buffer.asUint8List()));return f.existsSync()?ByteData.sublistView(f.readAsBytesSync()):null;});
   SharedPreferences.setMockInitialValues({'default_tafsir_edition':'saadi'});

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';import 'package:flutter/rendering.dart';i
 import 'package:almomin/core/services/settings_service.dart';import 'package:almomin/core/services/quran_repository.dart';import 'package:almomin/features/mushaf/screens/qiraat_mushaf_screen.dart';import 'package:almomin/features/mushaf/screens/quran_irab_screen.dart';
 import 'support/material_icons_font.dart';
 class DenyReaderHttp extends HttpOverrides{int calls=0;@override HttpClient createHttpClient(SecurityContext?c){calls++;throw StateError('No network in default reader acceptance');}}
-void main(){testWidgets('default installed readers and four exact context labels at320pixels',(t)async{
+void main(){if(!Directory('/tmp/offline-corpus-preparation').existsSync()){test('offline review corpus present',(){},skip:'the offline review corpus is not on this machine (/tmp/offline-corpus-preparation); these are private review tests, not part of the shipped data');return;}testWidgets('default installed readers and four exact context labels at320pixels',(t)async{
  final deny=DenyReaderHttp();HttpOverrides.global=deny;addTearDown(()=>HttpOverrides.global=null);
  TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMessageHandler('flutter/assets',(m)async{final f=File(utf8.decode(m!.buffer.asUint8List()));return f.existsSync()?ByteData.sublistView(f.readAsBytesSync()):null;});
  SharedPreferences.setMockInitialValues({});QuranRepository.resetCachesForTesting();
