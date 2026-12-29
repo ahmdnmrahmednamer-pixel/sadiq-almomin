@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:almomin/core/services/quran_repository.dart';
 import 'package:almomin/core/services/settings_service.dart';
 import 'package:almomin/features/mushaf/surah_reader_screen.dart';
+import 'support/material_icons_font.dart';
 
 
 void main() {
@@ -34,7 +35,7 @@ void main() {
       addTearDown(t.view.resetPhysicalSize); addTearDown(t.view.resetDevicePixelRatio);
       await t.runAsync(() async {
         await (FontLoader('Amiri')..addFont(Future.value(ByteData.sublistView(File('assets/fonts/Amiri-Regular.ttf').readAsBytesSync())))..addFont(Future.value(ByteData.sublistView(File('assets/fonts/Amiri-Bold.ttf').readAsBytesSync())))).load();
-        await (FontLoader('MaterialIcons')..addFont(Future.value(ByteData.sublistView(File('/home/sandbox/flutter-product/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf').readAsBytesSync())))).load();
+        await (FontLoader('MaterialIcons')..addFont(Future.value(ByteData.sublistView(File(materialIconsFontPath()).readAsBytesSync())))).load();
       });
       await t.runAsync(() async {
         // flutter_test resolves the default Material family (Roboto) to the square-glyph Ahem font; load a real face under that name so digits render.

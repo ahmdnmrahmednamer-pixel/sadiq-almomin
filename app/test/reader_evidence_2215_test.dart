@@ -13,6 +13,7 @@ import 'package:almomin/core/services/settings_service.dart';
 import 'package:almomin/features/mushaf/surah_reader_screen.dart';
 import 'package:almomin/features/mushaf/page_mode_mushaf_screen.dart';
 import 'package:almomin/features/mushaf/widgets/ayah_interaction.dart';
+import 'support/material_icons_font.dart';
 
 // Synthetic UI fixtures, not Quran content and never shipped in app assets.
 const surah = Surah(id: 1, nameAr: 'سورة اختبارية', nameSimple: 'اختبار', revelationPlace: 'makkah', revelationOrder: 1, ayahCount: 3, hasBasmala: false, pageStart: 1, pageEnd: 1);
@@ -57,7 +58,7 @@ void main() {
       addTearDown(t.view.resetDevicePixelRatio);
       await t.runAsync(() async {
         await (FontLoader('Amiri')..addFont(Future.value(ByteData.sublistView(File('assets/fonts/Amiri-Regular.ttf').readAsBytesSync())))..addFont(Future.value(ByteData.sublistView(File('assets/fonts/Amiri-Bold.ttf').readAsBytesSync())))).load();
-        await (FontLoader('MaterialIcons')..addFont(Future.value(ByteData.sublistView(File('/home/sandbox/flutter-product/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf').readAsBytesSync())))).load();
+        await (FontLoader('MaterialIcons')..addFont(Future.value(ByteData.sublistView(File(materialIconsFontPath()).readAsBytesSync())))).load();
       });
       await t.runAsync(() async {
         // flutter_test resolves the default Material family (Roboto) to the square-glyph Ahem font; load a real face under that name so digits render.
@@ -98,7 +99,7 @@ void main() {
   Future<void> fontsFor(WidgetTester t) async {
     await t.runAsync(() async {
       await (FontLoader('Amiri')..addFont(Future.value(ByteData.sublistView(File('assets/fonts/Amiri-Regular.ttf').readAsBytesSync())))).load();
-      await (FontLoader('MaterialIcons')..addFont(Future.value(ByteData.sublistView(File('/home/sandbox/flutter-product/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf').readAsBytesSync())))).load();
+      await (FontLoader('MaterialIcons')..addFont(Future.value(ByteData.sublistView(File(materialIconsFontPath()).readAsBytesSync())))).load();
     });
   }
 

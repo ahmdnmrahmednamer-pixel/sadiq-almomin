@@ -1,10 +1,11 @@
 import 'dart:io';import 'dart:ui' as ui;
 import 'package:flutter/material.dart';import 'package:flutter/rendering.dart';import 'package:flutter/services.dart';import 'package:flutter_test/flutter_test.dart';import 'package:shared_preferences/shared_preferences.dart';
 import 'package:almomin/core/services/settings_service.dart';import 'package:almomin/features/library/screens/approved_sources_screen.dart';
+import 'support/material_icons_font.dart';
 void main(){
  testWidgets('Sources screen render and semantics dump at 320',(t)async{
   SharedPreferences.setMockInitialValues({});
-  await t.runAsync(()async{await SettingsService.instance.init(forceReload:true);for(final item in {'Amiri':'assets/fonts/Amiri-Regular.ttf','MaterialIcons':'/home/sandbox/flutter-product/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf'}.entries){await(FontLoader(item.key)..addFont(Future.value(ByteData.sublistView(File(item.value).readAsBytesSync())))).load();}});
+  await t.runAsync(()async{await SettingsService.instance.init(forceReload:true);for(final item in {'Amiri':'assets/fonts/Amiri-Regular.ttf','MaterialIcons':materialIconsFontPath()}.entries){await(FontLoader(item.key)..addFont(Future.value(ByteData.sublistView(File(item.value).readAsBytesSync())))).load();}});
   t.view.physicalSize=const Size(320,1500);t.view.devicePixelRatio=1;addTearDown(t.view.resetPhysicalSize);addTearDown(t.view.resetDevicePixelRatio);
   final h=t.ensureSemantics();final key=GlobalKey();
   await t.pumpWidget(RepaintBoundary(key:key,child:MaterialApp(debugShowCheckedModeBanner:false,theme:ThemeData(fontFamily:'Amiri'),home:const ApprovedSourcesScreen())));

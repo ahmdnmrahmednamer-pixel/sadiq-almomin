@@ -17,6 +17,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'support/material_icons_font.dart';
 
 class _Empty extends LubabSource {
   @override
@@ -54,7 +55,7 @@ void main() {
     await t.runAsync(() async {
       await (FontLoader('Amiri')..addFont(Future.value(ByteData.sublistView(File('assets/fonts/Amiri-Regular.ttf').readAsBytesSync())))).load();
       await (FontLoader('MaterialIcons')
-            ..addFont(Future.value(ByteData.sublistView(File('/home/sandbox/flutter-product/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf').readAsBytesSync()))))
+            ..addFont(Future.value(ByteData.sublistView(File(materialIconsFontPath()).readAsBytesSync()))))
           .load();
     });
   }

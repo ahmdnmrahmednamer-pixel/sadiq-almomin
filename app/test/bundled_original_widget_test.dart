@@ -11,6 +11,7 @@ import 'package:almomin/core/services/jadwal_source.dart';
 import 'package:almomin/core/services/quran_repository.dart';
 import 'package:almomin/features/mushaf/screens/quran_irab_screen.dart';
 import 'bundled_original_book_test.dart' show DenyBookNetwork;
+import 'support/material_icons_font.dart';
 void main(){
  final root=Platform.environment['PRIVATE_CORPUS_PREPARATION'];
  testWidgets('installed Jadwal opens selected ayah without network or initial download',(t)async{
@@ -20,7 +21,7 @@ void main(){
   addTearDown((){QuranRepository.resetCachesForTesting();TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMessageHandler('flutter/assets',null);});
   await t.runAsync(()async{
     await(FontLoader('Amiri')..addFont(Future.value(ByteData.sublistView(File('assets/fonts/Amiri-Regular.ttf').readAsBytesSync())))).load();
-    await(FontLoader('MaterialIcons')..addFont(Future.value(ByteData.sublistView(File('/home/sandbox/flutter-product/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf').readAsBytesSync())))).load();
+    await(FontLoader('MaterialIcons')..addFont(Future.value(ByteData.sublistView(File(materialIconsFontPath()).readAsBytesSync())))).load();
   });
   t.view.physicalSize=const Size(480,1100);t.view.devicePixelRatio=1;
   addTearDown(t.view.resetPhysicalSize);addTearDown(t.view.resetDevicePixelRatio);
