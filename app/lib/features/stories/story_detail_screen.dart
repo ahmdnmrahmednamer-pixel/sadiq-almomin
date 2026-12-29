@@ -245,13 +245,22 @@ ${story.propheticDuaa != null ? '🤲 دعاء نبوي مأثور:\n«${story.p
                                 ],
                               )
                             : isDownloaded
-                                ? TextButton.icon(
-                                    icon: const Icon(Icons.check_circle_rounded, color: Colors.white, size: 16),
-                                    label: const Text(
-                                      'تم التحميل بنجاح (استمع في أي وقت دون نت)',
-                                      style: TextStyle(color: Colors.white, fontSize: 12),
-                                    ),
-                                    onPressed: () {},
+                                // Already downloaded: this is a status line, not
+                                // an action. It used to be a TextButton with an
+                                // empty onPressed, so a screen reader announced a
+                                // button that does nothing.
+                                ? const Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Icon(Icons.check_circle_rounded, color: Colors.white, size: 16),
+                                      SizedBox(width: 8),
+                                      Flexible(
+                                        child: Text(
+                                          'تم التحميل بنجاح (استمع في أي وقت دون نت)',
+                                          style: TextStyle(color: Colors.white, fontSize: 12),
+                                        ),
+                                      ),
+                                    ],
                                   )
                                 : TextButton.icon(
                                     icon: const Icon(Icons.download_for_offline_outlined, color: Colors.white, size: 16),

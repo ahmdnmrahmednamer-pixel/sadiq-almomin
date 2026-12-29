@@ -32,10 +32,19 @@ class TasbihMainButton extends StatelessWidget {
     final cycleLabel = target > 0
         ? 'الدورة: ${currentInCycle == 0 && count > 0 ? target : currentInCycle} / $target'
         : 'تسبيح مفتوح';
-    return GestureDetector(
-      key: const Key('tasbih_main_button'),
+    final spokenLabel = target > 0
+        ? 'زر التسبيح. العدد $count، $cycleLabel، التقدم ${(progress * 100).round()} بالمئة. المس للتسبيح'
+        : 'زر التسبيح. العدد $count. المس للتسبيح';
+    return Semantics(
+      button: true,
+      container: true,
+      label: spokenLabel,
       onTap: onTap,
-      child: ScaleTransition(
+      excludeSemantics: true,
+      child: GestureDetector(
+        key: const Key('tasbih_main_button'),
+        onTap: onTap,
+        child: ScaleTransition(
         scale: scaleAnimation,
         child: Container(
           width: buttonSize,
@@ -175,6 +184,7 @@ class TasbihMainButton extends StatelessWidget {
               ),
             ],
           ),
+        ),
         ),
       ),
     );
