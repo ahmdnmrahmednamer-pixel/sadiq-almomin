@@ -20,7 +20,7 @@ void main() {
         DateTime(2026, 12, 31, 23, 59),
         DateTime(2026, 4, 24, 0, 1)
       ]) {
-        final coordinates = Coordinates(30, 31);
+        const coordinates = Coordinates(30, 31);
         final result = PrayerScheduleCalculator.calculate(
             latitude: 30,
             longitude: 31,
@@ -78,7 +78,7 @@ void main() {
         now: now,
         parameters: CalculationMethodParameters.egyptian());
     final expected = PrayerTimes(
-            coordinates: Coordinates(30, 31),
+            coordinates: const Coordinates(30, 31),
             date: now.add(const Duration(days: 1)),
             calculationParameters: CalculationMethodParameters.egyptian())
         .fajr

@@ -24,9 +24,10 @@ class FiqhStore extends InMemorySharedPreferencesStore {
   Future<bool> setValue(String type, String key, Object value) {
     if (key == 'flutter.fiqh_library_favorites_v1') {
       writes++;
-      if (gate != null)
+      if (gate != null) {
         return gate!.future.then((_) async =>
             reject ? false : await super.setValue(type, key, value));
+      }
       if (throwing) throw PlatformException(code: 'storage');
       if (reject) return Future.value(false);
     }
@@ -53,7 +54,7 @@ void main() {
       final prefs = await SharedPreferences.getInstance();
       expect(prefs.getStringList('fiqh_library_favorites_v1'), ['old']);
     });
-    for (final replace in [false, true])
+    for (final replace in [false, true]) {
       test(
           'backup failed favorite import remains truthful replace=$replace throw=$throwing',
           () async {
@@ -69,6 +70,7 @@ void main() {
         expect(success, false);
         expect(service.favoriteIds, {'old'});
       });
+    }
   }
 
   test('concurrent different favorites serialize and survive reload', () async {
@@ -126,12 +128,13 @@ void main() {
     await service.init(forceReload: true);
     expect(service.favoriteIds, {'old', 'a'});
   });
-  for (final replace in [false, true])
+  for (final replace in [false, true]) {
     test('successful import preserves merge choice replace=$replace', () async {
       await service.importFavorites(<String>['a', 'a'], replace: replace);
       await service.init(forceReload: true);
       expect(service.favoriteIds, replace ? {'a'} : {'old', 'a'});
     });
+  }
   test('queued import snapshots mutable caller list', () async {
     store.gate = Completer<void>();
     final save = service.toggleFavorite('a');
@@ -156,21 +159,23 @@ void main() {
     await service.init(forceReload: true);
     expect(service.favoriteIds, isEmpty);
   });
-  for (final scale in [1.0, 2.0])
+  for (final scale in [1.0, 2.0]) {
     testWidgets('actual favorite rejects and retries at $scale', (t) async {
       await t.runAsync(() async {
         await SettingsService.instance.init(forceReload: true);
-        for (final name in ['Cairo', 'Amiri'])
+        for (final name in ['Cairo', 'Amiri']) {
           await (FontLoader(name)
                 ..addFont(Future.value(ByteData.sublistView(
                     File('assets/fonts/$name-Regular.ttf').readAsBytesSync()))))
               .load();
+        }
         const icons = String.fromEnvironment('MATERIAL_ICONS_FONT');
-        if (icons.isNotEmpty)
+        if (icons.isNotEmpty) {
           await (FontLoader('MaterialIcons')
                 ..addFont(Future.value(
                     ByteData.sublistView(File(icons).readAsBytesSync()))))
               .load();
+        }
       });
       t.view.physicalSize = const Size(420, 1000);
       t.view.devicePixelRatio = 1;
@@ -212,7 +217,7 @@ void main() {
                 (w) => w is Semantics && w.properties.liveRegion == true),
             findsAtLeastNWidgets(1));
         final dir = Platform.environment['FIQH_PIXELS'];
-        if (dir != null)
+        if (dir != null) {
           await t.runAsync(() async {
             final image = await (boundary.currentContext!.findRenderObject()
                     as RenderRepaintBoundary)
@@ -223,6 +228,7 @@ void main() {
                 .writeAsBytes(bytes!.buffer.asUint8List());
             image.dispose();
           });
+        }
         store.reject = false;
         await t.tap(find.text('إعادة محاولة الحفظ'));
         await t.runAsync(() async {
@@ -245,6 +251,7 @@ void main() {
         semantics.dispose();
       }
     });
+  }
   testWidgets(
       'screen observes confirmed external import without optimistic local rebuild',
       (t) async {
@@ -291,12 +298,14 @@ void main() {
       await t.pump();
       final openedSheet = find.byType(BottomSheet).evaluate().isNotEmpty;
       final dir = Platform.environment['FIQH_PENDING_PIXELS'];
-      if (dir != null) await t.runAsync(() async {
+      if (dir != null) {
+        await t.runAsync(() async {
         final image = await (boundary.currentContext!.findRenderObject() as RenderRepaintBoundary).toImage();
         final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
         await File('$dir/pending-$scale.png').writeAsBytes(bytes!.buffer.asUint8List());
         image.dispose();
       });
+      }
       expect(store.writes, 1);
       await t.runAsync(() async {
         store.gate!.complete();

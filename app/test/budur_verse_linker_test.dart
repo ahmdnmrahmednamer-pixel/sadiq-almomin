@@ -1,10 +1,10 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/models/ayah.dart';
-import '../lib/core/models/surah.dart';
-import '../lib/core/services/budur_source.dart';
-import '../lib/core/services/budur_verse_linker.dart';
+import 'package:almomin/core/models/ayah.dart';
+import 'package:almomin/core/models/surah.dart';
+import 'package:almomin/core/services/budur_source.dart';
+import 'package:almomin/core/services/budur_verse_linker.dart';
 
 List<Ayah> sample(List<String> verses, {int surah = 1}) => [
       for (var i = 0; i < verses.length; i++)
@@ -407,8 +407,9 @@ void main() {
       for (final p in result) {
         expect(p.ayahs.every((n) => n > 0 && n <= surah.ayahCount), isTrue);
         expect(p.firstPage <= p.lastPage, isTrue);
-        if (p.text.startsWith('الممال') || p.text.startsWith('المدغم'))
+        if (p.text.startsWith('الممال') || p.text.startsWith('المدغم')) {
           expect(p.ayahs, isEmpty);
+        }
       }
       if (surah.id == 1) {
         expect(result.where((p) => p.text.startsWith('" الرحيم')).single.ayahs,
@@ -426,8 +427,9 @@ void main() {
         expect(block.ayahs, isEmpty);
         final repeated =
             result.where((p) => p.text.startsWith('" عليهم')).toList();
-        for (final p in repeated)
+        for (final p in repeated) {
           expect(p.ayahs.every((a) => a != 9000), isTrue);
+        }
       }
     }
     print(

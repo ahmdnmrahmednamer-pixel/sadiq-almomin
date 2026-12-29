@@ -21,8 +21,9 @@ void main() {
             const MethodChannel('dexterous.com/flutter/local_notifications'),
             (call) async {
       calls.add(call);
-      if (call.method == 'zonedSchedule' && scheduleGate != null)
+      if (call.method == 'zonedSchedule' && scheduleGate != null) {
         await scheduleGate!.future;
+      }
       return true;
     });
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -41,7 +42,7 @@ void main() {
       SharedPreferences.setMockInitialValues({'notif_sound_mode': mode});
       // Dynamic invocation remains awaitable against the old void callback,
       // allowing this regression to fail on actual payload rather than compile.
-      final dynamic callback = notificationTapBackground;
+      const dynamic callback = notificationTapBackground;
       await callback(const NotificationResponse(
           notificationResponseType:
               NotificationResponseType.selectedNotificationAction,

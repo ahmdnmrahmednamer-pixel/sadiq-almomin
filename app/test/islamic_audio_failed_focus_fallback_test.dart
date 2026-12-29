@@ -45,8 +45,9 @@ class FallbackProbePlayer extends AudioPlayer {
 
   @override
   Future<void> setVolume(double value) async {
-    if (takeoverOnVolume)
+    if (takeoverOnVolume) {
       FastAudioService.instance.registerAudioFocus(player: blocker);
+    }
   }
 
   @override
@@ -58,8 +59,9 @@ class FallbackProbePlayer extends AudioPlayer {
       Duration? initialPosition,
       dynamic tag}) async {
     assets++;
-    if (takeoverOnSource)
+    if (takeoverOnSource) {
       FastAudioService.instance.registerAudioFocus(player: blocker);
+    }
     return const Duration(seconds: 1);
   }
 

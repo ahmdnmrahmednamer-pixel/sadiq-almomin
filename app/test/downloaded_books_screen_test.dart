@@ -9,10 +9,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:go_router/go_router.dart';
-import '../lib/features/library/islamic_library_screen.dart';
-import '../lib/core/services/shamela_epub_service.dart';
-import '../lib/features/library/downloaded_books_screen.dart';
-import '../lib/features/library/shamela_offline_reader_screen.dart';
+import 'package:almomin/features/library/islamic_library_screen.dart';
+import 'package:almomin/core/services/shamela_epub_service.dart';
+import 'package:almomin/features/library/downloaded_books_screen.dart';
+import 'package:almomin/features/library/shamela_offline_reader_screen.dart';
 import 'shamela_epub_service_test.dart' show DownloadFixture;
 
 final savedBook = OfflineShamelaBook(

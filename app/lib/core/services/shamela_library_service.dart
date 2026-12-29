@@ -484,7 +484,7 @@ class ShamelaLibraryService extends ChangeNotifier {
           realUri.host != 'shamela.ws' ||
           realUri.path != '/book/$id' ||
           realUri.userInfo.isNotEmpty) {
-        final info = const _BookCategoryInfo(
+        const info = _BookCategoryInfo(
           categoryId: null,
           categoryName: null,
           isValidReligious: false,
@@ -496,7 +496,7 @@ class ShamelaLibraryService extends ChangeNotifier {
       final rawData = response.data;
       final html = rawData?.toString() ?? '';
       if (html.isEmpty) {
-        final info = const _BookCategoryInfo(
+        const info = _BookCategoryInfo(
           categoryId: null,
           categoryName: null,
           isValidReligious: false,
@@ -533,7 +533,7 @@ class ShamelaLibraryService extends ChangeNotifier {
       }
 
       // لا يوجد رابط تصنيف موثق (غير معروف / غير موثق)
-      final info = const _BookCategoryInfo(
+      const info = _BookCategoryInfo(
         categoryId: null,
         categoryName: null,
         isValidReligious: false,

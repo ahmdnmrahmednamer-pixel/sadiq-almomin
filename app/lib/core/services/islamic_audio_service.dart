@@ -1011,7 +1011,9 @@ class IslamicAudioService extends ChangeNotifier {
           await focus.claimAudioFocus(player: _player, onStopOther: stop);
       if (session != _onlinePreviewSession ||
           track != _currentTrack ||
-          token != focus.activePlaybackToken) return;
+          token != focus.activePlaybackToken) {
+        return;
+      }
       unawaited(_player.play().catchError((Object error, StackTrace stack) {
         debugPrint('Audio resume error: $error');
       }));

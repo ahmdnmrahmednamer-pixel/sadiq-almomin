@@ -52,12 +52,13 @@ void main() {
       final old = RecordingPlayer();
       final newer = RecordingPlayer();
       final gate = Completer<void>();
-      if (phase == 'stop')
+      if (phase == 'stop') {
         old.blockedStop = gate;
-      else if (phase == 'source')
+      } else if (phase == 'source') {
         old.sourceGate = gate;
-      else
+      } else {
         old.speedGate = gate;
+      }
       final pending = engine.playWithZeroDelay(
           old, AudioSource.uri(Uri.parse('https://example.invalid/old.mp3')),
           speed: 1.5);

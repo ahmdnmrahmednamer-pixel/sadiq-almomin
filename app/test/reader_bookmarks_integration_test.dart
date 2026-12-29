@@ -1,17 +1,16 @@
 import 'dart:io';
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 import 'package:dio/dio.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
-import '../lib/features/library/shamela_book_reader_screen.dart';
+import 'package:almomin/features/library/shamela_book_reader_screen.dart';
 import 'shamela_online_reader_test.dart' show finishIo;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../lib/core/services/shamela_epub_service.dart';
-import '../lib/core/services/reader_bookmark_service.dart';
-import '../lib/features/library/shamela_offline_reader_screen.dart';
+import 'package:almomin/core/services/shamela_epub_service.dart';
+import 'package:almomin/core/services/reader_bookmark_service.dart';
+import 'package:almomin/features/library/shamela_offline_reader_screen.dart';
 
 class FixtureService extends ShamelaEpubService {
   @override Future<int?> getLastPosition(int bookId) async => null;
@@ -66,17 +65,17 @@ void main(){
   SharedPreferences.setMockInitialValues({});
   t.view.physicalSize=const Size(360,800);t.view.devicePixelRatio=1;
   addTearDown(t.view.resetPhysicalSize);addTearDown(t.view.resetDevicePixelRatio);
-  if(font!=null && icons!=null) await t.runAsync(()async{
-   for(final entry in {'ArabicTest':font,'Amiri':font,'MaterialIcons':icons}.entries){
-    await (FontLoader(entry.key)..addFont(Future.value(ByteData.sublistView(await File(entry.value).readAsBytes())))).load();
-   }
-  });
+  await t.runAsync(()async{
+ for(final entry in {'ArabicTest':font,'Amiri':font,'MaterialIcons':icons}.entries){
+  await (FontLoader(entry.key)..addFont(Future.value(ByteData.sublistView(await File(entry.value).readAsBytes())))).load();
+ }
+});
   await ReaderBookmarkService().add(documentId:'shamela:57',locationKind:'epub-spine',page:0,scrollOffset:120,label:'مراجعة الحفظ');
   final book=OfflineShamelaBook(id:57,title:'كتاب اختبار',author:'',sourceUrl:'',downloadedAt:DateTime(2026),metadata:{},toc:[],pages:[OfflineShamelaPage(id:'p',path:'p.xhtml',title:'صفحة اختبار',text:List.filled(60,'نص تجريبي لاختبار وضوح القارئ والعلامات المرجعية.').join(' '))]);
   final key=GlobalKey();
   await t.pumpWidget(RepaintBoundary(key:key,child:MaterialApp(debugShowCheckedModeBanner:false,theme:ThemeData(fontFamily:'ArabicTest'),builder:(context,child)=>MediaQuery(data:MediaQuery.of(context).copyWith(textScaler:const TextScaler.linear(2)),child:child!),home:ShamelaOfflineReaderScreen(book:book,epubService:FixtureService()))));
   await t.pumpAndSettle();expect(t.takeException(),isNull);
-  Future<void> capture(String name)async{if(font==null||icons==null)return;await t.runAsync(()async{final image=await (key.currentContext!.findRenderObject() as RenderRepaintBoundary).toImage(pixelRatio:2);final data=await image.toByteData(format:ui.ImageByteFormat.png);await File('/tmp/$name.png').writeAsBytes(data!.buffer.asUint8List());});}
+  Future<void> capture(String name)async{await t.runAsync(()async{final image=await (key.currentContext!.findRenderObject() as RenderRepaintBoundary).toImage(pixelRatio:2);final data=await image.toByteData(format:ui.ImageByteFormat.png);await File('/tmp/$name.png').writeAsBytes(data!.buffer.asUint8List());});}
   await capture('next-bookmark-reader-large');
   await t.tap(find.byTooltip('العلامات المرجعية'));await t.pumpAndSettle();expect(t.takeException(),isNull);
   await capture('next-bookmark-sheet-large');

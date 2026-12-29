@@ -24,11 +24,12 @@ void main() {
                     File('assets/fonts/Cairo-Regular.ttf').readAsBytesSync()))))
               .load();
           const icons = String.fromEnvironment('MATERIAL_ICONS_FONT');
-          if (icons.isNotEmpty)
+          if (icons.isNotEmpty) {
             await (FontLoader('MaterialIcons')
                   ..addFont(Future.value(
                       ByteData.sublistView(File(icons).readAsBytesSync()))))
                 .load();
+          }
           final semantics = tester.ensureSemantics();
           final plan = KhatmaPlan(
               id: 'header',
@@ -88,7 +89,7 @@ void main() {
           }
           expect(tester.takeException(), isNull);
           const directory = String.fromEnvironment('KHATMA_HEADER_PIXELS');
-          if (directory.isNotEmpty)
+          if (directory.isNotEmpty) {
             await tester.runAsync(() async {
               final image = await (boundary.currentContext!.findRenderObject()
                       as RenderRepaintBoundary)
@@ -99,6 +100,7 @@ void main() {
                   .writeAsBytes(bytes!.buffer.asUint8List());
               image.dispose();
             });
+          }
           if (directory.isNotEmpty) {
             tester
                 .state<ScrollableState>(find.byType(Scrollable).first)

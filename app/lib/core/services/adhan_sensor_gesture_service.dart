@@ -78,8 +78,9 @@ class AdhanSensorGestureService extends ChangeNotifier {
             throw StateError('Sensor choice was not saved');
           }
           await prefs.reload();
-          if (prefs.get(key) != enabled)
+          if (prefs.get(key) != enabled) {
             throw StateError('Sensor readback changed');
+          }
         } catch (e, stack) {
           AppLogger.warn('AdhanSensorGestureService._saveChoice', e, stack);
           // A rejected write may still update the plugin's optimistic cache.

@@ -1,9 +1,8 @@
 import 'dart:io';
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/services/source_font_support.dart';
+import 'package:almomin/core/services/source_font_support.dart';
 void main(){
  TestWidgetsFlutterBinding.ensureInitialized();
  test('bundled source font license is readable and registration is idempotent',()async{

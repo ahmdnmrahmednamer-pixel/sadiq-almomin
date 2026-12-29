@@ -26,7 +26,9 @@ void main() {
             call.method == 'areNotificationsEnabled' ||
             call.method == 'canScheduleExactNotifications' ||
             call.method == 'requestNotificationsPermission' ||
-            call.method == 'requestExactAlarmsPermission') return true;
+            call.method == 'requestExactAlarmsPermission') {
+          return true;
+        }
         return null;
       });
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger

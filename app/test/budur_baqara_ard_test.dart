@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/services/budur_source.dart';
-import '../lib/core/models/ayah.dart';
-import '../lib/core/models/surah.dart';
+import 'package:almomin/core/services/budur_source.dart';
+import 'package:almomin/core/models/ayah.dart';
+import 'package:almomin/core/models/surah.dart';
 
 // Regression: Baqara passage 402 groups both mentions of الأرض in 2:255
 // (ما في الأرض and والأرض) under the author's "معا" label, with وبإذنه in the

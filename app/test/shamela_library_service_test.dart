@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/services/shamela_library_service.dart';
+import 'package:almomin/core/services/shamela_library_service.dart';
 
 class FixtureAdapter implements HttpClientAdapter {
   final bool offline;
@@ -12,10 +12,11 @@ class FixtureAdapter implements HttpClientAdapter {
   @override
   Future<ResponseBody> fetch(RequestOptions options,
       Stream<Uint8List>? requestStream, Future<dynamic>? cancelFuture) async {
-    if (offline)
+    if (offline) {
       throw DioException.connectionError(
           requestOptions: options, reason: 'offline fixture');
-    if (options.uri.path.startsWith('/book/'))
+    }
+    if (options.uri.path.startsWith('/book/')) {
       return ResponseBody.fromString(
           category == null
               ? '<html><title>Unknown classification</title></html>'
@@ -24,6 +25,7 @@ class FixtureAdapter implements HttpClientAdapter {
           headers: {
             Headers.contentTypeHeader: ['text/html']
           });
+    }
     return ResponseBody.fromString(
         jsonEncode({
           'results': {

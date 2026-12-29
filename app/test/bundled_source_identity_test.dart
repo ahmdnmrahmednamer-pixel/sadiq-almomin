@@ -3,8 +3,8 @@ import 'dart:io';
 import 'package:archive/archive.dart';
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/services/bundled_tafsir_source.dart';
-import '../lib/core/services/tafsir_service.dart';
+import 'package:almomin/core/services/bundled_tafsir_source.dart';
+import 'package:almomin/core/services/tafsir_service.dart';
 
 /// Independent real-asset identity coverage: decodes the bundled bytes on disk
 /// (manifest identity + sha256, same as the loader) and ties the service output
@@ -14,7 +14,7 @@ Map<String, dynamic> decodeChapter(String bundledId, int surah) {
   expect(manifest['edition'], bundledId);
   final chapter = manifest['surahs']['$surah'] as Map<String, dynamic>;
   final parts = [for (var n = 1; n <= (chapter['parts'] as int); n++) File('assets/data/tafsir_${bundledId}_${surah}_$n.b64').readAsStringSync()];
-  final bytes = GZipDecoder().decodeBytes(base64Decode(parts.map((p) => p.trim()).join()));
+  final bytes = const GZipDecoder().decodeBytes(base64Decode(parts.map((p) => p.trim()).join()));
   expect(sha256.convert(bytes).toString(), chapter['sha256']);
   return jsonDecode(utf8.decode(bytes)) as Map<String, dynamic>;
 }

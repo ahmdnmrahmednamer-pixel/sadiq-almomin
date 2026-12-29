@@ -60,7 +60,9 @@ class BudurSource {
     for (final grant in _validSharedGrants(source)) {
       if (ayahNumber == 0 && surahId == grant.physicalSurah) continue;
       if (!grant.ranges.any((r) => r.$1 == surahId &&
-          (ayahNumber == 0 || (r.$2 <= ayahNumber && ayahNumber <= r.$3)))) continue;
+          (ayahNumber == 0 || (r.$2 <= ayahNumber && ayahNumber <= r.$3)))) {
+        continue;
+      }
       final raw = source.substring(grant.start, grant.end);
       final text = raw.replaceAll(
           RegExp(r'\s*الجزء:\s*\d+\s*¦\s*الصفحة:\s*\d+\s*'), '\n\n').trim();
@@ -73,11 +75,15 @@ class BudurSource {
   static Iterable<BudurSharedContextGrant> _validSharedGrants(String source) sync* {
     for (final grant in budurSharedContextGrants) {
       if (grant.start < 0 || grant.end > source.length ||
-          grant.labelStart < 0 || grant.labelEnd > grant.start) continue;
+          grant.labelStart < 0 || grant.labelEnd > grant.start) {
+        continue;
+      }
       final label = source.substring(grant.labelStart, grant.labelEnd);
       final raw = source.substring(grant.start, grant.end);
       if (sha256.convert(utf8.encode(label)).toString() != grant.labelSha256 ||
-          sha256.convert(utf8.encode(raw)).toString() != grant.sha256) continue;
+          sha256.convert(utf8.encode(raw)).toString() != grant.sha256) {
+        continue;
+      }
       yield grant;
     }
   }
@@ -177,8 +183,9 @@ class BudurSource {
       var last = b - 1;
       final included = pages.where((p) => p.start >= a && p.end <= b).toList();
       if (included.isNotEmpty &&
-          source.substring(included.last.end, b).trim().isEmpty)
+          source.substring(included.last.end, b).trim().isEmpty) {
         last = included.last.start - 1;
+      }
       texts.add(text);
       ranges.add([pageAt(a), pageAt(last)]);
       final q = BudurVerseLinker.quotes(text);
@@ -250,7 +257,9 @@ class BudurSource {
     int? passageIndexedEnd(int i) {
       final grant = budurPassageIndexedQuarterEnds['${surah.id}:$i'];
       if (grant == null || contextAt(i) != grant.$2 ||
-          !texts[i].contains(grant.$3)) return null;
+          !texts[i].contains(grant.$3)) {
+        return null;
+      }
       // The independently identified end phrase must remain unique in the
       // current Quran and actually terminate the target verse. The source
       // paragraph remains unchanged and does not acquire an ordinary link.
@@ -258,17 +267,23 @@ class BudurSource {
       if (hits.length != 1 || hits.single.ayah != grant.$1) return null;
       final target = ayahs.where((a) => a.ayahNumber == grant.$1).toList();
       if (target.length != 1 || !BudurVerseLinker.normalize(
-          target.single.textUthmani).endsWith(grant.$4)) return null;
+          target.single.textUthmani).endsWith(grant.$4)) {
+        return null;
+      }
       return grant.$1;
     }
     int? boundedEnd(int i) {
       final grant = budurBoundedQuarterEnds['${surah.id}:$i'];
       if (grant == null || contextAt(i) != grant.$2 ||
-          !(grant.$3 < i && i < grant.$4)) return null;
+          !(grant.$3 < i && i < grant.$4)) {
+        return null;
+      }
       final lower = independentEnd(grant.$3);
       final upper = independentEnd(grant.$4);
       if (lower == null || upper == null ||
-          !(lower < grant.$1 && grant.$1 < upper)) return null;
+          !(lower < grant.$1 && grant.$1 < upper)) {
+        return null;
+      }
       return BudurVerseLinker.quotes(texts[i]).any((q) =>
           verseIndex.occurrences(q).any((c) => c.ayah == grant.$1))
           ? grant.$1 : null;
@@ -281,8 +296,9 @@ class BudurSource {
       // position but never classifies as a structural summary marker.
       final nonSummary = budurNonSummaryMarkers['${surah.id}:$i'];
       if (!(nonSummary != null && contextAt(i) == nonSummary) &&
-          (text.startsWith('الممال') || text.startsWith('المدغم')))
+          (text.startsWith('الممال') || text.startsWith('المدغم'))) {
         summary = true;
+      }
       final qs = BudurVerseLinker.quotes(text);
       if (summary && !sharedBlocks[i] && qs.isNotEmpty && quarterEnd != null) {
         final candidates =
@@ -290,7 +306,9 @@ class BudurSource {
         if (candidates.isNotEmpty &&
             qs.every(
                 (q) => verseIndex.occurrences(q).isNotEmpty) &&
-            candidates.every((c) => c.ayah > quarterEnd!)) summary = false;
+            candidates.every((c) => c.ayah > quarterEnd!)) {
+          summary = false;
+        }
       }
       if (summary) blocks[i] = true;
       if (text.contains('آخر الربع') || text.contains('منتهى الربع')) {
@@ -356,8 +374,9 @@ class BudurSource {
       final qs = BudurVerseLinker.quotes(texts[i]);
       if (qs.length != 1) continue;
       final hits = verseIndex.occurrences(expected.$2);
-      if (hits.length == 1 && hits.single.ayah == expected.$1)
+      if (hits.length == 1 && hits.single.ayah == expected.$1) {
         links[i] = [expected.$1];
+      }
     }
     // Three further standalone references were inspected against the two
     // distinct Qasas loci and the Sajda locus. Context phrases are exact
@@ -375,8 +394,9 @@ class BudurSource {
       final expected = reviewedAima[surah.id]?[texts[i]];
       if (expected == null) continue;
       final hits = verseIndex.occurrences(expected.$2);
-      if (hits.length == 1 && hits.single.ayah == expected.$1)
+      if (hits.length == 1 && hits.single.ayah == expected.$1) {
         links[i] = [expected.$1];
+      }
     }
     // Repeated headings here are disambiguated only by inspected adjacent
     // original source entries, not a default first-occurrence rule.
@@ -408,8 +428,9 @@ class BudurSource {
       final expected = reviewedContexts[surah.id]?[texts[i]];
       if (expected == null || !texts[i + 1].startsWith(expected.$3)) continue;
       final hits = verseIndex.occurrences(expected.$2);
-      if (hits.length == 1 && hits.single.ayah == expected.$1)
+      if (hits.length == 1 && hits.single.ayah == expected.$1) {
         links[i] = [expected.$1];
+      }
     }
     // Inspected list headings name separate Quran words, not a
     // contiguous quotation. Require the original paragraph and every whole-

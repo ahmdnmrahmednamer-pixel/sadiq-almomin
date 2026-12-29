@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:typed_data';
 import 'package:archive/archive.dart';
 import 'package:crypto/crypto.dart';
 import 'package:dio/dio.dart';
@@ -20,7 +19,7 @@ void main(){
  late List<String> reads;
  setUp((){
   for(final path in ['assets/data/lubab_verse_index.json','assets/data/lubab_book_manifest.json','assets/data/lubab_book_1.b64']){rootBundle.evict(path);}
-  final bytes=utf8.encode(jsonEncode({'contents':[{'id':1,'text':sample}]}));packed=base64Encode(GZipEncoder().encode(bytes));
+  final bytes=utf8.encode(jsonEncode({'contents':[{'id':1,'text':sample}]}));packed=base64Encode(const GZipEncoder().encode(bytes));
   metadata={'bookId':69,'source':LubabSource.sourceUrl,'parts':1,'sha256':sha256.convert(bytes).toString(),'contentCount':1};
   index={'bookId':69,'provider':'quranpedia.net','linkType':'explicit_heading_quote','records':[{'surah':2,'ayah':3,'segments':[{'id':1,'from':0,'to':sample.runes.length}]}],'pages':[{'id':1,'page':1,'sha256':sha256.convert(utf8.encode(sample)).toString()}]};
   adapter=CountDeniedHttp();reads=[];

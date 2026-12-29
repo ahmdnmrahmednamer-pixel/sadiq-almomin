@@ -38,10 +38,13 @@ void main() {
             const MethodChannel('dexterous.com/flutter/local_notifications'),
             (call) async {
       if (call.method == 'initialize' ||
-          call.method == 'canScheduleExactNotifications') return true;
+          call.method == 'canScheduleExactNotifications') {
+        return true;
+      }
       if (call.method == 'areNotificationsEnabled') return permission;
-      if (call.method == 'getNotificationAppLaunchDetails')
+      if (call.method == 'getNotificationAppLaunchDetails') {
         return {'notificationLaunchedApp': false};
+      }
       if (call.method == 'cancelAll') pending.clear();
       if (call.method == 'cancel') {
         final id = (call.arguments as Map)['id'] as int;

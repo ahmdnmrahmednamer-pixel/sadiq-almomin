@@ -45,11 +45,12 @@ void main() {
           .load();
     }
     final iconPath = Platform.environment['MATERIAL_ICONS_FONT'];
-    if (iconPath != null)
+    if (iconPath != null) {
       await (FontLoader('MaterialIcons')
             ..addFont(Future.value(
                 ByteData.sublistView(File(iconPath).readAsBytesSync()))))
           .load();
+    }
     await tester.runAsync(() async {
       await AudioDownloadService.instance.init();
       await StoriesService.instance.init(forceReload: true);
@@ -150,7 +151,9 @@ void main() {
       expect(StoriesService.instance.getDownloadedStories(), isEmpty);
       expect(IslamicAudioService.instance.getDownloadedTracks(), isEmpty);
     } finally {
-      for (final dir in dirs) Process.runSync('chmod', ['0755', dir.path]);
+      for (final dir in dirs) {
+        Process.runSync('chmod', ['0755', dir.path]);
+      }
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pumpAndSettle();
       semantics.dispose();

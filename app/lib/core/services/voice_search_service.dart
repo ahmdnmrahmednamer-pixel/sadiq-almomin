@@ -112,8 +112,9 @@ class VoiceSearchService extends ChangeNotifier {
       }
       if (_current(generation)) {
         _status = available ? VoiceSearchStatus.idle : VoiceSearchStatus.error;
-        if (!available)
+        if (!available) {
           _errorMessage = 'خدمة التعرف الصوتي غير متاحة حالياً على هذا الجهاز';
+        }
         notifyListeners();
       }
       return available;

@@ -49,11 +49,12 @@ void main() {
           .load();
     }
     const icons = String.fromEnvironment('MATERIAL_ICONS_FONT');
-    if (icons.isNotEmpty)
+    if (icons.isNotEmpty) {
       await (FontLoader('MaterialIcons')
             ..addFont(Future.value(
                 ByteData.sublistView(File(icons).readAsBytesSync()))))
           .load();
+    }
   });
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
@@ -87,10 +88,11 @@ void main() {
         } else {
           engine.registerAudioFocus();
         }
-        if (phase == 'before-engine')
+        if (phase == 'before-engine') {
           pending.complete(AudioSource.uri(Uri.parse(story.audioUrl)));
-        else
+        } else {
           player.sourceGate!.complete();
+        }
         await t.pump();
         await t.pump(const Duration(milliseconds: 300));
         expect(player.starts, 0);
@@ -214,7 +216,7 @@ void main() {
       await t.pumpAndSettle();
       expect(t.takeException(), isNull);
       final dir = Platform.environment['STORY_LIFETIME_PIXELS_DIR'];
-      if (dir != null)
+      if (dir != null) {
         await t.runAsync(() async {
           final image = await (boundary.currentContext!.findRenderObject()
                   as RenderRepaintBoundary)
@@ -224,6 +226,7 @@ void main() {
               .writeAsBytes(bytes!.buffer.asUint8List());
           image.dispose();
         });
+      }
       await t.pumpWidget(const SizedBox());
     });
   }

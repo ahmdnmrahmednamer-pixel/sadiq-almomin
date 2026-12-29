@@ -1,6 +1,6 @@
 import 'dart:io';import 'dart:convert';import 'dart:ui' as ui;
 import 'package:flutter/material.dart';import 'package:flutter/rendering.dart';import 'package:flutter/services.dart';import 'package:flutter_test/flutter_test.dart';import 'package:shared_preferences/shared_preferences.dart';
-import '../lib/core/services/settings_service.dart';import '../lib/core/services/source_font_support.dart';import '../lib/features/settings/widgets/settings_about_modal.dart';
+import 'package:almomin/core/services/settings_service.dart';import 'package:almomin/core/services/source_font_support.dart';import 'package:almomin/features/settings/widgets/settings_about_modal.dart';
 void main(){testWidgets('font license has an accessible in-app route at320pixels',(t)async{
  TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMessageHandler('flutter/assets',(m)async{final f=File(utf8.decode(m!.buffer.asUint8List()));return f.existsSync()?ByteData.sublistView(f.readAsBytesSync()):null;});
  SharedPreferences.setMockInitialValues({});registerSourceFontLicense();

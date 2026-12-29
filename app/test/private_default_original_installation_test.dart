@@ -1,7 +1,7 @@
 import 'dart:io';import 'dart:convert';
 import 'dart:typed_data';
 import 'package:flutter/services.dart';import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/services/budur_source.dart';import '../lib/core/services/jadwal_source.dart';
+import 'package:almomin/core/services/budur_source.dart';import 'package:almomin/core/services/jadwal_source.dart';
 class DenyInstallationHttp extends HttpOverrides{int calls=0;@override HttpClient createHttpClient(SecurityContext?context){calls++;throw StateError('Network denied');}}
 void main(){
  TestWidgetsFlutterBinding.ensureInitialized();final denied=DenyInstallationHttp();var corrupt='';

@@ -18,12 +18,15 @@ void main() {
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(channel, (call) async {
         if (call.method == 'initialize') return true;
-        if (call.method == 'getNotificationAppLaunchDetails')
+        if (call.method == 'getNotificationAppLaunchDetails') {
           return {'notificationLaunchedApp': false};
+        }
         if (call.method == 'areNotificationsEnabled' ||
             call.method == 'requestNotificationsPermission' ||
             call.method == 'requestExactAlarmsPermission' ||
-            call.method == 'canScheduleExactNotifications') return true;
+            call.method == 'canScheduleExactNotifications') {
+          return true;
+        }
         if (call.method == 'zonedSchedule' &&
             (call.arguments as Map)['id'] == id) {
           eveningAttempts++;

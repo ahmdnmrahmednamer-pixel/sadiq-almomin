@@ -24,11 +24,12 @@ void main() {
                 File('assets/fonts/Cairo-Regular.ttf').readAsBytesSync()))))
           .load();
       const icons = String.fromEnvironment('MATERIAL_ICONS_FONT');
-      if (icons.isNotEmpty)
+      if (icons.isNotEmpty) {
         await (FontLoader('MaterialIcons')
               ..addFont(Future.value(
                   ByteData.sublistView(File(icons).readAsBytesSync()))))
             .load();
+      }
       final boundary = GlobalKey();
       await tester.pumpWidget(RepaintBoundary(
           key: boundary,
@@ -63,7 +64,7 @@ void main() {
               'Clearing must keep history visible, not restart the retired typed query');
       expect(tester.widget<TextField>(input).controller!.text, isEmpty);
       const directory = String.fromEnvironment('SEARCH_SESSION_PIXELS');
-      if (directory.isNotEmpty)
+      if (directory.isNotEmpty) {
         await tester.runAsync(() async {
           final image = await (boundary.currentContext!.findRenderObject()
                   as RenderRepaintBoundary)
@@ -73,6 +74,7 @@ void main() {
               .writeAsBytes(bytes!.buffer.asUint8List());
           image.dispose();
         });
+      }
       await tester.pumpWidget(const SizedBox.shrink());
     });
   }

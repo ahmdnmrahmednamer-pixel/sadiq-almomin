@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/services/budur_source.dart';
-import '../lib/core/models/ayah.dart';
-import '../lib/core/models/surah.dart';
+import 'package:almomin/core/services/budur_source.dart';
+import 'package:almomin/core/models/ayah.dart';
+import 'package:almomin/core/models/surah.dart';
 void main() {
  test('nine source-grounded quarter ends release the reviewed 71 keys', () {
  final src = utf8.decode(gzip.decode(File('assets/data/budur-original.gz').readAsBytesSync()));

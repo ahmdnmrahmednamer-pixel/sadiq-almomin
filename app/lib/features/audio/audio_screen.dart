@@ -186,7 +186,9 @@ class _AudioScreenState extends State<AudioScreen> {
       return;
     }
     if (!mounted || request != _playRequest ||
-        focusAtLoad != FastAudioService.instance.activePlaybackToken) return;
+        focusAtLoad != FastAudioService.instance.activePlaybackToken) {
+      return;
+    }
     setState(() {
       _playbackError = null;
       _currentSurah = surah;

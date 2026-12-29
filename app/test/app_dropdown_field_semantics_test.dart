@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../lib/core/services/settings_service.dart';
-import '../lib/core/ui/app_dropdown_field.dart';
+import 'package:almomin/core/services/settings_service.dart';
+import 'package:almomin/core/ui/app_dropdown_field.dart';
 
 List<String> dump(WidgetTester t) {
   final out = <String>[];

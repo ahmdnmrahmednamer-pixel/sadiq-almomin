@@ -162,11 +162,12 @@ void main() {
                 File('assets/fonts/Cairo-Regular.ttf').readAsBytesSync()))))
           .load();
       const icons = String.fromEnvironment('MATERIAL_ICONS_FONT');
-      if (icons.isNotEmpty)
+      if (icons.isNotEmpty) {
         await (FontLoader('MaterialIcons')
               ..addFont(Future.value(
                   ByteData.sublistView(File(icons).readAsBytesSync()))))
             .load();
+      }
       tester.view.physicalSize = const Size(360, 900);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
@@ -203,7 +204,7 @@ void main() {
       expect(find.textContaining('تعذر حفظ إعداد التحكم'), findsOneWidget);
       expect(tester.takeException(), isNull);
       final directory = Platform.environment['SENSOR_PIXELS'];
-      if (directory != null)
+      if (directory != null) {
         await tester.runAsync(() async {
           final image = await (boundary.currentContext!.findRenderObject()
                   as RenderRepaintBoundary)
@@ -213,6 +214,7 @@ void main() {
               .writeAsBytes(bytes!.buffer.asUint8List());
           image.dispose();
         });
+      }
       store.reject = false;
       await tester.tap(toggle);
       await tester.pump();

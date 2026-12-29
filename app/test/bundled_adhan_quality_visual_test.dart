@@ -42,7 +42,7 @@ void main() {
       expect(find.text(track.quality), findsOneWidget);
       expect(t.takeException(), isNull);
       final dir = Platform.environment['QUALITY_SCREENSHOT_DIR'];
-      if (dir != null)
+      if (dir != null) {
         await t.runAsync(() async {
           final image = await (key.currentContext!.findRenderObject()
                   as RenderRepaintBoundary)
@@ -51,6 +51,7 @@ void main() {
           await File('$dir/quality-$scale.png')
               .writeAsBytes(bytes!.buffer.asUint8List());
         });
+      }
       await t.pumpWidget(const SizedBox());
       await service.stop();
       service.disableNativePlayerForTesting = false;

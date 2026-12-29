@@ -1,10 +1,10 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/models/ayah.dart';
-import '../lib/core/models/surah.dart';
-import '../lib/core/services/budur_source.dart';
-import '../lib/core/services/budur_reference_resolver.dart';
+import 'package:almomin/core/models/ayah.dart';
+import 'package:almomin/core/models/surah.dart';
+import 'package:almomin/core/services/budur_source.dart';
+import 'package:almomin/core/services/budur_reference_resolver.dart';
 
 void main() {
   test(

@@ -27,7 +27,7 @@ class BundledOriginalBook {
     if(sha256.convert(packed).toString()!=compressedSha256) {
       throw const FormatException('Bundled book compressed checksum mismatch');
     }
-    final bytes=GZipDecoder().decodeBytes(packed);
+    final bytes=const GZipDecoder().decodeBytes(packed);
     if(bytes.length!=originalBytes || sha256.convert(bytes).toString()!=originalSha256) {
       throw const FormatException('Bundled book original checksum mismatch');
     }

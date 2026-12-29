@@ -4,12 +4,12 @@ import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../lib/core/models/surah.dart';
-import '../lib/core/services/quran_repository.dart';
-import '../lib/core/services/settings_service.dart';
-import '../lib/features/mushaf/surah_reader_screen.dart';
-import '../lib/features/mushaf/page_mode_mushaf_screen.dart';
-import '../lib/features/mushaf/widgets/ayah_interaction.dart';
+import 'package:almomin/core/models/surah.dart';
+import 'package:almomin/core/services/quran_repository.dart';
+import 'package:almomin/core/services/settings_service.dart';
+import 'package:almomin/features/mushaf/surah_reader_screen.dart';
+import 'package:almomin/features/mushaf/page_mode_mushaf_screen.dart';
+import 'package:almomin/features/mushaf/widgets/ayah_interaction.dart';
 
 // Synthetic UI fixtures, not Quran content and never shipped in app assets.
 const surah = Surah(id: 1, nameAr: 'سورة اختبارية', nameSimple: 'اختبار', revelationPlace: 'makkah', revelationOrder: 1, ayahCount: 3, hasBasmala: false, pageStart: 1, pageEnd: 1);

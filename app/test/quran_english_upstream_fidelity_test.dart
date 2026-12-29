@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/services/quran_english_source.dart';
+import 'package:almomin/core/services/quran_english_source.dart';
 
 // Expected values: per-verse SHA-256 of (translation NUL footnotes) taken from the
 // upstream QuranEnc SQLite (download sha256 in the fixture), NOT from the bundle.
@@ -29,9 +29,11 @@ void main(){
     final v=(await source.fetch(1,1))!;
     expect(h('${v.text}.',v.footnotes),isNot((fx['rows'] as Map)['1:1']));
     final k=(fx['rows'] as Map).keys.firstWhere((x)=>true);
-    var withFoot;
+    QuranEnglishVerse? withFoot;
     for(final e in (fx['rows'] as Map).keys){final p=e.split(':');final w=(await source.fetch(int.parse(p[0]),int.parse(p[1])))!;if(w.footnotes.isNotEmpty){withFoot=w;break;}}
-    expect(h(withFoot.text,''),isNot(h(withFoot.text,withFoot.footnotes)));
+    expect(withFoot,isNotNull);
+    final foot=withFoot!;
+    expect(h(foot.text,''),isNot(h(foot.text,foot.footnotes)));
     expect(k,isNotEmpty);
   });
 }

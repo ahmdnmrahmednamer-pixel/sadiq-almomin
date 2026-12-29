@@ -30,11 +30,12 @@ void main() {
                 .load();
           }
           const icons = String.fromEnvironment('MATERIAL_ICONS_FONT');
-          if (icons.isNotEmpty)
+          if (icons.isNotEmpty) {
             await (FontLoader('MaterialIcons')
                   ..addFont(Future.value(
                       ByteData.sublistView(File(icons).readAsBytesSync()))))
                 .load();
+          }
         });
         final semantics = tester.ensureSemantics();
 
@@ -121,7 +122,7 @@ void main() {
             expect(tester.takeException(), isNull);
             if (fast.id == 'monday_thursday' || fast.id == 'shaban_fasting') {
               const directory = String.fromEnvironment('FAST_LAYOUT_PIXELS');
-              if (directory.isNotEmpty)
+              if (directory.isNotEmpty) {
                 await tester.runAsync(() async {
                   final image = await (boundary.currentContext!
                           .findRenderObject() as RenderRepaintBoundary)
@@ -132,6 +133,7 @@ void main() {
                       .writeAsBytes(bytes!.buffer.asUint8List());
                   image.dispose();
                 });
+              }
             }
           }
         } finally {

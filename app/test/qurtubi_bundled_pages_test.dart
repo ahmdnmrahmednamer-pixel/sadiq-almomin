@@ -1,6 +1,6 @@
 import 'dart:convert';import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/services/bundled_tafsir_source.dart';
+import 'package:almomin/core/services/bundled_tafsir_source.dart';
 void main(){TestWidgetsFlutterBinding.ensureInitialized();test('Qurtubi printed-heading bundle retains original source and all context keys',()async{
  final source=BundledTafsirSource(readAsset:(path)=>File(path).readAsString());
  final quran=jsonDecode(await File('assets/data/quran_ayahs.json').readAsString())as Map;var n=0;

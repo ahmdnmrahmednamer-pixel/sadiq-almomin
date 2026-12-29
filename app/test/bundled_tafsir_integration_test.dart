@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../lib/core/services/settings_service.dart';
-import '../lib/core/services/bundled_tafsir_source.dart';
-import '../lib/features/mushaf/widgets/tafsir_viewer_sheet.dart';
-import 'dart:convert';import 'dart:io';import 'package:dio/dio.dart';import 'package:flutter/services.dart';import 'package:flutter_test/flutter_test.dart';import '../lib/core/services/tafsir_service.dart';import '../lib/core/services/verse_source_client.dart';import '../lib/core/services/quran_repository.dart';
+import 'package:almomin/core/services/settings_service.dart';
+import 'package:almomin/core/services/bundled_tafsir_source.dart';
+import 'package:almomin/features/mushaf/widgets/tafsir_viewer_sheet.dart';
+import 'dart:convert';import 'dart:io';import 'package:dio/dio.dart';import 'package:flutter/services.dart';import 'package:flutter_test/flutter_test.dart';import 'package:almomin/core/services/tafsir_service.dart';import 'package:almomin/core/services/verse_source_client.dart';import 'package:almomin/core/services/quran_repository.dart';
 class NoNetwork implements HttpClientAdapter{
  @override Future<ResponseBody> fetch(RequestOptions o,Stream<Uint8List>? s,Future<dynamic>? c)async=>throw StateError('Network forbidden in bundled test');
  @override void close({bool force=false}){}

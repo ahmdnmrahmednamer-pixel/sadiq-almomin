@@ -98,8 +98,9 @@ void main() {
               await Future<void>.delayed(const Duration(milliseconds: 5));
             });
             if (tick >= 5 &&
-                find.byType(CircularProgressIndicator).evaluate().isEmpty)
+                find.byType(CircularProgressIndicator).evaluate().isEmpty) {
               break;
+            }
           }
           await tester.pumpAndSettle();
         }

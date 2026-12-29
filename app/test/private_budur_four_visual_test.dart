@@ -1,6 +1,6 @@
 import 'dart:io';import 'dart:convert';import 'dart:ui' as ui;
 import 'package:flutter/material.dart';import 'package:flutter/rendering.dart';import 'package:flutter/services.dart';import 'package:flutter_test/flutter_test.dart';import 'package:shared_preferences/shared_preferences.dart';
-import '../lib/core/services/settings_service.dart';import '../lib/core/services/quran_repository.dart';import '../lib/features/mushaf/screens/qiraat_mushaf_screen.dart';import '../lib/features/mushaf/screens/quran_irab_screen.dart';
+import 'package:almomin/core/services/settings_service.dart';import 'package:almomin/core/services/quran_repository.dart';import 'package:almomin/features/mushaf/screens/qiraat_mushaf_screen.dart';import 'package:almomin/features/mushaf/screens/quran_irab_screen.dart';
 class DenyReaderHttp extends HttpOverrides{int calls=0;@override HttpClient createHttpClient(SecurityContext?c){calls++;throw StateError('No network in default reader acceptance');}}
 void main(){testWidgets('default installed readers and four exact context labels at320pixels',(t)async{
  final deny=DenyReaderHttp();HttpOverrides.global=deny;addTearDown(()=>HttpOverrides.global=null);

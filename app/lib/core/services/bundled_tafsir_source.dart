@@ -60,7 +60,7 @@ class BundledTafsirSource {
     if(meta==null)return const [];
     if(meta is! Map || meta['parts'] is! int || meta['parts']<1 || meta['parts']>100)throw const FormatException('Invalid book sections metadata');
     final parts=await Future.wait([for(var n=1;n<=meta['parts'];n++)readAsset('assets/data/tafsir_${edition}_sections_$n.b64')]);
-    final bytes=GZipDecoder().decodeBytes(base64Decode(parts.map((p)=>p.trim()).join()));
+    final bytes=const GZipDecoder().decodeBytes(base64Decode(parts.map((p)=>p.trim()).join()));
     if(sha256.convert(bytes).toString()!=meta['sha256'])throw const FormatException('Book sections checksum mismatch');
     final value=jsonDecode(utf8.decode(bytes));
     if(value is! Map || value['bookId']!=manifest['book']['id'] || value['sections'] is! List)throw const FormatException('Book sections identity mismatch');
@@ -81,7 +81,7 @@ class BundledTafsirSource {
     final meta=await _manifest(edition);final chapter=meta['surahs']['$surah'];
     if(chapter==null)throw const FormatException('Missing tafsir chapter');
     final parts=await Future.wait([for(var n=1;n<=(chapter['parts'] as int);n++)readAsset('assets/data/tafsir_${edition}_${surah}_$n.b64')]);
-    final bytes=GZipDecoder().decodeBytes(base64Decode(parts.map((p)=>p.trim()).join()));
+    final bytes=const GZipDecoder().decodeBytes(base64Decode(parts.map((p)=>p.trim()).join()));
     if(sha256.convert(bytes).toString()!=chapter['sha256'])throw const FormatException('Tafsir checksum mismatch');
     final value=jsonDecode(utf8.decode(bytes)) as Map<String,dynamic>;
     if(value['bookId']!=meta['book']['id'] || value['surah']!=surah || value['locations'] is! Map || value['pages'] is! List)throw const FormatException('Tafsir chapter identity mismatch');

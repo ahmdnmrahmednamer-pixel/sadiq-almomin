@@ -85,8 +85,9 @@ void main() {
       (tester) async {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(SystemChannels.platform, (call) async {
-      if (call.method == 'Clipboard.getData')
+      if (call.method == 'Clipboard.getData') {
         throw PlatformException(code: 'clipboard-denied');
+      }
       return null;
     });
     await open(tester);

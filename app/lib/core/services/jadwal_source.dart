@@ -44,7 +44,7 @@ class JadwalSource {
         storageDirectory = storageDirectory ?? getApplicationSupportDirectory;
   static Future<Map<String, dynamic>> _assetIndex() async {
     final chunks = await Future.wait([for(var n=1;n<=2;n++) rootBundle.loadString('assets/data/jadwal_index_$n.b64')]);
-    return jsonDecode(utf8.decode(GZipDecoder().decodeBytes(base64Decode(chunks.map((c)=>c.trim()).join())))) as Map<String,dynamic>;
+    return jsonDecode(utf8.decode(const GZipDecoder().decodeBytes(base64Decode(chunks.map((c)=>c.trim()).join())))) as Map<String,dynamic>;
   }
 
   // DOM parsing malformed table markup can reorder source paragraphs. Remove

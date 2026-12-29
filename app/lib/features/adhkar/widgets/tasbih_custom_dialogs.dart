@@ -69,7 +69,7 @@ void showTasbihCustomTargetDialog(BuildContext context, {required TextEditingCon
                   child: Text(validationError!, maxLines: 3),
                 ),
           hintText: 'مثال: 33، 100، 1000',
-          border: OutlineInputBorder(),
+          border: const OutlineInputBorder(),
         ),
         textAlign: TextAlign.center,
       ),

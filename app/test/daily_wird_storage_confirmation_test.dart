@@ -14,7 +14,7 @@ import 'package:almomin/core/services/daily_wird_service.dart';
 import 'package:almomin/core/services/backup_restore_service.dart';
 
 class WirdStore extends InMemorySharedPreferencesStore {
-  WirdStore(Map<String, Object> data) : super.withData(data);
+  WirdStore(super.data) : super.withData();
   bool reject = false, throwing = false;
   Completer<void>? gate;
   int writes = 0;
@@ -22,9 +22,10 @@ class WirdStore extends InMemorySharedPreferencesStore {
   Future<bool> setValue(String type, String key, Object value) {
     if (key == 'flutter.daily_wird_records_v1') {
       writes++;
-      if (gate != null)
+      if (gate != null) {
         return gate!.future.then((_) async =>
             reject ? false : await super.setValue(type, key, value));
+      }
       if (throwing) throw PlatformException(code: 'storage');
       if (reject) return Future.value(false);
     }
@@ -58,7 +59,7 @@ void main() {
       await prefs.reload();
       expect(jsonDecode(prefs.getString('daily_wird_records_v1')!), initial);
     });
-    for (final replace in [false, true])
+    for (final replace in [false, true]) {
       test(
           'backup import failure keeps live record replace=$replace throw=$throwing',
           () async {
@@ -76,6 +77,7 @@ void main() {
         expect(success, false);
         expect(service.exportData(), initial);
       });
+    }
   }
 
   test('concurrent different toggles serialize without losing either task',
@@ -139,7 +141,7 @@ void main() {
     expect(service.getTodayPoints(day), 45);
     expect(service.getTodayCompletionRatio(day), .25);
   });
-  for (final replace in [false, true])
+  for (final replace in [false, true]) {
     test('successful import preserves merge choice replace=$replace', () async {
       await service.importData({
         '2026-11-21': ['wird_quran_portion'],
@@ -154,6 +156,7 @@ void main() {
       expect(service.getCompletedToday(DateTime(2026, 11, 22)),
           {'wird_morning_adhkar'});
     });
+  }
   test('queued import snapshots caller data before waiting', () async {
     store.gate = Completer<void>();
     final toggle = service.toggleTask('wird_quran_portion', day);
@@ -184,7 +187,7 @@ void main() {
     await service.init(forceReload: true);
     expect(service.exportData(), isEmpty);
   });
-  for (final scale in [1.0, 2.0])
+  for (final scale in [1.0, 2.0]) {
     testWidgets('actual task rejects then saves retry at $scale', (t) async {
       await t.runAsync(() async {
         await SettingsService.instance.init(forceReload: true);
@@ -196,11 +199,12 @@ void main() {
               .load();
         }
         const icons = String.fromEnvironment('MATERIAL_ICONS_FONT');
-        if (icons.isNotEmpty)
+        if (icons.isNotEmpty) {
           await (FontLoader('MaterialIcons')
                 ..addFont(Future.value(
                     ByteData.sublistView(File(icons).readAsBytesSync()))))
               .load();
+        }
       });
       t.view.physicalSize = const Size(420, 1000);
       t.view.devicePixelRatio = 1;
@@ -240,7 +244,7 @@ void main() {
                 (w) => w is Semantics && w.properties.liveRegion == true),
             findsAtLeastNWidgets(1));
         final dir = Platform.environment['WIRD_PIXELS'];
-        if (dir != null)
+        if (dir != null) {
           await t.runAsync(() async {
             final image = await (boundary.currentContext!.findRenderObject()
                     as RenderRepaintBoundary)
@@ -251,6 +255,7 @@ void main() {
                 .writeAsBytes(bytes!.buffer.asUint8List());
             image.dispose();
           });
+        }
         store.reject = false;
         await t.tap(find.text('إعادة محاولة الحفظ'));
         await t.runAsync(() async {
@@ -267,6 +272,7 @@ void main() {
         semantics.dispose();
       }
     });
+  }
   testWidgets('pending task cannot be double submitted or publish points early',
       (t) async {
     await t

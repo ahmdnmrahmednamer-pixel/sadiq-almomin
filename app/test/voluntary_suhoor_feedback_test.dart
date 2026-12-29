@@ -38,11 +38,12 @@ void main() {
                   File('assets/fonts/Amiri-Regular.ttf').readAsBytesSync()))))
             .load();
         const icons = String.fromEnvironment('MATERIAL_ICONS_FONT');
-        if (icons.isNotEmpty)
+        if (icons.isNotEmpty) {
           await (FontLoader('MaterialIcons')
                 ..addFont(Future.value(
                     ByteData.sublistView(File(icons).readAsBytesSync()))))
               .load();
+        }
       });
       final boundary = GlobalKey();
       await tester.pumpWidget(RepaintBoundary(
@@ -73,7 +74,7 @@ void main() {
               'تعذر تأكيد حفظ اختيار تذكير السحور. يرجى المحاولة مرة أخرى.'),
           findsOneWidget);
       const directory = String.fromEnvironment('SUHOOR_PIXELS');
-      if (directory.isNotEmpty)
+      if (directory.isNotEmpty) {
         await tester.runAsync(() async {
           final image = await (boundary.currentContext!.findRenderObject()
                   as RenderRepaintBoundary)
@@ -83,6 +84,7 @@ void main() {
               .writeAsBytes(bytes!.buffer.asUint8List());
           image.dispose();
         });
+      }
       store.reject = false;
       await tester.tap(action);
       await tester.pumpAndSettle();

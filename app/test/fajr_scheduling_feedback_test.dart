@@ -77,11 +77,12 @@ void main() {
             .load();
       }
       const icons = String.fromEnvironment('MATERIAL_ICONS_FONT');
-      if (icons.isNotEmpty)
+      if (icons.isNotEmpty) {
         await (FontLoader('MaterialIcons')
               ..addFont(Future.value(
                   ByteData.sublistView(File(icons).readAsBytesSync()))))
             .load();
+      }
       tester.view.physicalSize = const Size(360, 900);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
@@ -109,7 +110,7 @@ void main() {
       expect(node.getSemanticsData().hasAction(ui.SemanticsAction.tap), isTrue);
       expect(tester.takeException(), isNull);
       const directory = String.fromEnvironment('FAJR_FEEDBACK_PIXELS');
-      if (directory.isNotEmpty)
+      if (directory.isNotEmpty) {
         await tester.runAsync(() async {
           final image = await (key.currentContext!.findRenderObject()
                   as RenderRepaintBoundary)
@@ -119,6 +120,7 @@ void main() {
               .writeAsBytes(bytes!.buffer.asUint8List());
           image.dispose();
         });
+      }
       fail = false;
       tester.binding.renderViews.first.owner!.semanticsOwner!
           .performAction(node.id, ui.SemanticsAction.tap);

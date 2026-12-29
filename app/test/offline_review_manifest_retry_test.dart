@@ -2,11 +2,11 @@ import 'dart:convert';
 import 'package:archive/archive.dart';
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/services/bundled_tafsir_source.dart';
+import 'package:almomin/core/services/bundled_tafsir_source.dart';
 
 void main(){
  final data=utf8.encode(jsonEncode({'bookId':1,'sections':[{'id':'intro','title':'Synthetic section','pages':[{'id':1,'text':'SYNTHETIC_FIXTURE_ONLY','textFormat':'plain'}]}]}));
- final payload=base64Encode(GZipEncoder().encode(data));
+ final payload=base64Encode(const GZipEncoder().encode(data));
  Map<String,dynamic> manifest()=>{'edition':'fixture','book':{'id':1},'surahs':{},'bookSections':{'parts':1,'sha256':sha256.convert(data).toString()}};
  test('same source recovers after one transient manifest read failure',()async{
   var reads=0;
@@ -35,7 +35,7 @@ void main(){
  test('permanent payload checksum failure remains fail closed on retry',()async{
   var manifestReads=0;var payloadReads=0;final source=BundledTafsirSource(readAsset:(path)async{
    if(path.endsWith('manifest.json')){manifestReads++;return jsonEncode(manifest());}
-   payloadReads++;return base64Encode(GZipEncoder().encode(utf8.encode('{}')));
+   payloadReads++;return base64Encode(const GZipEncoder().encode(utf8.encode('{}')));
   });
   for(var n=0;n<2;n++){await expectLater(source.bookSections('fixture'),throwsFormatException);}
   expect(manifestReads,1);expect(payloadReads,2);

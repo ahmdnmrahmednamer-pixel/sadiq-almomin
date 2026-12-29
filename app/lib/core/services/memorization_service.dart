@@ -164,8 +164,9 @@ class MemorizationService extends ChangeNotifier {
             : <String, Map<String, dynamic>>{};
         var count = 0;
         for (final row in list) {
-          if (row is! Map<String, dynamic>)
+          if (row is! Map<String, dynamic>) {
             throw const FormatException('Invalid memorization record');
+          }
           final item = MemorizationItem.fromJson(row);
           if (!merge ||
               !next.containsKey(item.id) ||

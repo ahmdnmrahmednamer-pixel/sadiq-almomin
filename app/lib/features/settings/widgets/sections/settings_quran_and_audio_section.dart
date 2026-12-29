@@ -84,7 +84,7 @@ class SettingsQuranAndAudioSection extends StatelessWidget {
                           label: r.nameAr,
                           subtitle: r.style,
                         ))
-                    .toList()],
+                    ],
                 onChanged: (val) async {
                   await s.setSelectedReciter(val);
                   if (!context.mounted) return;

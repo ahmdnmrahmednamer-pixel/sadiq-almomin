@@ -44,7 +44,7 @@ void main() {
       await t.pumpAndSettle();
       expect(t.takeException(), isNull);
       final dir = Platform.environment['FSI_SCREENSHOT_DIR'];
-      if (dir != null)
+      if (dir != null) {
         await t.runAsync(() async {
           final image = await (key.currentContext!.findRenderObject()
                   as RenderRepaintBoundary)
@@ -53,6 +53,7 @@ void main() {
           await File('$dir/fsi-$scale.png')
               .writeAsBytes(bytes!.buffer.asUint8List());
         });
+      }
       await t.ensureVisible(
           find.byKey(const ValueKey('adhan_full_screen_request')));
       await t.pumpAndSettle();
@@ -107,7 +108,7 @@ void main() {
           alignment: 0);
       await t.pumpAndSettle();
       final dir = Platform.environment['FSI_SCREENSHOT_DIR'];
-      if (dir != null)
+      if (dir != null) {
         await t.runAsync(() async {
           final image = await (key.currentContext!.findRenderObject()
                   as RenderRepaintBoundary)
@@ -116,10 +117,11 @@ void main() {
           await File('$dir/integrated-$scale.png')
               .writeAsBytes(bytes!.buffer.asUint8List());
         });
+      }
       await t.ensureVisible(
           find.byKey(const ValueKey('adhan_full_screen_request')));
       await t.pumpAndSettle();
-      if (dir != null)
+      if (dir != null) {
         await t.runAsync(() async {
           final image = await (key.currentContext!.findRenderObject()
                   as RenderRepaintBoundary)
@@ -128,6 +130,7 @@ void main() {
           await File('$dir/integrated-actions-$scale.png')
               .writeAsBytes(bytes!.buffer.asUint8List());
         });
+      }
       expect(find.text('شاشة الأذان الكاملة'), findsOneWidget);
       expect(requests, 0);
       expect(t.takeException(), isNull);

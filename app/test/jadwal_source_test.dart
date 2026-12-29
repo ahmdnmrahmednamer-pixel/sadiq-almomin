@@ -5,7 +5,7 @@ import 'package:crypto/crypto.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/services.dart';
-import '../lib/core/services/jadwal_source.dart';
+import 'package:almomin/core/services/jadwal_source.dart';
 class JadwalAdapter implements HttpClientAdapter {
   final Map<String,dynamic> content; final int author; int calls=0;
   JadwalAdapter(this.content,{this.author=1346});

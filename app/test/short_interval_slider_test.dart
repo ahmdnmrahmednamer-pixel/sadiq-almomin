@@ -26,13 +26,17 @@ void main() {
         final args = Map.of(call.arguments as Map);
         pending[args['id'] as int] = args;
       }
-      if (call.method == 'cancel')
+      if (call.method == 'cancel') {
         pending.remove((call.arguments as Map)['id']);
-      if (call.method == 'getNotificationAppLaunchDetails')
+      }
+      if (call.method == 'getNotificationAppLaunchDetails') {
         return {'notificationLaunchedApp': false};
+      }
       if (call.method == 'initialize' ||
           call.method == 'areNotificationsEnabled' ||
-          call.method == 'canScheduleExactNotifications') return true;
+          call.method == 'canScheduleExactNotifications') {
+        return true;
+      }
       return null;
     });
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger

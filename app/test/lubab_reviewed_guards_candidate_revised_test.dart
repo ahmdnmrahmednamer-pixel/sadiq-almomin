@@ -5,7 +5,7 @@ import 'dart:typed_data';
 import 'package:crypto/crypto.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/services/lubab_source.dart';
+import 'package:almomin/core/services/lubab_source.dart';
 class LubabAdapter implements HttpClientAdapter {
  final Map<String,dynamic> content;
  final int author;

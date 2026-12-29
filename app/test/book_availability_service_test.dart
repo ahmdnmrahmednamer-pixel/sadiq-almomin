@@ -4,8 +4,8 @@ import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../lib/core/services/book_availability_cache.dart';
-import '../lib/core/services/book_availability_service.dart';
+import 'package:almomin/core/services/book_availability_cache.dart';
+import 'package:almomin/core/services/book_availability_service.dart';
 
 /// محوّل HTTP ثابت: يرد على كل مسار بحالة محددة مسبقاً.
 class StatusFixture implements HttpClientAdapter {

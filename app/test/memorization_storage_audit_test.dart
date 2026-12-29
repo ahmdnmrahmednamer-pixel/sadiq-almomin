@@ -269,7 +269,7 @@ void main() {
         expect(rect.bottom, lessThanOrEqualTo(800));
         expect(tester.takeException(), isNull);
         const evidencePath = String.fromEnvironment('AUDIT_SCREENSHOT_DIR');
-        if (action == 'تثبيت' && evidencePath.isNotEmpty)
+        if (action == 'تثبيت' && evidencePath.isNotEmpty) {
           await tester.runAsync(() async {
             final image = await (key.currentContext!.findRenderObject()
                     as RenderRepaintBoundary)
@@ -280,6 +280,7 @@ void main() {
                 .writeAsBytes(bytes!.buffer.asUint8List());
             image.dispose();
           });
+        }
       });
     }
   }

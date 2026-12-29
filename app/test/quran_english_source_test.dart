@@ -6,8 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/services/quran_english_source.dart';
-import '../lib/features/mushaf/screens/quran_english_screen.dart';
+import 'package:almomin/core/services/quran_english_source.dart';
+import 'package:almomin/features/mushaf/screens/quran_english_screen.dart';
 
 void main(){
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -15,7 +15,7 @@ void main(){
   test('all 6236 bundled verses and footnotes preserve source rows, no network',()async {
     final manifest=jsonDecode(await asset('assets/data/english_rwwad_manifest.json'));
     final parts=await Future.wait([for(var i=1;i<=manifest['parts'];i++)asset('assets/data/english_rwwad_$i.b64')]);
-    final rows=jsonDecode(utf8.decode(GZipDecoder().decodeBytes(base64Decode(parts.map((x)=>x.trim()).join()))))['rows'];
+    final rows=jsonDecode(utf8.decode(const GZipDecoder().decodeBytes(base64Decode(parts.map((x)=>x.trim()).join()))))['rows'];
     final source=QuranEnglishSource(readAsset:asset);
     final counts=jsonDecode(await asset('assets/data/quran_ayahs.json')) as Map;
     var n=0;
@@ -38,15 +38,17 @@ void main(){
   });
   testWidgets('selected verse, its footnotes and navigation are English LTR', (t)async{
     final font=Platform.environment['READING_TEST_FONT'];
-    if(font!=null)await t.runAsync(()async{
+    if(font!=null) {
+      await t.runAsync(()async{
       await(FontLoader('ArabicTest')..addFont(Future.value(ByteData.sublistView(await File(font).readAsBytes())))).load();
       final latin=Platform.environment['READING_TEST_LATIN_FONT'];if(latin!=null)await(FontLoader('LatinTest')..addFont(Future.value(ByteData.sublistView(await File(latin).readAsBytes())))).load();
       final icons=Platform.environment['READING_TEST_ICON_FONT'];if(icons!=null)await(FontLoader('MaterialIcons')..addFont(Future.value(ByteData.sublistView(await File(icons).readAsBytes())))).load();
     });
+    }
     final source=QuranEnglishSource(readAsset:asset);await t.runAsync(()=>source.fetch(1,2));
     t.view.physicalSize=Size(double.parse(Platform.environment['ENGLISH_TEST_WIDTH']??'480'),1100);t.view.devicePixelRatio=1;addTearDown(t.view.resetPhysicalSize);addTearDown(t.view.resetDevicePixelRatio);
     final key=GlobalKey();
-    await t.pumpWidget(RepaintBoundary(key:key,child:MaterialApp(debugShowCheckedModeBanner:false,theme:ThemeData(fontFamily:'ArabicTest',fontFamilyFallback:['LatinTest']),home:QuranEnglishScreen(surah:1,ayah:2,ayahCount:7,source:source))));
+    await t.pumpWidget(RepaintBoundary(key:key,child:MaterialApp(debugShowCheckedModeBanner:false,theme:ThemeData(fontFamily:'ArabicTest',fontFamilyFallback:const ['LatinTest']),home:QuranEnglishScreen(surah:1,ayah:2,ayahCount:7,source:source))));
     await t.runAsync(()async{await Future<void>.delayed(const Duration(milliseconds:100));await t.pump();});await t.pumpAndSettle();expect(find.text('Translation 1:2'),findsOneWidget);expect(find.text('Footnotes'),findsOneWidget);
     final verse=find.byType(SelectableText).first;expect(Directionality.of(t.element(verse)),TextDirection.ltr);
     if(font!=null)await t.runAsync(()async{final image=await(key.currentContext!.findRenderObject() as RenderRepaintBoundary).toImage();final bytes=await image.toByteData(format:ui.ImageByteFormat.png);await File('/tmp/quran-english-ui-${Platform.environment['ENGLISH_TEST_WIDTH']??'480'}.png').writeAsBytes(bytes!.buffer.asUint8List());});

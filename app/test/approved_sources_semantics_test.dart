@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../lib/core/services/settings_service.dart';
-import '../lib/features/library/screens/approved_sources_screen.dart';
+import 'package:almomin/core/services/settings_service.dart';
+import 'package:almomin/features/library/screens/approved_sources_screen.dart';
 void main(){
  testWidgets('Sources screen exposes each source title as a heading and body lines as non-headings',(t)async{
   SharedPreferences.setMockInitialValues({});

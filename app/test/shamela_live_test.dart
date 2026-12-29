@@ -1,8 +1,8 @@
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:dio/dio.dart';
-import '../lib/core/services/shamela_library_service.dart';
-import '../lib/core/services/shamela_epub_service.dart';
+import 'package:almomin/core/services/shamela_library_service.dart';
+import 'package:almomin/core/services/shamela_epub_service.dart';
 
 void main() {
   test('LIVE official download and internal complete-book offline reopening',

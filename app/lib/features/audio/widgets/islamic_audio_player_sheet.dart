@@ -482,7 +482,7 @@ class _IslamicAudioPlayerSheetState extends State<IslamicAudioPlayerSheet> {
                                   onTap: () async {
                                     try {
                                       await _notifService
-                                          .setSelectedAdhanVoice(assignableId!);
+                                          .setSelectedAdhanVoice(assignableId);
                                     } catch (_) {
                                       if (!context.mounted) return;
                                       ScaffoldMessenger.of(context).showSnackBar(

@@ -42,11 +42,12 @@ void main() {
                     File('assets/fonts/Cairo-Regular.ttf').readAsBytesSync()))))
               .load();
           const icons = String.fromEnvironment('MATERIAL_ICONS_FONT');
-          if (icons.isNotEmpty)
+          if (icons.isNotEmpty) {
             await (FontLoader('MaterialIcons')
                   ..addFont(Future.value(
                       ByteData.sublistView(File(icons).readAsBytesSync()))))
                 .load();
+          }
         });
         final boundary = GlobalKey();
         await tester.pumpWidget(RepaintBoundary(

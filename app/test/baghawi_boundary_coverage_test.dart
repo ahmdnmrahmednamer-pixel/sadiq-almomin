@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/services/bundled_tafsir_source.dart';
+import 'package:almomin/core/services/bundled_tafsir_source.dart';
 
 // Independent oracle: Quran text in quran_ayahs.json. Pages must contain the
 // opening words of the ayah itself (diacritics, alef/yaa/waw/hamza forms ignored).

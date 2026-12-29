@@ -19,11 +19,12 @@ void main() {
           .load();
     }
     final icons = Platform.environment['MATERIAL_ICONS_FONT'];
-    if (icons != null)
+    if (icons != null) {
       await (FontLoader('MaterialIcons')
             ..addFont(Future.value(
                 ByteData.sublistView(File(icons).readAsBytesSync()))))
           .load();
+    }
   });
   testWidgets(
       'custom target matches selected option after dialog save and reload; presets stay unchanged',

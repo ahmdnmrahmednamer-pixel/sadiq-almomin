@@ -6,7 +6,7 @@ void main() {
     test(
         'spoken words stay separated across U+${separator.codeUnitAt(0).toRadixString(16)}',
         () {
-      final input = 'قُلْ${separator}هُوَ';
+      final input = 'قُلْ$separatorهُوَ';
       expect(QuranAccessibilityService.toScreenReaderText(input), 'قُلْ هُوَ');
       expect(
           QuranAccessibilityService.buildAyahSemanticLabel(

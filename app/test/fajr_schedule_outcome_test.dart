@@ -58,8 +58,9 @@ void main() {
       calls.add(call);
       final args = call.arguments as Map?;
       if (call.method == 'cancel' && gate != null) await gate!.future;
-      if (call.method == failMethod && args?['id'] == failId)
+      if (call.method == failMethod && args?['id'] == failId) {
         throw PlatformException(code: 'fixture-failure');
+      }
       return null;
     });
     await configure();

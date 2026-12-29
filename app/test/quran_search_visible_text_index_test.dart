@@ -22,17 +22,19 @@ void main() {
       loader.addFont(
           Future.value(ByteData.sublistView(regular.readAsBytesSync())));
       final bold = File('assets/fonts/$family-Bold.ttf');
-      if (bold.existsSync())
+      if (bold.existsSync()) {
         loader.addFont(
             Future.value(ByteData.sublistView(bold.readAsBytesSync())));
+      }
       await loader.load();
     }
     const icons = String.fromEnvironment('MATERIAL_ICONS_FONT');
-    if (icons.isNotEmpty)
+    if (icons.isNotEmpty) {
       await (FontLoader('MaterialIcons')
             ..addFont(Future.value(
                 ByteData.sublistView(File(icons).readAsBytesSync()))))
           .load();
+    }
   });
 
   late List<Ayah> corpus;
@@ -215,8 +217,9 @@ void main() {
       await tester.testTextInput.receiveAction(TextInputAction.search);
       await tester.pumpAndSettle();
       final failures = <String>[];
-      if (find.text('نتائج الآيات (2)').evaluate().length != 1)
+      if (find.text('نتائج الآيات (2)').evaluate().length != 1) {
         failures.add('Expected two displayed-text results');
+      }
       expect(find.text('سورة الفاتحة : آية 1'), findsOneWidget);
       Future<void> capture(String phase) async {
         final dir = Platform.environment['SEARCH_INDEX_PIXELS'];
@@ -248,10 +251,12 @@ void main() {
           .widget<PopupMenuButton<int?>>(find.byType(PopupMenuButton<int?>))
           .onSelected!(2);
       await tester.pumpAndSettle();
-      if (find.textContaining('لم يتم العثور على نتائج').evaluate().length != 1)
+      if (find.textContaining('لم يتم العثور على نتائج').evaluate().length != 1) {
         failures.add('Filtered prefix-only result was not excluded');
-      if (find.text('سورة البقرة : آية 1').evaluate().isNotEmpty)
+      }
+      if (find.text('سورة البقرة : آية 1').evaluate().isNotEmpty) {
         failures.add('Hidden-prefix-only card remains');
+      }
       await capture('filtered');
       final error = tester.takeException();
       if (error != null) failures.add('$error');

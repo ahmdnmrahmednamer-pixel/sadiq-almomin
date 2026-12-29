@@ -96,9 +96,10 @@ void main() {
       final loader = FontLoader(family);
       for (final weight in ['Regular', 'Bold']) {
         final file = File('assets/fonts/$family-$weight.ttf');
-        if (file.existsSync())
+        if (file.existsSync()) {
           loader.addFont(
               Future.value(ByteData.sublistView(file.readAsBytesSync())));
+        }
       }
       await loader.load();
     }

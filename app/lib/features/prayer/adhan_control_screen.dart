@@ -185,9 +185,11 @@ class _AdhanControlScreenState extends State<AdhanControlScreen>
     final normalizedId = trackId == 'adhan_cairo' ? 'adhan_cairo_refaat' : trackId == 'iqamah_makkah' ? 'iqamah_full' : trackId;
     final matches = IslamicAudioService.allTracks.where((track) => track.id == normalizedId || track.rawNotificationSound == normalizedId);
     if (matches.isEmpty || IslamicAudioService.isHeldRecording(matches.first)) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
         content: Text('التسجيل المحفوظ غير متاح للتشغيل. اختر تسجيلاً آخر بنفسك من خيارات الأذان؛ لم يتغير اختيارك المحفوظ.'),
       ));
+      }
       return;
     }
     await audioService.playTrackById(trackId);
@@ -271,9 +273,11 @@ class _AdhanControlScreenState extends State<AdhanControlScreen>
       try {
         await (await _nativeAlert).stop();
       } catch (_) {
-        if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
           content: Text('تعذر إيقاف تنبيه النظام؛ لم يبدأ صوت آخر فوقه.'),
         ));
+        }
         return;
       }
       if (!mounted || generation != _audioGeneration) return;
@@ -283,10 +287,12 @@ class _AdhanControlScreenState extends State<AdhanControlScreen>
         await audioService.resume();
       }
       if (!mounted || generation != _audioGeneration) return;
-      if (mounted) setState(() {
+      if (mounted) {
+        setState(() {
         _isMutedOrStopped = false;
         _showDedicatedStopView = false;
       });
+      }
     }
     if (mounted) setState(() {});
   }
@@ -1973,11 +1979,11 @@ class _AdhanControlScreenState extends State<AdhanControlScreen>
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(Icons.sensors_rounded, color: Colors.greenAccent, size: 16),
-              SizedBox(width: 6),
+              const Icon(Icons.sensors_rounded, color: Colors.greenAccent, size: 16),
+              const SizedBox(width: 6),
               Flexible(child:Text(
                 sensorService.isListening ? 'مستشعرات الحركة قيد الاستماع' : 'تعذر بدء مستشعرات الحركة',
-                style: TextStyle(
+                style: const TextStyle(
                   color: Colors.greenAccent,
                   fontWeight: FontWeight.w700,
                   fontSize: 12,

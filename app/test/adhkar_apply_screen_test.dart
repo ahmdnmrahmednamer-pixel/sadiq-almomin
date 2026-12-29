@@ -27,9 +27,12 @@ void main() {
           call.method == 'areNotificationsEnabled' ||
           call.method == 'canScheduleExactNotifications' ||
           call.method == 'requestNotificationsPermission' ||
-          call.method == 'requestExactAlarmsPermission') return true;
-      if (call.method == 'getNotificationAppLaunchDetails')
+          call.method == 'requestExactAlarmsPermission') {
+        return true;
+      }
+      if (call.method == 'getNotificationAppLaunchDetails') {
         return {'notificationLaunchedApp': false};
+      }
       if (call.method == 'zonedSchedule' &&
           (call.arguments as Map)['id'] == 802) {
         attempts++;

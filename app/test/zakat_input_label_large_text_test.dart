@@ -17,11 +17,12 @@ void main() {
       ..addFont(rootBundle.load('assets/fonts/Cairo-Regular.ttf'));
     await loader.load();
     final icons = Platform.environment['MATERIAL_ICONS_FONT'];
-    if (icons != null)
+    if (icons != null) {
       await (FontLoader('MaterialIcons')
             ..addFont(Future.value(
                 ByteData.sublistView(File(icons).readAsBytesSync()))))
           .load();
+    }
   });
   testWidgets(
       'large Zakat field labels wrap fully and retain editable field semantics',

@@ -1,10 +1,9 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../lib/core/services/downloads_library.dart';
-import '../lib/features/downloads/downloads_hub_screen.dart';
+import 'package:almomin/core/services/downloads_library.dart';
+import 'package:almomin/features/downloads/downloads_hub_screen.dart';
 
 /// مصدر بيانات ثابت للاختبارات: لا يلمس أي خدمة على الجهاز.
 class FakeDownloadsLibrary extends DownloadsLibrary {

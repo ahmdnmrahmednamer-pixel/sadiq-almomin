@@ -64,8 +64,8 @@ void main() {
   });
   test('valid replacement keeps only replacement values', () async {
     final prefs = await SharedPreferences.getInstance();
-    final replacement =
-        const ZakatCalculation(cashOnHand: 42, currency: 'NEXT');
+    const replacement =
+        ZakatCalculation(cashOnHand: 42, currency: 'NEXT');
     await prefs.setString(
         'zakat_calculation_draft_v1', jsonEncode(replacement.toJson()));
     await service.init(forceReload: true);

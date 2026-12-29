@@ -8,7 +8,7 @@ import 'package:almomin/features/mushaf/widgets/tafsir_book_sections_sheet.dart'
 void main(){
  final fixture={'bookId':3,'sections':[{'id':'intro','title':'مقدمة','pages':[{'id':1,'text':'نص المقدمة الأول','textFormat':'plain'},{'id':2,'text':'نص المقدمة الثاني','textFormat':'plain'}]},{'id':'principles','title':'أصول التفسير','pages':[{'id':3,'text':'نص الأصول','textFormat':'plain'}]}]};
  BundledTafsirSource sourceFor(dynamic data,{bool validHash=true}){
-  final bytes=utf8.encode(jsonEncode(data));final packed=base64Encode(GZipEncoder().encode(bytes));final manifest={'edition':'fixture','book':{'id':3},'surahs':{},'bookSections':{'parts':1,'sha256':validHash?sha256.convert(bytes).toString():'wrong'}};
+  final bytes=utf8.encode(jsonEncode(data));final packed=base64Encode(const GZipEncoder().encode(bytes));final manifest={'edition':'fixture','book':{'id':3},'surahs':{},'bookSections':{'parts':1,'sha256':validHash?sha256.convert(bytes).toString():'wrong'}};
   return BundledTafsirSource(readAsset:(p)async=>p.endsWith('manifest.json')?jsonEncode(manifest):packed);
  }
  test('sections retain source order and are not ayah attributions',()async{

@@ -1,6 +1,6 @@
 import 'dart:io';import 'dart:convert';import 'dart:ui' as ui;
 import 'package:flutter/material.dart';import 'package:flutter/rendering.dart';import 'package:flutter/services.dart';import 'package:flutter_test/flutter_test.dart';
-import '../lib/features/mushaf/screens/quran_irab_screen.dart';
+import 'package:almomin/features/mushaf/screens/quran_irab_screen.dart';
 void main(){
  testWidgets('Jadwal reader renders supplement and ordinary entries',(t)async{
   TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMessageHandler('flutter/assets',(m)async{final f=File(utf8.decode(m!.buffer.asUint8List()));return f.existsSync()?ByteData.sublistView(f.readAsBytesSync()):null;});

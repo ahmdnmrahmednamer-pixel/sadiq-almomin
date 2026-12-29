@@ -1253,21 +1253,21 @@ class _ShamelaLibraryScreenState extends State<ShamelaLibraryScreen>
               color: AppColors.accentGold.withValues(alpha: 0.35),
             ),
           ),
-          child: Column(
+          child: const Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.menu_book_rounded,
                     color: AppColors.accentGold,
                     size: 28,
                   ),
-                  const SizedBox(width: 10),
+                  SizedBox(width: 10),
                   Expanded(
                     child: Text(
                       'فهارس المكتبة الشاملة الشرعية',
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: Colors.white,
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
@@ -1277,8 +1277,8 @@ class _ShamelaLibraryScreenState extends State<ShamelaLibraryScreen>
                   ),
                 ],
               ),
-              const SizedBox(height: 8),
-              const Text(
+              SizedBox(height: 8),
+              Text(
                 'البحث مقتصر على الأقسام والعلوم الشرعية المعتمدة (القرآن وعلومه، التفسير، كتب السنة وشروحها، الفقه وأصوله، العقيدة، والرقائق) عبر خوادم الشاملة الرسمية.',
                 style: TextStyle(
                   color: Color(0xFFFFEFA6),

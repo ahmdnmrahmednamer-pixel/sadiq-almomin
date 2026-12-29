@@ -37,8 +37,9 @@ void main() {
         case 'requestExactAlarmsPermission':
           return true;
         case 'areNotificationsEnabled':
-          if (permissionThrows)
+          if (permissionThrows) {
             throw PlatformException(code: 'permission_query_failed');
+          }
           return notifications;
         case 'canScheduleExactNotifications':
           return exact;
@@ -53,8 +54,9 @@ void main() {
         case 'cancel':
           final id = (call.arguments as Map)['id'] as int;
           canceled.add(id);
-          if (id == failedCancel)
+          if (id == failedCancel) {
             throw PlatformException(code: 'cancel_failed');
+          }
           return null;
       }
       return null;

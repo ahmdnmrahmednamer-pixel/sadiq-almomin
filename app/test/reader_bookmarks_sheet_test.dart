@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../lib/core/services/reader_bookmark_service.dart';
-import '../lib/features/library/widgets/reader_bookmarks_sheet.dart';
+import 'package:almomin/core/services/reader_bookmark_service.dart';
+import 'package:almomin/features/library/widgets/reader_bookmarks_sheet.dart';
 
 void main(){
   testWidgets('bookmarks sheet creates distinct marks and returns the chosen location',(t)async{

@@ -45,11 +45,12 @@ void main() {
                           .readAsBytesSync()))))
                 .load();
             const icons = String.fromEnvironment('MATERIAL_ICONS_FONT');
-            if (icons.isNotEmpty)
+            if (icons.isNotEmpty) {
               await (FontLoader('MaterialIcons')
                     ..addFont(Future.value(
                         ByteData.sublistView(File(icons).readAsBytesSync()))))
                   .load();
+            }
           });
           final semantics = tester.ensureSemantics();
           final boundary = GlobalKey();

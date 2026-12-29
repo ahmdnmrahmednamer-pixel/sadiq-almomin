@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:dio/dio.dart';
-import '../lib/core/services/verse_source_client.dart';
-import '../lib/core/services/lubab_source.dart';
+import 'package:almomin/core/services/verse_source_client.dart';
+import 'package:almomin/core/services/lubab_source.dart';
 import 'verse_source_client_test.dart' show FixtureAdapter;
 import 'dart:ui' as ui;
 import 'package:flutter/rendering.dart';
@@ -10,14 +10,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../lib/core/services/quran_repository.dart';
-import '../lib/core/services/tafsir_service.dart';
-import '../lib/core/services/bundled_tafsir_source.dart';
-import '../lib/core/ui/app_dropdown_field.dart';
-import '../lib/core/services/quran_linguistics_service.dart';
-import '../lib/core/services/settings_service.dart';
-import '../lib/core/models/ayah.dart';
-import '../lib/features/mushaf/widgets/tafsir_viewer_sheet.dart';
+import 'package:almomin/core/services/quran_repository.dart';
+import 'package:almomin/core/services/tafsir_service.dart';
+import 'package:almomin/core/services/bundled_tafsir_source.dart';
+import 'package:almomin/core/ui/app_dropdown_field.dart';
+import 'package:almomin/core/services/quran_linguistics_service.dart';
+import 'package:almomin/core/services/settings_service.dart';
+import 'package:almomin/core/models/ayah.dart';
+import 'package:almomin/features/mushaf/widgets/tafsir_viewer_sheet.dart';
 import 'reader_accessibility_integration_test.dart' show surah;
 class FixedLubab extends LubabSource { final List<LubabEntry> entries; FixedLubab(this.entries); @override Future<List<LubabEntry>> fetch(int s,int a)async=>entries; }
 class FakeBundled extends BundledTafsirSource { final Map<String,BundledTafsirEntry> entries; FakeBundled(this.entries):super(readAsset:(_)async=>''); @override Future<BundledTafsirEntry?> fetch(String edition,int surah,int ayah)async=>entries[edition]; }
@@ -36,14 +36,14 @@ void main(){
  });
  tearDown((){QuranLinguisticsService.setSourceForTesting(null);TafsirService.setClientForTesting(null);TafsirService.setBundledSourceForTesting(null);QuranRepository.resetCachesForTesting();TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMessageHandler('flutter/assets',null);});
  test('bundled Muyassar is returned verbatim only as Muyassar',()async{
-  TafsirService.setBundledSourceForTesting(FakeBundled({'muyassar_witness':BundledTafsirEntry(1,[BundledTafsirPage('VERBATIM_LOCAL_TEXT','',null,'1:1')])}));
+  TafsirService.setBundledSourceForTesting(FakeBundled({'muyassar_witness':const BundledTafsirEntry(1,[BundledTafsirPage('VERBATIM_LOCAL_TEXT','',null,'1:1')])}));
   final a=await TafsirService.getTafsir(surahId:1,ayahNumber:1);expect(a.tafsirText,'VERBATIM_LOCAL_TEXT');expect(a.hasSourceText,isTrue);
   for(final e in TafsirService.availableEditions.where((e)=>e.id!='muyassar')){
    final b=await TafsirService.getTafsir(surahId:1,ayahNumber:1,editionId:e.id);expect(b.tafsirText,isNot(contains('VERBATIM_LOCAL_TEXT')));expect(b.hasSourceText,isFalse);
   }
  });
  test('selected book passes through exact source and source URL',()async{
-  TafsirService.setBundledSourceForTesting(FakeBundled({'qurtubi_printed':BundledTafsirEntry(2,[BundledTafsirPage('VERBATIM_REMOTE_TEXT','',null,'1:1')],sourceUrl:'https://quranpedia.net/ayah/1:1/ar.qurtubi')}));
+  TafsirService.setBundledSourceForTesting(FakeBundled({'qurtubi_printed':const BundledTafsirEntry(2,[BundledTafsirPage('VERBATIM_REMOTE_TEXT','',null,'1:1')],sourceUrl:'https://quranpedia.net/ayah/1:1/ar.qurtubi')}));
   final result=await TafsirService.getTafsir(surahId:1,ayahNumber:1,editionId:'qurtubi');
   expect(result.tafsirText,'VERBATIM_REMOTE_TEXT');expect(result.hasSourceText,isTrue);expect(result.sourceUrl,endsWith('/ayah/1:1/ar.qurtubi'));
  });
@@ -72,10 +72,14 @@ void main(){
   final ayah=Ayah.fromRow({'id':1,'surah_id':1,'ayah_number':1,'juz':1,'page':1,'text_uthmani':'نص تجريبي'});
   final key=GlobalKey();
   final font=Platform.environment['READING_TEST_FONT'];
-  if(font!=null)await t.runAsync(()async{
-   for(final family in ['ArabicTest','Amiri','UthmanicHafs','NotoNaskhArabic'])await (FontLoader(family)..addFont(Future.value(ByteData.sublistView(await File(font).readAsBytes())))).load();
+  if(font!=null) {
+    await t.runAsync(()async{
+   for(final family in ['ArabicTest','Amiri','UthmanicHafs','NotoNaskhArabic']) {
+     await (FontLoader(family)..addFont(Future.value(ByteData.sublistView(await File(font).readAsBytes())))).load();
+   }
    final icons=Platform.environment['READING_TEST_ICON_FONT'];if(icons!=null)await (FontLoader('MaterialIcons')..addFont(Future.value(ByteData.sublistView(await File(icons).readAsBytes())))).load();
   });
+  }
   await t.pumpWidget(RepaintBoundary(key:key,child:MaterialApp(debugShowCheckedModeBanner:false,theme:ThemeData(fontFamily:'ArabicTest'),home:Scaffold(body:TafsirViewerSheet(surah:surah,initialAyah:ayah)))));for(var i=0;i<10;i++){await t.pump(const Duration(milliseconds:50));await t.runAsync(()=>Future<void>.delayed(const Duration(milliseconds:10)));}for(var i=0;i<10;i++){await t.pump(const Duration(milliseconds:50));await t.runAsync(()=>Future<void>.delayed(const Duration(milliseconds:10)));}expect(t.widget<AppDropdownField<String>>(find.byType(AppDropdownField<String>).first).value,'qurtubi');expect(find.bySemanticsLabel(RegExp('الجامع لأحكام القرآن \\(القرطبي\\)')),findsWidgets);expect(find.text('VERBATIM_LOCAL_TEXT'),findsNothing);expect(t.takeException(),isNull);
   if(font!=null)await t.runAsync(()async{final image=await (key.currentContext!.findRenderObject() as RenderRepaintBoundary).toImage();final bytes=await image.toByteData(format:ui.ImageByteFormat.png);await File('/tmp/tafsir-preferred-source-safe.png').writeAsBytes(bytes!.buffer.asUint8List());});
  });

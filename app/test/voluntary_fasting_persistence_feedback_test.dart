@@ -20,18 +20,20 @@ void main() {
       final loader = FontLoader(family);
       for (final weight in ['Regular', 'Bold']) {
         final f = File('assets/fonts/$family-$weight.ttf');
-        if (f.existsSync())
+        if (f.existsSync()) {
           loader
               .addFont(Future.value(ByteData.sublistView(f.readAsBytesSync())));
+        }
       }
       await loader.load();
     }
     const icons = String.fromEnvironment('MATERIAL_ICONS_FONT');
-    if (icons.isNotEmpty && File(icons).existsSync())
+    if (icons.isNotEmpty && File(icons).existsSync()) {
       await (FontLoader('MaterialIcons')
             ..addFont(Future.value(
                 ByteData.sublistView(File(icons).readAsBytesSync()))))
           .load();
+    }
   });
   for (final dark in [false, true]) {
     for (final scale in [1.0, 2.0]) {

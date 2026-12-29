@@ -34,10 +34,10 @@ void main() {
     AyahAudioPlayer.instance.resetForTesting();
   });
 
-  Widget host() => MaterialApp(
+  Widget host() => const MaterialApp(
         home: Scaffold(
-          body: const SizedBox(),
-          bottomNavigationBar: ScopedPlaybackBar(keys: const ['112:1', '112:2', '112:3', '112:4'], scopeName: 'السورة'),
+          body: SizedBox(),
+          bottomNavigationBar: ScopedPlaybackBar(keys: ['112:1', '112:2', '112:3', '112:4'], scopeName: 'السورة'),
         ),
       );
 
@@ -92,13 +92,13 @@ void main() {
   });
 
   testWidgets('scope menu switches to the juz and plays only its ayahs', (t) async {
-    await t.pumpWidget(MaterialApp(
+    await t.pumpWidget(const MaterialApp(
       home: Scaffold(
-        body: const SizedBox(),
+        body: SizedBox(),
         bottomNavigationBar: ScopedPlaybackBar(
-          keys: const ['112:1', '112:2'],
+          keys: ['112:1', '112:2'],
           scopeName: 'الصفحة',
-          alternates: const {'الجزء 30': ['112:1', '112:2', '113:1']},
+          alternates: {'الجزء 30': ['112:1', '112:2', '113:1']},
         ),
       ),
     ));

@@ -9,7 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 const baselineSha = 'b75ad03f19a916b451dfcbdf698e8a0db7344875959866fec771194fa5c9a513';
 void main() {
   test('Saadi 22:20 has the printed word and nothing else changed in surah 22', () {
-    final bytes = GZipDecoder().decodeBytes(base64Decode(File('assets/data/tafsir_saadi_roots_22_1.b64').readAsStringSync().trim()));
+    final bytes = const GZipDecoder().decodeBytes(base64Decode(File('assets/data/tafsir_saadi_roots_22_1.b64').readAsStringSync().trim()));
     final text = utf8.decode(bytes);
     expect(text.contains('يصهر به ما في بطونهم'), isTrue);
     expect(text.contains('يصهر ما في بطونهم'), isFalse);

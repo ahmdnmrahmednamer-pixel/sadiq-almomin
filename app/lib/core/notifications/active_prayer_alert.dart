@@ -11,7 +11,9 @@ class ActivePrayerAlert {
   static Future<ActivePrayerAlert> capture(int? notificationId) async {
     if (kIsWeb ||
         defaultTargetPlatform != TargetPlatform.android ||
-        notificationId == null) return ActivePrayerAlert._(null);
+        notificationId == null) {
+      return ActivePrayerAlert._(null);
+    }
     if (!((notificationId >= 100 && notificationId <= 399) ||
         [995, 998, 999].contains(notificationId))) {
       throw const FormatException('Not a prayer alert ID');

@@ -50,7 +50,7 @@ void main() {
     expect(find.text('١ صفحة'), findsOneWidget);
     expect(tester.takeException(), isNull);
     const directory = String.fromEnvironment('KHATMA_DURATION_PIXELS');
-    if (directory.isNotEmpty)
+    if (directory.isNotEmpty) {
       await tester.runAsync(() async {
         final image = await (boundary.currentContext!.findRenderObject()
                 as RenderRepaintBoundary)
@@ -60,6 +60,7 @@ void main() {
             .writeAsBytes(bytes!.buffer.asUint8List());
         image.dispose();
       });
+    }
     await tester.pumpWidget(const SizedBox.shrink());
   });
 }

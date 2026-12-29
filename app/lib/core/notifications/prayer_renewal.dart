@@ -60,7 +60,9 @@ abstract final class PrayerRenewal {
         city is! String ||
         city.trim().isEmpty ||
         stamp is! int ||
-        !PrayerService.isValidFixTimestampMs(stamp, now: now)) return null;
+        !PrayerService.isValidFixTimestampMs(stamp, now: now)) {
+      return null;
+    }
     return PrayerScheduleCalculator.calculate(
         latitude: lat,
         longitude: lng,
@@ -100,56 +102,74 @@ abstract final class PrayerRenewal {
           if (!p.name.contains('الشروق')) {
             if (n.preReminderEnabled &&
                 n.isPreReminderPrayerEnabled(p.name) &&
-                near(time.subtract(Duration(minutes: n.preReminderMinutes))))
+                near(time.subtract(Duration(minutes: n.preReminderMinutes)))) {
               return true;
+            }
             if (n.iqamahReminderEnabled &&
-                near(time.add(Duration(minutes: n.iqamahOffsetMinutes))))
+                near(time.add(Duration(minutes: n.iqamahOffsetMinutes)))) {
               return true;
+            }
             if (n.postPrayerAdhkarReminderEnabled &&
                 near(time.add(Duration(
                     minutes: n.iqamahOffsetMinutes +
-                        n.postPrayerAdhkarMinutes)))) return true;
+                        n.postPrayerAdhkarMinutes)))) {
+              return true;
+            }
           }
         }
         if (p.name.contains('الشروق') &&
             n.duhaReminderEnabled &&
             near(
-                time.add(Duration(minutes: n.duhaReminderMinutesAfterSunrise))))
+                time.add(Duration(minutes: n.duhaReminderMinutesAfterSunrise)))) {
           return true;
+        }
         if (p.name.contains('الفجر') &&
             n.qiyamReminderEnabled &&
-            near(time.subtract(Duration(minutes: n.qiyamOffsetMinutes))))
+            near(time.subtract(Duration(minutes: n.qiyamOffsetMinutes)))) {
           return true;
+        }
       }
       for (var day = -1; day <= 1; day++) {
         DateTime at(int h, int m) =>
             DateTime(now.year, now.month, now.day + day, h, m);
         if (n.morningAdhkarEnabled &&
-            near(at(n.morningAdhkarHour, n.morningAdhkarMinute))) return true;
+            near(at(n.morningAdhkarHour, n.morningAdhkarMinute))) {
+          return true;
+        }
         if (n.eveningAdhkarEnabled &&
-            near(at(n.eveningAdhkarHour, n.eveningAdhkarMinute))) return true;
+            near(at(n.eveningAdhkarHour, n.eveningAdhkarMinute))) {
+          return true;
+        }
         if (n.sleepAdhkarEnabled &&
-            near(at(n.sleepAdhkarHour, n.sleepAdhkarMinute))) return true;
+            near(at(n.sleepAdhkarHour, n.sleepAdhkarMinute))) {
+          return true;
+        }
         final friday = at(n.fridayReminderHour, 0);
         if (n.fridayReminderEnabled &&
             friday.weekday == DateTime.friday &&
-            near(friday)) return true;
+            near(friday)) {
+          return true;
+        }
       }
     }
     for (final p in prayers.where((p) => p.name.contains('الفجر'))) {
       if (f.preFajrEnabled &&
-          near(p.time.subtract(Duration(minutes: f.preFajrMinutesBefore))))
+          near(p.time.subtract(Duration(minutes: f.preFajrMinutesBefore)))) {
         return true;
+      }
       if (f.qiyamEnabled &&
           f.qiyamMode == 'before_fajr' &&
-          near(p.time.subtract(Duration(minutes: f.qiyamMinutesBeforeFajr))))
+          near(p.time.subtract(Duration(minutes: f.qiyamMinutesBeforeFajr)))) {
         return true;
+      }
     }
     if (f.qiyamEnabled) {
       if (f.isQiyamFixedClock) {
         for (var day = -1; day <= 1; day++) {
           if (near(DateTime(now.year, now.month, now.day + day,
-              f.qiyamFixedHour, f.qiyamFixedMinute))) return true;
+              f.qiyamFixedHour, f.qiyamFixedMinute))) {
+            return true;
+          }
         }
       } else if (f.qiyamMode == 'last_third') {
         final third = FajrQiyamAlarmService.nextLastThirdForHorizon(prayers,

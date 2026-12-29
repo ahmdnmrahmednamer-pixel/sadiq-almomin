@@ -546,12 +546,12 @@ class _RamadanScreenState extends State<RamadanScreen> with SingleTickerProvider
                   ),
                   child: Row(
                     children: [
-                      SizedBox(width: 48 * tableScale, child: Text('رمضان', textAlign: TextAlign.center, style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 12))),
-                      Expanded(flex: 2, child: Text('التاريخ واليوم', textAlign: TextAlign.center, style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 12))),
-                      Expanded(child: Text('الإمساك', textAlign: TextAlign.center, style: TextStyle(color: AppColors.softGold, fontWeight: FontWeight.w900, fontSize: 12))),
-                      Expanded(child: Text('الفجر', textAlign: TextAlign.center, style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 12))),
-                      Expanded(child: Text('الإفطار', textAlign: TextAlign.center, style: TextStyle(color: AppColors.softGold, fontWeight: FontWeight.w900, fontSize: 12))),
-                      Expanded(child: Text('العشاء', textAlign: TextAlign.center, style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 12))),
+                      SizedBox(width: 48 * tableScale, child: const Text('رمضان', textAlign: TextAlign.center, style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 12))),
+                      const Expanded(flex: 2, child: Text('التاريخ واليوم', textAlign: TextAlign.center, style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 12))),
+                      const Expanded(child: Text('الإمساك', textAlign: TextAlign.center, style: TextStyle(color: AppColors.softGold, fontWeight: FontWeight.w900, fontSize: 12))),
+                      const Expanded(child: Text('الفجر', textAlign: TextAlign.center, style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 12))),
+                      const Expanded(child: Text('الإفطار', textAlign: TextAlign.center, style: TextStyle(color: AppColors.softGold, fontWeight: FontWeight.w900, fontSize: 12))),
+                      const Expanded(child: Text('العشاء', textAlign: TextAlign.center, style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 12))),
                     ],
                   ),
                 ),

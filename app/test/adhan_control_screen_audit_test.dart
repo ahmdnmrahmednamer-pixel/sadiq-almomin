@@ -24,11 +24,12 @@ void main() {
               File('assets/fonts/Cairo-Regular.ttf').readAsBytesSync()))))
         .load();
     const icons = String.fromEnvironment('MATERIAL_ICONS_FONT');
-    if (icons.isNotEmpty)
+    if (icons.isNotEmpty) {
       await (FontLoader('MaterialIcons')
             ..addFont(Future.value(
                 ByteData.sublistView(File(icons).readAsBytesSync()))))
           .load();
+    }
   });
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
@@ -71,7 +72,7 @@ void main() {
       await t.pump(const Duration(milliseconds: 100));
       expect(t.takeException(), isNull);
       final dir = Platform.environment['ADHAN_SCREENSHOT_DIR'];
-      if (dir != null)
+      if (dir != null) {
         await t.runAsync(() async {
           final image = await (key.currentContext!.findRenderObject()
                   as RenderRepaintBoundary)
@@ -80,11 +81,12 @@ void main() {
           await File('$dir/adhan-$scale.png')
               .writeAsBytes(bytes!.buffer.asUint8List());
         });
+      }
       final resume = find.widgetWithText(OutlinedButton, 'تشغيل الأذان الآن');
       await t.scrollUntilVisible(resume, 300,
           scrollable: find.byType(Scrollable).first);
       await t.pump(const Duration(milliseconds: 100));
-      if (dir != null)
+      if (dir != null) {
         await t.runAsync(() async {
           final image = await (key.currentContext!.findRenderObject()
                   as RenderRepaintBoundary)
@@ -93,6 +95,7 @@ void main() {
           await File('$dir/adhan-controls-$scale.png')
               .writeAsBytes(bytes!.buffer.asUint8List());
         });
+      }
       await t.tap(resume);
       await t.pump(const Duration(milliseconds: 200));
       expect(IslamicAudioService.instance.currentTrack, isNotNull);
@@ -142,8 +145,9 @@ void main() {
   testWidgets('failed native stop leaves screen open and never claims success',
       (t) async {
     messenger.setMockMethodCallHandler(channel, (call) async {
-      if (call.method == 'capture')
+      if (call.method == 'capture') {
         return {'id': 100, 'key': 'original', 'postTime': 77};
+      }
       throw PlatformException(code: 'stop_failed');
     });
     await t.pumpWidget(app(const AdhanControlScreen(
@@ -160,8 +164,9 @@ void main() {
   testWidgets('native stop failure also blocks explicit second recording',
       (t) async {
     messenger.setMockMethodCallHandler(channel, (call) async {
-      if (call.method == 'capture')
+      if (call.method == 'capture') {
         return {'id': 100, 'key': 'original', 'postTime': 77};
+      }
       throw PlatformException(code: 'stop_failed');
     });
     await t.pumpWidget(app(const AdhanControlScreen(
@@ -225,8 +230,9 @@ void main() {
     final pending = Completer<String>();
     var stops = 0;
     messenger.setMockMethodCallHandler(channel, (call) async {
-      if (call.method == 'capture')
+      if (call.method == 'capture') {
         return {'id': 100, 'key': 'original', 'postTime': 77};
+      }
       stops++;
       return stops == 1 ? pending.future : 'stopped';
     });

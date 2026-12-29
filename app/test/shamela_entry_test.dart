@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../lib/features/library/islamic_library_screen.dart';
+import 'package:almomin/features/library/islamic_library_screen.dart';
 
 void main() {
   testWidgets(

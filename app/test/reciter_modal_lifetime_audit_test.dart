@@ -23,11 +23,12 @@ void main() {
           .load();
     }
     const icons = String.fromEnvironment('MATERIAL_ICONS_FONT');
-    if (icons.isNotEmpty)
+    if (icons.isNotEmpty) {
       await (FontLoader('MaterialIcons')
             ..addFont(Future.value(
                 ByteData.sublistView(File(icons).readAsBytesSync()))))
           .load();
+    }
   });
   final audio = AyahAudioPlayer.instance;
   final engine = FastAudioService.instance;
@@ -77,7 +78,7 @@ void main() {
       expect(find.text('رواية حفص عن عاصم'), findsNothing);
       expect(t.takeException(), isNull);
       final dir = Platform.environment['RECITER_MODAL_PIXELS_DIR'];
-      if (dir != null)
+      if (dir != null) {
         await t.runAsync(() async {
           final image = await (boundary.currentContext!.findRenderObject()
                   as RenderRepaintBoundary)
@@ -87,6 +88,7 @@ void main() {
               .writeAsBytes(bytes!.buffer.asUint8List());
           image.dispose();
         });
+      }
       await t.pumpWidget(const SizedBox());
     });
   }

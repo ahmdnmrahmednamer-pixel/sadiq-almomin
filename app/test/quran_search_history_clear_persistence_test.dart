@@ -15,11 +15,12 @@ void main() {
           ..addFont(rootBundle.load('assets/fonts/Cairo-Regular.ttf')))
         .load();
     final icons = Platform.environment['MATERIAL_ICONS_FONT'];
-    if (icons != null)
+    if (icons != null) {
       await (FontLoader('MaterialIcons')
             ..addFont(Future.value(
                 ByteData.sublistView(File(icons).readAsBytesSync()))))
           .load();
+    }
   });
   test('explicit history clear survives preference reload and repeated clear',
       () async {

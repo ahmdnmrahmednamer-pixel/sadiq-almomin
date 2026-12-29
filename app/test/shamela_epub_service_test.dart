@@ -4,8 +4,8 @@ import 'dart:typed_data';
 import 'shamela_synthetic_fixtures.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:dio/dio.dart';
-import '../lib/core/services/shamela_epub_service.dart';
-import '../lib/core/services/shamela_library_service.dart';
+import 'package:almomin/core/services/shamela_epub_service.dart';
+import 'package:almomin/core/services/shamela_library_service.dart';
 
 const book = ShamelaBook(
     id: 1446,
@@ -25,14 +25,16 @@ class DownloadFixture implements HttpClientAdapter {
   Future<ResponseBody> fetch(RequestOptions o, Stream<Uint8List>? stream,
       Future<dynamic>? future) async {
     calls++;
-    if (offline)
+    if (offline) {
       throw DioException.connectionError(requestOptions: o, reason: 'offline');
-    if (o.uri.path.contains('/index.php/book/'))
+    }
+    if (o.uri.path.contains('/index.php/book/')) {
       return ResponseBody.fromString(
           '<a href="https://old.shamela.ws/epubs/014/1446.epub">EPUB</a>', 200,
           headers: {
             Headers.contentTypeHeader: ['text/html']
           });
+    }
     return ResponseBody.fromBytes(fixture('valid'), 200, headers: {
       Headers.contentTypeHeader: ['application/epub+zip']
     });

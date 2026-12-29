@@ -23,8 +23,9 @@ void main() {
     messenger.setMockMethodCallHandler(
         const MethodChannel('plugins.flutter.io/path_provider'), (_) async {
       storageCalls++;
-      if (failStorage)
+      if (failStorage) {
         throw PlatformException(code: 'synthetic_initial_storage_failure');
+      }
       return temp.path;
     });
     SharedPreferences.setMockInitialValues({

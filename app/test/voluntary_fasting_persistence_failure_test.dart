@@ -31,8 +31,9 @@ class RejectingFastStore extends SharedPreferencesStorePlatform {
       gates.add(wait);
       await wait.future;
     }
-    if (throwWrite || key == throwKey)
+    if (throwWrite || key == throwKey) {
       throw StateError('synthetic write failure');
+    }
     if (reject || key == rejectKey) return false;
     values[key] = value;
     if (failReadsAfterWrite) failReads = true;

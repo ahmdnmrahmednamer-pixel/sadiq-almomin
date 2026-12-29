@@ -48,11 +48,12 @@ void main() {
                   File('assets/fonts/Cairo-Regular.ttf').readAsBytesSync()))))
             .load();
         const icons = String.fromEnvironment('MATERIAL_ICONS_FONT');
-        if (icons.isNotEmpty)
+        if (icons.isNotEmpty) {
           await (FontLoader('MaterialIcons')
                 ..addFont(Future.value(
                     ByteData.sublistView(File(icons).readAsBytesSync()))))
               .load();
+        }
       });
       final boundary = GlobalKey();
       await tester.pumpWidget(RepaintBoundary(
@@ -62,7 +63,7 @@ void main() {
             theme: ThemeData(fontFamily: 'Cairo'),
             builder: (c, child) => MediaQuery(
                 data: MediaQuery.of(c)
-                    .copyWith(textScaler: TextScaler.linear(scale)),
+                    .copyWith(textScaler: const TextScaler.linear(scale)),
                 child: child!),
             home: const RamadanScreen(),
           )));
@@ -98,7 +99,7 @@ void main() {
       expect(find.text('تعذر تأكيد حفظ سجل العبادة. يرجى المحاولة مرة أخرى.'),
           findsOneWidget);
       const directory = String.fromEnvironment('RAMADAN_PIXELS');
-      if (directory.isNotEmpty)
+      if (directory.isNotEmpty) {
         await tester.runAsync(() async {
           final image = await (boundary.currentContext!.findRenderObject()
                   as RenderRepaintBoundary)
@@ -108,6 +109,7 @@ void main() {
               .writeAsBytes(bytes!.buffer.asUint8List());
           image.dispose();
         });
+      }
       store.reject = false;
       await tester.tap(action);
       await tester.pumpAndSettle();

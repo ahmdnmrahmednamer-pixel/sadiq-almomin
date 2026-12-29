@@ -51,8 +51,9 @@ void main() {
 
         void check(Color fg, Color bg, String label, [double min = 4.5]) {
           final value = ratio(Color.alphaBlend(fg, bg), bg);
-          if (value < min)
+          if (value < min) {
             failures.add('$label: ${value.toStringAsFixed(2)} < $min');
+          }
         }
 
         Color textColor(Finder finder) {

@@ -41,9 +41,12 @@ void main() {
         (call) async {
       if (call.method == 'initialize' ||
           call.method == 'areNotificationsEnabled' ||
-          call.method == 'canScheduleExactNotifications') return true;
-      if (call.method == 'getNotificationAppLaunchDetails')
+          call.method == 'canScheduleExactNotifications') {
+        return true;
+      }
+      if (call.method == 'getNotificationAppLaunchDetails') {
         return {'notificationLaunchedApp': false};
+      }
       return null;
     });
     await service.init(forceReload: true);

@@ -50,9 +50,10 @@ class ShortReminderIntervalControl extends StatelessWidget {
                                   label: label,
                                   initial: value.minutes,
                                   translate: translate));
-                          if (minutes != null && context.mounted)
+                          if (minutes != null && context.mounted) {
                             onChanged(
                                 (enabled: value.enabled, minutes: minutes));
+                          }
                         },
                   child: Text(translate('إدخال المدة', 'Enter interval'))),
             ]),

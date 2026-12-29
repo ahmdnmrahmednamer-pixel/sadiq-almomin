@@ -1,7 +1,7 @@
 import 'dart:io';import 'dart:convert';
 import 'package:flutter/services.dart';import 'package:flutter_test/flutter_test.dart';import 'package:crypto/crypto.dart';
-import '../lib/core/services/budur_source.dart';import '../lib/core/services/budur_shared_contexts.dart';
-import '../lib/core/models/surah.dart';import '../lib/core/models/ayah.dart';
+import 'package:almomin/core/services/budur_source.dart';import 'package:almomin/core/services/budur_shared_contexts.dart';
+import 'package:almomin/core/models/surah.dart';import 'package:almomin/core/models/ayah.dart';
 class DenyBudurHttp extends HttpOverrides{@override HttpClient createHttpClient(SecurityContext?context)=>throw StateError('network prohibited');}
 void main(){
  TestWidgetsFlutterBinding.ensureInitialized();

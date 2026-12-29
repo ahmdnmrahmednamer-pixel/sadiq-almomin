@@ -28,8 +28,9 @@ void main() {
     Future<bool>? download;
     messenger.setMockMethodCallHandler(
         const MethodChannel('plugins.flutter.io/path_provider'), (_) async {
-      if (failPath)
+      if (failPath) {
         throw PlatformException(code: 'synthetic_initial_storage_failure');
+      }
       pathCalls++;
       if (pathCalls > 1) return delayedPath.future;
       return temp.path;

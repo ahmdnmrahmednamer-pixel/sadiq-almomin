@@ -25,9 +25,10 @@ void main() {
       final loader = FontLoader(family);
       for (final weight in ['Regular', 'Bold']) {
         final file = File('assets/fonts/$family-$weight.ttf');
-        if (file.existsSync())
+        if (file.existsSync()) {
           loader.addFont(
               Future.value(ByteData.sublistView(file.readAsBytesSync())));
+        }
       }
       await loader.load();
     }
@@ -123,8 +124,9 @@ void main() {
         expect(paragraph.maxLines, isNull);
         final expected = item.scaler.scale(font);
         final actual = paragraph.textScaler.scale(font);
-        if ((actual - expected).abs() > .0001)
+        if ((actual - expected).abs() > .0001) {
           failures.add('$query: expected $expected, actual $actual');
+        }
         await capture(query == 'الفلق' ? 'short' : 'long-top');
         final copy = find.byWidgetPredicate(
             (w) => w is IconButton && w.tooltip == 'نسخ الآية');

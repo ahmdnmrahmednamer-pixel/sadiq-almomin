@@ -1,6 +1,6 @@
-import 'dart:io';import 'dart:convert';
+import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/services/bundled_tafsir_source.dart';
+import 'package:almomin/core/services/bundled_tafsir_source.dart';
 void main(){
  test('appendix title30000056 is heading context on3:1 only, never a gloss for3:2-6',()async{
   final src=BundledTafsirSource(readAsset:(p)async=>File(p).readAsStringSync());

@@ -241,11 +241,12 @@ void main() {
             .load();
       }
       const icons = String.fromEnvironment('MATERIAL_ICONS_FONT');
-      if (icons.isNotEmpty)
+      if (icons.isNotEmpty) {
         await (FontLoader('MaterialIcons')
               ..addFont(Future.value(
                   ByteData.sublistView(File(icons).readAsBytesSync()))))
             .load();
+      }
       tester.view.physicalSize = const Size(360, 900);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
@@ -273,7 +274,7 @@ void main() {
       expect(service.preFajrMinutesBefore, 25);
       expect(tester.takeException(), isNull);
       const directory = String.fromEnvironment('FAJR_STORAGE_PIXELS');
-      if (directory.isNotEmpty)
+      if (directory.isNotEmpty) {
         await tester.runAsync(() async {
           final image = await (boundary.currentContext!.findRenderObject()
                   as RenderRepaintBoundary)
@@ -283,6 +284,7 @@ void main() {
               .writeAsBytes(bytes!.buffer.asUint8List());
           image.dispose();
         });
+      }
       await tester.pumpWidget(const SizedBox());
       semantics.dispose();
     });

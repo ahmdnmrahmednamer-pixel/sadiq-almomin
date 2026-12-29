@@ -6,10 +6,10 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../lib/core/services/budur_source.dart';
-import '../lib/core/services/quran_repository.dart';
-import '../lib/core/services/settings_service.dart';
-import '../lib/features/mushaf/screens/qiraat_mushaf_screen.dart';
+import 'package:almomin/core/services/budur_source.dart';
+import 'package:almomin/core/services/quran_repository.dart';
+import 'package:almomin/core/services/settings_service.dart';
+import 'package:almomin/features/mushaf/screens/qiraat_mushaf_screen.dart';
 
 class RealLocalSource extends BudurSource {
   @override
@@ -85,7 +85,7 @@ void main() {
     expect(
         find.textContaining('قرأ نافع والشامي وشعبة ويعقوب'), findsOneWidget);
     expect(t.takeException(), isNull);
-    if (Platform.environment['BUDUR_REFERENCE_SCREENSHOT'] != null)
+    if (Platform.environment['BUDUR_REFERENCE_SCREENSHOT'] != null) {
       await t.runAsync(() async {
         final image = await (key.currentContext!.findRenderObject()
                 as RenderRepaintBoundary)
@@ -94,6 +94,7 @@ void main() {
         await File(Platform.environment['BUDUR_REFERENCE_SCREENSHOT']!)
             .writeAsBytes(bytes!.buffer.asUint8List());
       });
+    }
     await t.tap(find.byTooltip('إغلاق'));
     await t.pumpAndSettle();
     expect(find.text('موضع الإحالة · النحل'), findsNothing);

@@ -90,7 +90,7 @@ void main() {
         await t.pumpAndSettle();
         expect(t.takeException(), isNull);
         final dir = Platform.environment['PRAYER_SETTINGS_SCREENSHOT_DIR'];
-        if (dir != null)
+        if (dir != null) {
           await t.runAsync(() async {
             final image = await (key.currentContext!.findRenderObject()
                     as RenderRepaintBoundary)
@@ -100,6 +100,7 @@ void main() {
             await File('$dir/per-prayer-$scale.png')
                 .writeAsBytes(bytes!.buffer.asUint8List());
           });
+        }
         await t.tap(find.byKey(const ValueKey('settings_discard')));
         await t.pumpAndSettle();
         expect(prefs.getBool('notif_prayer_الفجر'), isFalse);

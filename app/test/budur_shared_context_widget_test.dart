@@ -5,10 +5,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../lib/core/services/budur_source.dart';
-import '../lib/core/services/quran_repository.dart';
-import '../lib/core/services/settings_service.dart';
-import '../lib/features/mushaf/screens/qiraat_mushaf_screen.dart';
+import 'package:almomin/core/services/budur_source.dart';
+import 'package:almomin/core/services/quran_repository.dart';
+import 'package:almomin/core/services/settings_service.dart';
+import 'package:almomin/features/mushaf/screens/qiraat_mushaf_screen.dart';
 
 class SharedContextLocalSource extends BudurSource {
  @override Future<String>load()async=>File(Platform.environment['BUDUR_REFERENCE_SOURCE']!).readAsStringSync();

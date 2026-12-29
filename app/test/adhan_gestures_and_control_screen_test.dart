@@ -26,8 +26,9 @@ void main() {
     calls.clear();
     messenger.setMockMethodCallHandler(notifications, (call) async {
       calls.add(call);
-      if (call.method == 'getNotificationAppLaunchDetails')
+      if (call.method == 'getNotificationAppLaunchDetails') {
         return {'notificationLaunchedApp': false};
+      }
       return true;
     });
     messenger.setMockMethodCallHandler(timezone, (_) async => 'Africa/Cairo');

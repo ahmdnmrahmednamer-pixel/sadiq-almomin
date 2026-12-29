@@ -1,6 +1,6 @@
 import 'dart:io';import 'dart:convert';import 'dart:ui' as ui;
 import 'package:flutter/material.dart';import 'package:flutter/rendering.dart';import 'package:flutter/services.dart';import 'package:flutter_test/flutter_test.dart';import 'package:shared_preferences/shared_preferences.dart';
-import '../lib/core/services/settings_service.dart';import '../lib/core/services/quran_repository.dart';import '../lib/features/library/screens/approved_sources_screen.dart';import '../lib/features/settings/widgets/sections/settings_prayer_and_fiqh_section.dart';import '../lib/features/mushaf/screens/quran_asbab_nuzul_screen.dart';
+import 'package:almomin/core/services/settings_service.dart';import 'package:almomin/features/library/screens/approved_sources_screen.dart';import 'package:almomin/features/settings/widgets/sections/settings_prayer_and_fiqh_section.dart';
 void main(){
  testWidgets('changed screens render',(t)async{
   TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMessageHandler('flutter/assets',(m)async{final f=File(utf8.decode(m!.buffer.asUint8List()));return f.existsSync()?ByteData.sublistView(f.readAsBytesSync()):null;});

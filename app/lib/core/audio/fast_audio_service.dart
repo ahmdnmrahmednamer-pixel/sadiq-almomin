@@ -108,7 +108,9 @@ class FastAudioService {
       AudioPlayer? player, Future<void> Function()? callback) {
     if (player == null && callback == null) return;
     if (_pendingFocusStops.any((entry) =>
-        identical(entry.player, player) && entry.callback == callback)) return;
+        identical(entry.player, player) && entry.callback == callback)) {
+      return;
+    }
     _pendingFocusStops.add(_AudioStopObligation(player, callback));
   }
 
@@ -124,8 +126,9 @@ class FastAudioService {
         final player = entry.player;
         if (player != null && player.playing) await _stopAndConfirm(player);
         if (entry.callback != null) await entry.callback!();
-        if (player != null && player.playing)
+        if (player != null && player.playing) {
           throw StateError('Prior audio is still playing');
+        }
         _pendingFocusStops.remove(entry);
       } catch (_) {
         // Keep failed work for the next explicit retry. Do not lose a sounding
@@ -191,8 +194,9 @@ class FastAudioService {
     final sessionToken =
         registerAudioFocus(player: player, onStopOther: onStopOther);
     if (player != null && player.playing) _rememberFocusStop(player, null);
-    if (_sharedPlayer != player && _sharedPlayer.playing)
+    if (_sharedPlayer != player && _sharedPlayer.playing) {
       _rememberFocusStop(_sharedPlayer, null);
+    }
     _rememberFocusStop(priorPlayer != player ? priorPlayer : null,
         priorCallback != onStopOther ? priorCallback : null);
     return _focusTransitions.run(() async {

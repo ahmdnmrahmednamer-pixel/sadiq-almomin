@@ -6,10 +6,10 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:dio/dio.dart';
-import '../lib/core/services/bundled_original_book.dart';
-import '../lib/core/services/jadwal_source.dart';
-import '../lib/core/services/quran_repository.dart';
-import '../lib/features/mushaf/screens/quran_irab_screen.dart';
+import 'package:almomin/core/services/bundled_original_book.dart';
+import 'package:almomin/core/services/jadwal_source.dart';
+import 'package:almomin/core/services/quran_repository.dart';
+import 'package:almomin/features/mushaf/screens/quran_irab_screen.dart';
 import 'bundled_original_book_test.dart' show DenyBookNetwork;
 void main(){
  final root=Platform.environment['PRIVATE_CORPUS_PREPARATION'];

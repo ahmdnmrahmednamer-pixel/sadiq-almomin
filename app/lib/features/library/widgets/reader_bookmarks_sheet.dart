@@ -55,20 +55,22 @@ class _ReaderBookmarksSheetState extends State<_ReaderBookmarksSheet> {
     try {
       final marks =
           await widget.service.list(widget.documentId, widget.locationKind);
-      if (mounted)
+      if (mounted) {
         setState(() {
           _marks = marks;
           _loading = false;
           _loadFailed = false;
           _error = null;
         });
+      }
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         setState(() {
           _loading = false;
           _loadFailed = true;
           _error = 'تعذر قراءة العلامات. لم تُغيّر البيانات.';
         });
+      }
     }
   }
 

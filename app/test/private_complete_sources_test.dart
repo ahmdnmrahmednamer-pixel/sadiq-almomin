@@ -1,5 +1,5 @@
 import 'dart:io';import 'dart:convert';import 'package:flutter/services.dart';import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/services/tafsir_service.dart';import '../lib/core/services/bundled_tafsir_source.dart';import '../lib/core/services/lubab_source.dart';import '../lib/core/services/quran_repository.dart';
+import 'package:almomin/core/services/tafsir_service.dart';import 'package:almomin/core/services/bundled_tafsir_source.dart';import 'package:almomin/core/services/lubab_source.dart';import 'package:almomin/core/services/quran_repository.dart';
 class NoHttp extends HttpOverrides{int calls=0;@override HttpClient createHttpClient(SecurityContext? context){calls++;throw StateError('Offline integration forbids all HTTP');}}
 void main(){TestWidgetsFlutterBinding.ensureInitialized();final noHttp=NoHttp();
  setUpAll((){HttpOverrides.global=noHttp;TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMessageHandler('flutter/assets',(m)async{final f=File(utf8.decode(m!.buffer.asUint8List()));return f.existsSync()?ByteData.sublistView(f.readAsBytesSync()):null;});});

@@ -26,7 +26,7 @@ class QuranEnglishSource {
       throw const FormatException('English translation identity mismatch');
     }
     final parts=await Future.wait([for(var i=1;i<=(meta['parts'] as int);i++)readAsset('assets/data/english_rwwad_$i.b64')]);
-    final bytes=GZipDecoder().decodeBytes(base64Decode(parts.map((p)=>p.trim()).join()));
+    final bytes=const GZipDecoder().decodeBytes(base64Decode(parts.map((p)=>p.trim()).join()));
     if(sha256.convert(bytes).toString()!=meta['payloadSha256'])throw const FormatException('English translation checksum mismatch');
     final data=jsonDecode(utf8.decode(bytes));
     if(data['key']!=editionKey || data['version']!=version)throw const FormatException('English translation payload mismatch');

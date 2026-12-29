@@ -20,11 +20,12 @@ void main() {
               File('assets/fonts/Cairo-Regular.ttf').readAsBytesSync()))))
         .load();
     const icons = String.fromEnvironment('MATERIAL_ICONS_FONT');
-    if (icons.isNotEmpty)
+    if (icons.isNotEmpty) {
       await (FontLoader('MaterialIcons')
             ..addFont(Future.value(
                 ByteData.sublistView(File(icons).readAsBytesSync()))))
           .load();
+    }
   });
   setUp(() async {
     SharedPreferences.setMockInitialValues({'app_language': 'ar'});
@@ -78,7 +79,7 @@ void main() {
               scrollable: find.byType(Scrollable).last);
           await t.pump(const Duration(milliseconds: 500));
           final directory = Platform.environment['ADHAN_OPTIONS_PIXELS'];
-          if (directory != null)
+          if (directory != null) {
             await t.runAsync(() async {
               final image = await (boundary.currentContext!.findRenderObject()
                       as RenderRepaintBoundary)
@@ -89,6 +90,7 @@ void main() {
                   .writeAsBytes(bytes!.buffer.asUint8List());
               image.dispose();
             });
+          }
           expect(t.takeException(), isNull);
           final rect = t.getRect(heading);
           expect(rect.left, greaterThanOrEqualTo(0));

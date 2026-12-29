@@ -31,11 +31,12 @@ void main() {
           .load();
     }
     final iconPath = Platform.environment['MATERIAL_ICONS_FONT'];
-    if (iconPath != null)
+    if (iconPath != null) {
       await (FontLoader('MaterialIcons')
             ..addFont(Future.value(
                 ByteData.sublistView(File(iconPath).readAsBytesSync()))))
           .load();
+    }
     await tester.runAsync(() async {
       await AudioDownloadService.instance.init();
       await StoriesService.instance.init(forceReload: true);
@@ -108,8 +109,9 @@ void main() {
             nav.currentState!.pop();
             await tester.pumpAndSettle();
             expect(find.text('previous-sentinel'), findsOneWidget);
-          } else
+          } else {
             expect(nav.currentState!.canPop(), isFalse);
+          }
           expect(tester.takeException(), isNull);
           await tester.pumpWidget(const SizedBox.shrink());
           await tester.pumpAndSettle();

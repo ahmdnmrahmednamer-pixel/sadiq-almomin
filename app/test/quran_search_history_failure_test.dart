@@ -35,8 +35,9 @@ class RejectingHistoryStore extends SharedPreferencesStorePlatform {
     if (reject) return false;
     values[key] = value is List<String> ? List<String>.of(value) : value;
     if (failReadsAfterWrite) failReads = true;
-    if (throwAfterWrite)
+    if (throwAfterWrite) {
       throw StateError('synthetic history lost acknowledgement');
+    }
     return !falseAfterWrite;
   }
 

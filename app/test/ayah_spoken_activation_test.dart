@@ -55,8 +55,9 @@ void main() {
           final nodes = <SemanticsNode>[];
           void visit(SemanticsNode node) {
             if (node.label.contains('بِسْمِ') &&
-                node.getSemanticsData().hasAction(ui.SemanticsAction.tap))
+                node.getSemanticsData().hasAction(ui.SemanticsAction.tap)) {
               nodes.add(node);
+            }
             node.visitChildren((child) {
               visit(child);
               return true;

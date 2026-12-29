@@ -65,10 +65,12 @@ void main() {
       player.prefetchAudioRunner = (url, key) => prefetch.add(key);
       await player.playAyah(context, 1, 1);
       final gate = Completer<List<Surah>>();
-      if (stage != 'before-completion')
+      if (stage != 'before-completion') {
         player.loadSurahsRunner = () => gate.future;
-      if (stage == 'before-completion')
+      }
+      if (stage == 'before-completion') {
         await SettingsService.instance.setSelectedReciter('fares_abbad');
+      }
       states.add(PlayerState(false, ProcessingState.completed));
       await t.pump();
       if (stage != 'before-completion') {

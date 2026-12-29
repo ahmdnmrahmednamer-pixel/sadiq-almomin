@@ -90,8 +90,9 @@ void main() {
       }
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 50));
-      if (scenario == 'newer reference')
+      if (scenario == 'newer reference') {
         expect(find.text('مرجع مباشر: 2:255'), findsOneWidget);
+      }
       store.failPending = scenario == 'retired failure';
       pending.complete();
       await tester.pump();

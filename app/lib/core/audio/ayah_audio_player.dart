@@ -144,7 +144,9 @@ class AyahAudioPlayer {
 
       final surahs = await (loadSurahsRunner ?? QuranRepository.loadSurahs)();
       if (currentSessionToken != _activePlaySessionId ||
-          focusToken != FastAudioService.instance.activePlaybackToken) return;
+          focusToken != FastAudioService.instance.activePlaybackToken) {
+        return;
+      }
 
       final surah = surahs.where((s) => s.id == surahId).firstOrNull;
       if (surah != null && ayahNumber < surah.ayahCount) {
@@ -491,7 +493,9 @@ class AyahAudioPlayer {
     if (ok ||
         togglingOff ||
         sessionId != _activePlaySessionId ||
-        !context.mounted) return;
+        !context.mounted) {
+      return;
+    }
     ScaffoldMessenger.of(context).hideCurrentSnackBar();
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(

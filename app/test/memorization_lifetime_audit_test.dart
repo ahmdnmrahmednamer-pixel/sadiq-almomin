@@ -35,11 +35,12 @@ void main() {
           .load();
     }
     const icons = String.fromEnvironment('MATERIAL_ICONS_FONT');
-    if (icons.isNotEmpty)
+    if (icons.isNotEmpty) {
       await (FontLoader('MaterialIcons')
             ..addFont(Future.value(
                 ByteData.sublistView(File(icons).readAsBytesSync()))))
           .load();
+    }
     await QuranRepository.loadSurahs();
     await QuranRepository.getAyahsForSurah(1);
   });
@@ -97,7 +98,7 @@ void main() {
           findsNothing);
       expect(player.starts, 1);
       final dir = Platform.environment['MEMO_LIFETIME_PIXELS_DIR'];
-      if (dir != null)
+      if (dir != null) {
         await t.runAsync(() async {
           final image = await (boundary.currentContext!.findRenderObject()
                   as RenderRepaintBoundary)
@@ -107,6 +108,7 @@ void main() {
               .writeAsBytes(bytes!.buffer.asUint8List());
           image.dispose();
         });
+      }
       await t.tap(find.byTooltip('إيقاف مؤقت'));
       await t.pumpAndSettle();
       expect(
@@ -237,7 +239,7 @@ void main() {
             theme: ThemeData(fontFamily: 'Cairo'),
             builder: (c, child) => MediaQuery(
                 data:
-                    MediaQuery.of(c).copyWith(textScaler: TextScaler.linear(2)),
+                    MediaQuery.of(c).copyWith(textScaler: const TextScaler.linear(2)),
                 child: Directionality(
                     textDirection: TextDirection.rtl, child: child!)),
             home: MemorizationScreen(
@@ -255,7 +257,7 @@ void main() {
     expect(find.byTooltip('إيقاف مؤقت'), findsOneWidget);
     expect(t.takeException(), isNull);
     final dir = Platform.environment['MEMO_LIFETIME_PIXELS_DIR'];
-    if (dir != null)
+    if (dir != null) {
       await t.runAsync(() async {
         final image = await (boundary.currentContext!.findRenderObject()
                 as RenderRepaintBoundary)
@@ -265,6 +267,7 @@ void main() {
             .writeAsBytes(bytes!.buffer.asUint8List());
         image.dispose();
       });
+    }
     player.failStop = false;
     await t.pumpWidget(const SizedBox());
   });

@@ -8,7 +8,7 @@ void main(){
   final section={'bookId':900001,'sections':[{'id':'intro','title':'Fixture section','pages':[{'id':1,'text':'Synthetic source text','textFormat':'plain'},if(duplicatePage){'id':1,'text':'Duplicate fixture','textFormat':'plain'}]}]};
   final data=utf8.encode(jsonEncode(section));
   final manifest={'edition':'fixture','book':{'id':900001},'surahs':{},'bookSections':{'parts':1,'sha256':goodHash?sha256.convert(data).toString():'invalid'}};
-  return BundledTafsirSource(readAsset:(p)async=>p.endsWith('manifest.json')?jsonEncode(manifest):base64Encode(GZipEncoder().encode(data)));
+  return BundledTafsirSource(readAsset:(p)async=>p.endsWith('manifest.json')?jsonEncode(manifest):base64Encode(const GZipEncoder().encode(data)));
  }
  test('synthetic book sections keep identity and source order',()async{
   final result=await fixture().bookSections('fixture');expect(result.single.id,'intro');expect(result.single.pages.single.sourceId,1);expect(result.single.pages.single.text,'Synthetic source text');expect(result.single.pages.single.verseIds,isEmpty);

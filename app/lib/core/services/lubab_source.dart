@@ -54,7 +54,7 @@ class LubabSource {
       final meta=jsonDecode(await rootBundle.loadString('assets/data/lubab_book_manifest.json'));
       if(meta['bookId']!=69||meta['source']!=sourceUrl)throw const FormatException('Bundled Lubab identity mismatch');
       final parts=await Future.wait([for(var n=1;n<=meta['parts'];n++)rootBundle.loadString('assets/data/lubab_book_$n.b64')]);
-      final bytes=GZipDecoder().decodeBytes(base64Decode(parts.map((p)=>p.trim()).join()));
+      final bytes=const GZipDecoder().decodeBytes(base64Decode(parts.map((p)=>p.trim()).join()));
       if(sha256.convert(bytes).toString()!=meta['sha256'])throw const FormatException('Bundled Lubab checksum mismatch');
       final content=jsonDecode(utf8.decode(bytes));
       if(content is! Map<String,dynamic>||content['contents'] is! List||(content['contents'] as List).length!=meta['contentCount'])throw const FormatException('Bundled Lubab incomplete');

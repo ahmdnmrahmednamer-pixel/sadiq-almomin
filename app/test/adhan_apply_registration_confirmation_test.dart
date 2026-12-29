@@ -36,13 +36,17 @@ void main() {
         if (gate != null) await gate.future;
         if (failNative) throw PlatformException(code: 'schedule_failure');
         final args = call.arguments as Map;
-        if ((args['platformSpecifics'] as Map)['sound'] == 'adhan_hussary')
+        if ((args['platformSpecifics'] as Map)['sound'] == 'adhan_hussary') {
           latestHussary = args;
+        }
       }
       if (call.method == 'areNotificationsEnabled' ||
-          call.method == 'canScheduleExactNotifications') return allowed;
-      if (call.method == 'getNotificationAppLaunchDetails')
+          call.method == 'canScheduleExactNotifications') {
+        return allowed;
+      }
+      if (call.method == 'getNotificationAppLaunchDetails') {
         return {'notificationLaunchedApp': false};
+      }
       return null;
     });
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger

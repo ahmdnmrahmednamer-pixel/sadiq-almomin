@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/services/budur_source.dart';
-import '../lib/core/models/ayah.dart';
-import '../lib/core/models/surah.dart';
+import 'package:almomin/core/services/budur_source.dart';
+import 'package:almomin/core/models/ayah.dart';
+import 'package:almomin/core/models/surah.dart';
 
 // Regression: Hud passage 53 quotes "وقيل معا، وغيض". With the app's real
 // normalizer, وقيل has exactly two occurrences and وغيض exactly one, all in

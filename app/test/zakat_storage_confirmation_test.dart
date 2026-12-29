@@ -15,7 +15,7 @@ import 'package:almomin/core/services/backup_restore_service.dart';
 import 'package:almomin/features/zakat/zakat_screen.dart';
 
 class ZakatRejectStore extends InMemorySharedPreferencesStore {
-  ZakatRejectStore(Map<String, Object> data) : super.withData(data);
+  ZakatRejectStore(super.data) : super.withData();
   bool reject = false, throwing = false;
   Completer<void>? gate;
   int writes = 0;
@@ -24,9 +24,10 @@ class ZakatRejectStore extends InMemorySharedPreferencesStore {
     if (key == 'flutter.zakat_calculation_draft_v1') {
       writes++;
       if (throwing) throw PlatformException(code: 'storage');
-      if (gate != null)
+      if (gate != null) {
         return gate!.future.then((_) async =>
             reject ? false : await super.setValue(type, key, value));
+      }
       if (reject) return Future.value(false);
     }
     return super.setValue(type, key, value);
@@ -45,11 +46,12 @@ void main() {
               File('assets/fonts/Cairo-Regular.ttf').readAsBytesSync()))))
         .load();
     const icons = String.fromEnvironment('MATERIAL_ICONS_FONT');
-    if (icons.isNotEmpty)
+    if (icons.isNotEmpty) {
       await (FontLoader('MaterialIcons')
             ..addFont(Future.value(
                 ByteData.sublistView(File(icons).readAsBytesSync()))))
           .load();
+    }
   });
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
@@ -64,7 +66,7 @@ void main() {
     'reset': () => service.reset(),
     'Hawl date': () => service.setHawlDate(DateTime(2027, 2, 1)),
   };
-  for (final c in cases.entries)
+  for (final c in cases.entries) {
     for (final throwing in [false, true]) {
       test(
           '${c.key} failed save preserves confirmed calculation throw=$throwing',
@@ -86,6 +88,7 @@ void main() {
             draft.toJson());
       });
     }
+}
   for (final throwing in [false, true]) {
     test('backup cannot report success when Zakat import fails throw=$throwing',
         () async {
@@ -236,7 +239,7 @@ void main() {
       await t.drag(find.byType(ListView), const Offset(0, 1200));
       await t.pumpAndSettle();
       final dir = Platform.environment['ZAKAT_PIXELS'];
-      if (dir != null)
+      if (dir != null) {
         await t.runAsync(() async {
           final image = await (boundary.currentContext!.findRenderObject()
                   as RenderRepaintBoundary)
@@ -246,6 +249,7 @@ void main() {
               .writeAsBytes(bytes!.buffer.asUint8List());
           image.dispose();
         });
+      }
       store.reject = false;
       await t.tap(find.text('إعادة محاولة الحفظ'));
       await t.runAsync(() async {

@@ -32,11 +32,12 @@ void main() {
               File('assets/fonts/Amiri-Regular.ttf').readAsBytesSync()))))
         .load();
     const icons = String.fromEnvironment('MATERIAL_ICONS_FONT');
-    if (icons.isNotEmpty)
+    if (icons.isNotEmpty) {
       await (FontLoader('MaterialIcons')
             ..addFont(Future.value(
                 ByteData.sublistView(File(icons).readAsBytesSync()))))
           .load();
+    }
   });
   tearDownAll(() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -109,7 +110,7 @@ void main() {
       expect(SettingsService.instance.selectedReciterId, savedId);
       expect(t.takeException(), isNull);
       final dir = Platform.environment['UNKNOWN_RECITER_PIXELS'];
-      if (dir != null)
+      if (dir != null) {
         await t.runAsync(() async {
           final image = await (key.currentContext!.findRenderObject()
                   as RenderRepaintBoundary)
@@ -119,6 +120,7 @@ void main() {
               .writeAsBytes(bytes!.buffer.asUint8List());
           image.dispose();
         });
+      }
       await t.pumpWidget(const SizedBox());
     });
   }

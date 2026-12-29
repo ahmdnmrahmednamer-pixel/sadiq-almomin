@@ -25,9 +25,10 @@ class HadithStore extends InMemorySharedPreferencesStore {
   Future<bool> setValue(String type, String key, Object value) {
     if (key == 'flutter.hadith_favorite_ids') {
       writes++;
-      if (gate != null)
+      if (gate != null) {
         return gate!.future.then((_) async =>
             reject ? false : await super.setValue(type, key, value));
+      }
       if (throwing) throw PlatformException(code: 'storage');
       if (reject) return Future.value(false);
     }
@@ -54,7 +55,7 @@ void main() {
       final prefs = await SharedPreferences.getInstance();
       expect(prefs.getStringList('hadith_favorite_ids'), ['999']);
     });
-    for (final replace in [false, true])
+    for (final replace in [false, true]) {
       test(
           'backup failed favorite import remains truthful replace=$replace throw=$throwing',
           () async {
@@ -70,6 +71,7 @@ void main() {
         expect(success, false);
         expect(service.favoriteIds, {999});
       });
+    }
   }
 
   test('concurrent different favorites serialize and survive reload', () async {
@@ -127,12 +129,13 @@ void main() {
     await service.init(forceReload: true);
     expect(service.favoriteIds, {999, 1});
   });
-  for (final replace in [false, true])
+  for (final replace in [false, true]) {
     test('successful import preserves merge choice replace=$replace', () async {
       await service.importFavorites(<int>[1, 1], replace: replace);
       await service.init(forceReload: true);
       expect(service.favoriteIds, replace ? {1} : {999, 1});
     });
+  }
   test('queued import snapshots mutable caller list', () async {
     store.gate = Completer<void>();
     final save = service.toggleFavorite(1);
@@ -156,25 +159,27 @@ void main() {
     await service.init(forceReload: true);
     expect(service.favoriteIds, isEmpty);
   });
-  for (final detail in [false, true])
-    for (final scale in [1.0, 2.0])
+  for (final detail in [false, true]) {
+    for (final scale in [1.0, 2.0]) {
       testWidgets(
           'actual favorite rejects and retries detail=$detail scale=$scale',
           (t) async {
         await t.runAsync(() async {
           await SettingsService.instance.init(forceReload: true);
-          for (final name in ['Cairo', 'Amiri'])
+          for (final name in ['Cairo', 'Amiri']) {
             await (FontLoader(name)
                   ..addFont(Future.value(ByteData.sublistView(
                       File('assets/fonts/$name-Regular.ttf')
                           .readAsBytesSync()))))
                 .load();
+          }
           const icons = String.fromEnvironment('MATERIAL_ICONS_FONT');
-          if (icons.isNotEmpty)
+          if (icons.isNotEmpty) {
             await (FontLoader('MaterialIcons')
                   ..addFont(Future.value(
                       ByteData.sublistView(File(icons).readAsBytesSync()))))
                 .load();
+          }
         });
         t.view.physicalSize = const Size(420, 1000);
         t.view.devicePixelRatio = 1;
@@ -211,7 +216,7 @@ void main() {
                   (w) => w is Semantics && w.properties.liveRegion == true),
               findsAtLeastNWidgets(1));
           final dir = Platform.environment['HADITH_PIXELS'];
-          if (dir != null)
+          if (dir != null) {
             await t.runAsync(() async {
               final image = await (boundary.currentContext!.findRenderObject()
                       as RenderRepaintBoundary)
@@ -222,6 +227,7 @@ void main() {
                   .writeAsBytes(bytes!.buffer.asUint8List());
               image.dispose();
             });
+          }
           store.reject = false;
           await t.tap(find.text('إعادة محاولة الحفظ'));
           await t.runAsync(() async {
@@ -234,7 +240,7 @@ void main() {
           expect(find.textContaining('لم يتم حفظ تغيير المفضلة'), findsNothing);
           expect(find.byTooltip('إزالة من المفضلة').first.hitTestable(),
               findsOneWidget);
-          if (dir != null)
+          if (dir != null) {
             await t.runAsync(() async {
               final image = await (boundary.currentContext!.findRenderObject()
                       as RenderRepaintBoundary)
@@ -245,12 +251,15 @@ void main() {
                   .writeAsBytes(bytes!.buffer.asUint8List());
               image.dispose();
             });
+          }
           expect(t.takeException(), isNull);
           await t.pumpWidget(const SizedBox());
         } finally {
           semantics.dispose();
         }
       });
+    }
+}
 
   test('favorite getter cannot bypass confirmed storage', () {
     expect(

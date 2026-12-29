@@ -1,9 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import '../lib/core/services/settings_service.dart';
-import '../lib/core/services/bundled_tafsir_source.dart';
-import '../lib/features/mushaf/widgets/tafsir_viewer_sheet.dart';
-import 'dart:convert';import 'dart:io';import 'package:dio/dio.dart';import 'package:flutter/services.dart';import 'package:flutter_test/flutter_test.dart';import '../lib/core/services/tafsir_service.dart';import '../lib/core/services/verse_source_client.dart';import '../lib/core/services/quran_repository.dart';
+import 'dart:convert';import 'dart:io';import 'package:dio/dio.dart';import 'package:flutter/services.dart';import 'package:flutter_test/flutter_test.dart';import 'package:almomin/core/services/tafsir_service.dart';import 'package:almomin/core/services/verse_source_client.dart';import 'package:almomin/core/services/quran_repository.dart';
 class NoNetwork implements HttpClientAdapter{
  @override Future<ResponseBody> fetch(RequestOptions o,Stream<Uint8List>? s,Future<dynamic>? c)async=>throw StateError('Network forbidden');
  @override void close({bool force=false}){}
@@ -33,7 +28,7 @@ void main(){TestWidgetsFlutterBinding.ensureInitialized();
   expect(await w(1,2),isNot(contains('لا يرد لهذه الآية')));
  });
  test('Saadi 7:24 shows the print 23 passage and the continuation headed 25-26, 7:23 and 7:25 unchanged',()async{
-  Future<String> t(int a)async=>(await TafsirService.getTafsir(surahId:7,ayahNumber:a,editionId:'saadi')).tafsirText??'';
+  Future<String> t(int a)async=>(await TafsirService.getTafsir(surahId:7,ayahNumber:a,editionId:'saadi')).tafsirText;
   final a24=await t(24);
   expect(a24,contains('فغفر الله لهما ذلك'));
   expect(a24,contains('لما أهبط الله آدم وزوجته وذريتهما'));

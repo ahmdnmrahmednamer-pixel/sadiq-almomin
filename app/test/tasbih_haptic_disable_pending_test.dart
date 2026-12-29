@@ -20,11 +20,12 @@ void main() {
           ..addFont(rootBundle.load('assets/fonts/Amiri-Bold.ttf')))
         .load();
     final icons = Platform.environment['MATERIAL_ICONS_FONT'];
-    if (icons != null)
+    if (icons != null) {
       await (FontLoader('MaterialIcons')
             ..addFont(Future.value(
                 ByteData.sublistView(File(icons).readAsBytesSync()))))
           .load();
+    }
   });
   final calls = <String?>[];
   setUp(() async {
@@ -34,8 +35,9 @@ void main() {
     calls.clear();
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(SystemChannels.platform, (call) async {
-      if (call.method == 'HapticFeedback.vibrate')
+      if (call.method == 'HapticFeedback.vibrate') {
         calls.add(call.arguments as String?);
+      }
       return null;
     });
   });

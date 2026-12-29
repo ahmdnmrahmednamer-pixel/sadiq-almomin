@@ -477,7 +477,7 @@ void main() {
     final data = PrayerService.instance.currentData!;
     expect(data.prayers, hasLength(6), reason: 'display stays today only');
     expect(data.notificationPrayers, hasLength(42));
-    final previous = adhan.PrayerTimes(coordinates: adhan.Coordinates(30,31),
+    final previous = adhan.PrayerTimes(coordinates: const adhan.Coordinates(30,31),
       date: DateTime(clock.year, clock.month, clock.day - 1),
       calculationParameters: adhan.CalculationMethodParameters.egyptian());
     expect(data.previousMaghribTime, previous.maghrib.toLocal());
@@ -490,7 +490,7 @@ void main() {
 
     for (var day = 0; day < 7; day++) {
       final date = DateTime(clock.year, clock.month, clock.day + day);
-      final expected = adhan.PrayerTimes(coordinates: adhan.Coordinates(30,31), date: date,
+      final expected = adhan.PrayerTimes(coordinates: const adhan.Coordinates(30,31), date: date,
         calculationParameters: adhan.CalculationMethodParameters.egyptian());
       final fajr = data.notificationPrayers![day * 6];
       expect(fajr.time, expected.fajr.toLocal());

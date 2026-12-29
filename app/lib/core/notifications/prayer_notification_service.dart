@@ -621,7 +621,7 @@ class PrayerNotificationService extends ChangeNotifier {
       fullScreenIntent: true,
       category: AndroidNotificationCategory.alarm,
       actions: [
-        AndroidNotificationAction(
+        const AndroidNotificationAction(
           'open_interactive',
           'فتح الشاشة التفاعلية 🕌',
           showsUserInterface: true,

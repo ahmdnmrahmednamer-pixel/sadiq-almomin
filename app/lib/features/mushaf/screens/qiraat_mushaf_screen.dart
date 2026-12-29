@@ -45,12 +45,14 @@ class _QiraatMushafScreenState extends State<QiraatMushafScreen> {
     });
     try {
       final surahs = await QuranRepository.loadSurahs();
-      if (surahs.isEmpty)
+      if (surahs.isEmpty) {
         throw const FormatException('Surah catalogue unavailable');
+      }
       final current = surahs.firstWhere((s) => s.id == _surah);
       final ayahs = await QuranRepository.getAyahsForSurah(_surah);
-      if (ayahs.isEmpty)
+      if (ayahs.isEmpty) {
         throw const FormatException('Verse reference unavailable');
+      }
       final text = await _source.load();
       final passages = BudurSource.passages(text, current, ayahs);
       if (!mounted || version != _version) return;
@@ -62,12 +64,13 @@ class _QiraatMushafScreenState extends State<QiraatMushafScreen> {
         _busy = false;
       });
     } catch (_) {
-      if (mounted && version == _version)
+      if (mounted && version == _version) {
         setState(() {
           _busy = false;
           _error =
               'تعذر قراءة نص البدور الزاهرة المدمج. أعد المحاولة.';
         });
+      }
     }
   }
 
@@ -82,8 +85,9 @@ class _QiraatMushafScreenState extends State<QiraatMushafScreen> {
           _resolveBudurReference, (text, reference, surah, ayahs));
       if (mounted) setState(() => _referenceBusy = false);
       if (!mounted) return;
-      if (passage == null)
+      if (passage == null) {
         throw const FormatException('Reference source entry is not unique');
+      }
       await showModalBottomSheet<void>(
           context: context,
           isScrollControlled: true,
@@ -119,9 +123,10 @@ class _QiraatMushafScreenState extends State<QiraatMushafScreen> {
                       ])))));
     } catch (_) {
       if (mounted) setState(() => _referenceBusy = false);
-      if (mounted)
+      if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
             content: Text('تعذر فتح موضع الإحالة من المصدر. أعد المحاولة.')));
+      }
     }
   }
 

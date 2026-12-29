@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../lib/core/services/book_availability_service.dart';
-import '../lib/core/services/shamela_epub_service.dart';
-import '../lib/core/services/shamela_library_service.dart';
-import '../lib/features/library/shamela_library_screen.dart';
+import 'package:almomin/core/services/book_availability_service.dart';
+import 'package:almomin/core/services/shamela_epub_service.dart';
+import 'package:almomin/core/services/shamela_library_service.dart';
+import 'package:almomin/features/library/shamela_library_screen.dart';
 import 'shamela_library_service_test.dart' show FixtureAdapter;
 
 Future<void> settle(WidgetTester tester) async {

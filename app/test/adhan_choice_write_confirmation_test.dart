@@ -21,8 +21,9 @@ class RefusingAdhanStore extends InMemorySharedPreferencesStore {
   Future<bool> setValue(String type, String key, Object value) async {
     writes++;
     if (hold != null) await hold!.future;
-    if (writes == rejectAt || (reject && key.startsWith('flutter.notif_')))
+    if (writes == rejectAt || (reject && key.startsWith('flutter.notif_'))) {
       return false;
+    }
     if (lie) return true;
     final ok = await super.setValue(type, key, value);
     if (writes == throwAfterAt) throw StateError('written then failed');
@@ -41,9 +42,12 @@ void main() {
             (call) async {
       if (call.method == 'initialize' ||
           call.method == 'areNotificationsEnabled' ||
-          call.method == 'canScheduleExactNotifications') return true;
-      if (call.method == 'getNotificationAppLaunchDetails')
+          call.method == 'canScheduleExactNotifications') {
+        return true;
+      }
+      if (call.method == 'getNotificationAppLaunchDetails') {
         return {'notificationLaunchedApp': false};
+      }
       return null;
     });
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -104,8 +108,9 @@ void main() {
           ? service.setAllPrayersVoice('adhan_hussary')
           : service.setPrayerVoice('الظهر', 'adhan_hussary'));
       expect(service.getPrayerVoice('الظهر'), 'adhan_hussary');
-      if (bulk)
+      if (bulk) {
         expect(service.prayerAdhanVoices.values, everyElement('adhan_hussary'));
+      }
     });
   }
   test('provider exception after writing rolls back without publishing',

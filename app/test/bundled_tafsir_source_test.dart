@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/services/bundled_tafsir_source.dart';
+import 'package:almomin/core/services/bundled_tafsir_source.dart';
 
 void main(){
  test('exact selected location, page context, bounded chapter cache and no network',()async{
@@ -41,7 +41,8 @@ void main(){
    expect(()=>s.fetch('sample',1,2),throwsFormatException);
  });
  final prep=Platform.environment['TAFSIR_PREPARED'];
- if(prep!=null)test('prepared original pages survive packing unchanged across chapters',()async{
+ if(prep!=null) {
+   test('prepared original pages survive packing unchanged across chapters',()async{
    var checked=0;
    for(final edition in ['jalalayn','tabari','baghawi','ibn_kathir_alt']){
      final source=BundledTafsirSource(readAsset:(p)=>File('$prep/${p.split('/').last}').readAsString());
@@ -60,4 +61,5 @@ void main(){
    }
    expect(checked,greaterThan(30));
  });
+ }
 }

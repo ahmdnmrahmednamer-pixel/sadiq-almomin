@@ -1,10 +1,10 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/services/budur_source.dart';
-import '../lib/core/services/budur_verse_linker.dart';
-import '../lib/core/models/ayah.dart';
-import '../lib/core/models/surah.dart';
+import 'package:almomin/core/services/budur_source.dart';
+import 'package:almomin/core/services/budur_verse_linker.dart';
+import 'package:almomin/core/models/ayah.dart';
+import 'package:almomin/core/models/surah.dart';
 
 void main() {
  final raw=utf8.decode(gzip.decode(File('assets/data/budur-original.gz').readAsBytesSync()));

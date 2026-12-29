@@ -5,9 +5,9 @@ import 'package:archive/archive.dart';
 import 'package:crypto/crypto.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/services/bundled_original_book.dart';
-import '../lib/core/services/budur_source.dart';
-import '../lib/core/services/jadwal_source.dart';
+import 'package:almomin/core/services/bundled_original_book.dart';
+import 'package:almomin/core/services/budur_source.dart';
+import 'package:almomin/core/services/jadwal_source.dart';
 
 class DenyBookNetwork implements HttpClientAdapter {
   int calls=0;
@@ -20,7 +20,7 @@ class DenyBookNetwork implements HttpClientAdapter {
 void main(){
   test('packed book checks both hashes, exact size and reuses concurrent reads',()async{
     final bytes=utf8.encode('original book\r\n');
-    final packed=Uint8List.fromList(GZipEncoder().encode(bytes));var calls=0;
+    final packed=Uint8List.fromList(const GZipEncoder().encode(bytes));var calls=0;
     final book=BundledOriginalBook(assetPath:'fixture',compressedSha256:sha256.convert(packed).toString(),originalSha256:sha256.convert(bytes).toString(),originalBytes:bytes.length,readAsset:(_)async{calls++;return packed;});
     expect(await Future.wait([book.load(),book.load()]),['original book\r\n','original book\r\n']);expect(calls,1);
     for(final type in ['packed','original','size']){

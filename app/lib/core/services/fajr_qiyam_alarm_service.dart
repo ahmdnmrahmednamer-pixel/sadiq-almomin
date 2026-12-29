@@ -728,7 +728,9 @@ class FajrQiyamAlarmService extends ChangeNotifier {
       if (!await setQiyamFixedTime(
         data['qiyam_fixed_hour'] as int,
         data['qiyam_fixed_minute'] as int,
-      )) throw StateError('Alarm fixed time restore failed');
+      )) {
+        throw StateError('Alarm fixed time restore failed');
+      }
     }
     if (data['qiyam_tone'] is String) {
       if (!await setQiyamTone(data['qiyam_tone'] as String)) throw StateError('Alarm preference restore failed');

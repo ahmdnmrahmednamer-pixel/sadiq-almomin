@@ -140,11 +140,12 @@ void main() {
                 File('assets/fonts/Cairo-Regular.ttf').readAsBytesSync()))))
           .load();
       const icons = String.fromEnvironment('MATERIAL_ICONS_FONT');
-      if (icons.isNotEmpty)
+      if (icons.isNotEmpty) {
         await (FontLoader('MaterialIcons')
               ..addFont(Future.value(
                   ByteData.sublistView(File(icons).readAsBytesSync()))))
             .load();
+      }
       final boundary = GlobalKey();
       final semantics = tester.ensureSemantics();
 
@@ -175,7 +176,7 @@ void main() {
       expect(rect.bottom, lessThanOrEqualTo(800));
       expect(tester.takeException(), isNull);
       const directory = String.fromEnvironment('SUPPORT_CLIPBOARD_PIXELS');
-      if (directory.isNotEmpty)
+      if (directory.isNotEmpty) {
         await tester.runAsync(() async {
           final image = await (boundary.currentContext!.findRenderObject()
                   as RenderRepaintBoundary)
@@ -185,6 +186,7 @@ void main() {
               .writeAsBytes(bytes!.buffer.asUint8List());
           image.dispose();
         });
+      }
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pumpAndSettle();
       semantics.dispose();

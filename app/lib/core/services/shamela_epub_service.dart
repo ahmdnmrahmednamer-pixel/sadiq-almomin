@@ -287,7 +287,7 @@ class _ZipPreflight {
       );
     }
     if (bytes.length < 22) {
-      throw ShamelaEpubValidationException(
+      throw const ShamelaEpubValidationException(
           'Archive too small to be a valid ZIP');
     }
 
@@ -305,14 +305,14 @@ class _ZipPreflight {
     }
 
     if (eocdOffset == -1) {
-      throw ShamelaEpubValidationException(
+      throw const ShamelaEpubValidationException(
           'EOCD signature not found in ZIP archive');
     }
 
     final diskNumber = byteData.getUint16(eocdOffset + 4, Endian.little);
     final cdDisk = byteData.getUint16(eocdOffset + 6, Endian.little);
     if (diskNumber != 0 || cdDisk != 0) {
-      throw ShamelaEpubValidationException(
+      throw const ShamelaEpubValidationException(
           'Multi-disk ZIP archives are not supported');
     }
 
@@ -327,7 +327,7 @@ class _ZipPreflight {
     }
 
     if (cdOffset < 0 || cdOffset + cdSize > bytes.length) {
-      throw ShamelaEpubValidationException(
+      throw const ShamelaEpubValidationException(
         'ZIP Central Directory bounds outside archive limits',
       );
     }
@@ -400,7 +400,7 @@ class _ZipPreflight {
       }
 
       if (curr + 46 + fnLen > cdOffset + cdSize) {
-        throw ShamelaEpubValidationException(
+        throw const ShamelaEpubValidationException(
             'File name extends past Central Directory bounds');
       }
 
@@ -444,7 +444,7 @@ class _ZipPreflight {
 
     if (bytes.isNotEmpty &&
         (totalExpanded / bytes.length) > maxExpansionRatio) {
-      throw ShamelaEpubSecurityException(
+      throw const ShamelaEpubSecurityException(
           'Archive overall expansion ratio exceeds limit');
     }
   }
@@ -461,7 +461,7 @@ class _XmlSafety {
   /// Parses XML without network access and rejects DOCTYPE ENTITY definitions (XXE prevention).
   static XmlDocument parseSafeXml(String xmlString) {
     if (_entityPattern.hasMatch(xmlString)) {
-      throw ShamelaEpubSecurityException(
+      throw const ShamelaEpubSecurityException(
           'External entity expansion is prohibited');
     }
     return XmlDocument.parse(xmlString);
@@ -732,7 +732,7 @@ class ShamelaEpubService {
   /// Throws [ShamelaEpubUnavailableException] if absent or invalid.
   static String discoverEpubUrl(String html, int bookId) {
     if (html.isEmpty || bookId <= 0) {
-      throw ShamelaEpubUnavailableException('Invalid book ID or empty HTML');
+      throw const ShamelaEpubUnavailableException('Invalid book ID or empty HTML');
     }
 
     final doc = html_parser.parse(html);

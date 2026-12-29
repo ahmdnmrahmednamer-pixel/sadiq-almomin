@@ -22,11 +22,12 @@ void main() {
               File('assets/fonts/Cairo-Regular.ttf').readAsBytesSync()))))
         .load();
     const icons = String.fromEnvironment('MATERIAL_ICONS_FONT');
-    if (icons.isNotEmpty)
+    if (icons.isNotEmpty) {
       await (FontLoader('MaterialIcons')
             ..addFont(Future.value(
                 ByteData.sublistView(File(icons).readAsBytesSync()))))
           .load();
+    }
   });
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
@@ -280,7 +281,7 @@ void main() {
             theme: ThemeData(fontFamily: 'Cairo'),
             builder: (c, child) => MediaQuery(
                 data:
-                    MediaQuery.of(c).copyWith(textScaler: TextScaler.linear(2)),
+                    MediaQuery.of(c).copyWith(textScaler: const TextScaler.linear(2)),
                 child: child!),
             home: Scaffold(
                 body: Builder(
@@ -298,7 +299,7 @@ void main() {
     expect(SettingsService.instance.selectedReciterId, 'kurdi');
     expect(t.takeException(), isNull);
     final dir = Platform.environment['RECITER_SCREENSHOT_DIR'];
-    if (dir != null)
+    if (dir != null) {
       await t.runAsync(() async {
         final image = await (key.currentContext!.findRenderObject()
                 as RenderRepaintBoundary)
@@ -308,6 +309,7 @@ void main() {
             .writeAsBytes(bytes!.buffer.asUint8List());
         image.dispose();
       });
+    }
     await t.pumpWidget(const SizedBox());
   });
 
@@ -338,7 +340,7 @@ void main() {
       expect(find.textContaining('اختر قارئاً آخر بنفسك'), findsOneWidget);
       expect(t.takeException(), isNull);
       final dir = Platform.environment['RECITER_SCREENSHOT_DIR'];
-      if (dir != null)
+      if (dir != null) {
         await t.runAsync(() async {
           final image = await (key.currentContext!.findRenderObject()
                   as RenderRepaintBoundary)
@@ -348,6 +350,7 @@ void main() {
               .writeAsBytes(bytes!.buffer.asUint8List());
           image.dispose();
         });
+      }
       await t.pumpWidget(const SizedBox());
     });
   }

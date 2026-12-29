@@ -104,9 +104,10 @@ void main() {
       final loader = FontLoader(family);
       for (final weight in ['Regular', 'Bold']) {
         final file = File('assets/fonts/$family-$weight.ttf');
-        if (file.existsSync())
+        if (file.existsSync()) {
           loader.addFont(
               Future.value(ByteData.sublistView(file.readAsBytesSync())));
+        }
       }
       await loader.load();
     }
@@ -121,8 +122,9 @@ void main() {
     service = ShamelaEpubService();
   });
   tearDown(() {
-    if (store.gate != null && !store.gate!.isCompleted)
+    if (store.gate != null && !store.gate!.isCompleted) {
       store.gate!.complete(false);
+    }
   });
 
   test('acknowledged zero index retains existing key and provider value',

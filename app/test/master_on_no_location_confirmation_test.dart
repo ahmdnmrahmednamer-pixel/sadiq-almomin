@@ -33,8 +33,8 @@ void main() {
       if (call.method == 'zonedSchedule' && (call.arguments as Map)['id'] == 801) {
         attempts++;
         if (dailyGate != null) {
-          if (!dailyEntered!.isCompleted) dailyEntered!.complete();
-          await dailyGate!.future;
+          if (!dailyEntered!.isCompleted) dailyEntered.complete();
+          await dailyGate.future;
         }
         if (failMorning) throw PlatformException(code: 'morning_schedule_failed');
       }
@@ -96,11 +96,11 @@ void main() {
     dailyEntered = Completer<void>();
     var completed = false;
     final enabling = service.toggleMaster(true).then((_) => completed = true);
-    await dailyEntered!.future;
+    await dailyEntered.future;
     expect(completed, isFalse);
     final disabling = service.toggleMaster(false);
     expect(service.masterOnTransitionCompleted, isFalse);
-    dailyGate!.complete();
+    dailyGate.complete();
     await Future.wait([enabling, disabling]);
     dailyGate = null;
     expect(service.masterEnabled, isFalse);

@@ -45,11 +45,12 @@ void main() {
           .load();
     }
     final iconPath = Platform.environment['MATERIAL_ICONS_FONT'];
-    if (iconPath != null)
+    if (iconPath != null) {
       await (FontLoader('MaterialIcons')
             ..addFont(Future.value(
                 ByteData.sublistView(File(iconPath).readAsBytesSync()))))
           .load();
+    }
     await tester.runAsync(() async {
       await AudioDownloadService.instance.init();
       await StoriesService.instance.init(forceReload: true);
@@ -148,7 +149,9 @@ void main() {
         expect(files.every((f) => f.existsSync()), isTrue);
         expect(find.byType(SnackBar), findsNothing);
       }
-      for (var i = 0; i < 3; i++) permission(i, '0555');
+      for (var i = 0; i < 3; i++) {
+        permission(i, '0555');
+      }
       for (final scale in [1.0, 2.0]) {
         await mount(scale);
         await confirmBulk(success: false, pixel: 'all-failed-$scale');
@@ -218,7 +221,9 @@ void main() {
         expect(IslamicAudioService.instance.getDownloadedTracks(), isEmpty);
       }
     } finally {
-      for (var i = 0; i < 3; i++) permission(i, '0755');
+      for (var i = 0; i < 3; i++) {
+        permission(i, '0755');
+      }
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pumpAndSettle();
       await AudioDownloadService.instance.deleteAllDownloads();

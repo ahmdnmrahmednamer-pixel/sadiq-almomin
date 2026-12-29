@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/services/bundled_tafsir_source.dart';
+import 'package:almomin/core/services/bundled_tafsir_source.dart';
 
 // Independent oracle: Quran text in quran_ayahs.json. Pages must contain the
 // opening words of the ayah itself (diacritics, alef/yaa/waw/hamza forms ignored).
@@ -30,7 +30,7 @@ void main(){
         final all=entry!.pages.map((p)=>skel(p.text)).join(' ');
         var hit=0,tot=0;
         for(var i=0;i+6<=sk.length;i++){tot++;if(all.contains(sk.substring(i,i+6)))hit++;}
-        expect(tot==0||hit/tot>=0.5,isTrue,reason:'${e.key}:$n own-text coverage ${hit}/$tot');
+        expect(tot==0||hit/tot>=0.5,isTrue,reason:'${e.key}:$n own-text coverage $hit/$tot');
       }
     }
   });

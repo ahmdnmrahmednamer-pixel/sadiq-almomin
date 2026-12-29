@@ -1,13 +1,12 @@
 import 'dart:io';
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../lib/core/services/shamela_epub_service.dart';
-import '../lib/features/library/shamela_library_screen.dart';
+import 'package:almomin/core/services/shamela_epub_service.dart';
+import 'package:almomin/features/library/shamela_library_screen.dart';
 
 final fontPath = Platform.environment['SHAMELA_TEST_ARABIC_FONT'];
 final iconPath = Platform.environment['SHAMELA_TEST_ICON_FONT'];

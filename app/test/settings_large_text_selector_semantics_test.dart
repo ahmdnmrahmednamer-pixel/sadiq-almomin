@@ -40,9 +40,9 @@ void main() {
             child: Scaffold(
                 body: RepaintBoundary(
                     key: preview,
-                    child: ColoredBox(
+                    child: const ColoredBox(
                         color: Colors.white,
-                        child: const SingleChildScrollView(
+                        child: SingleChildScrollView(
                             child: Directionality(
                                 textDirection: TextDirection.rtl,
                                 child: SettingsPrayerAndFiqhSection()))))))));

@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/services/bundled_tafsir_source.dart';
+import 'package:almomin/core/services/bundled_tafsir_source.dart';
 void main(){
  TestWidgetsFlutterBinding.ensureInitialized();
  test('root-constrained editions retain all selected locations and exclude introductions',()async{

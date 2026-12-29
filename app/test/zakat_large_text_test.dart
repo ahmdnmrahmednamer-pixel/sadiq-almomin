@@ -20,13 +20,14 @@ void main() {
           .load();
     }
     const icons = String.fromEnvironment('MATERIAL_ICONS_FONT');
-    if (icons.isNotEmpty)
+    if (icons.isNotEmpty) {
       await (FontLoader('MaterialIcons')
             ..addFont(Future.value(
                 ByteData.sublistView(File(icons).readAsBytesSync()))))
           .load();
+    }
   });
-  for (final scale in [1.0, 2.0])
+  for (final scale in [1.0, 2.0]) {
     for (final dated in [false, true]) {
       testWidgets(
           'Zakat full labels and date action fit360px scale=$scale dated=$dated',
@@ -81,7 +82,7 @@ void main() {
             collect();
             expect(t.getSemantics(label).label, contains(labels[i]));
             final dir = Platform.environment['ZAKAT_LAYOUT_PIXELS'];
-            if (dir != null)
+            if (dir != null) {
               await t.runAsync(() async {
                 final image = await (boundary.currentContext!.findRenderObject()
                         as RenderRepaintBoundary)
@@ -92,6 +93,7 @@ void main() {
                     .writeAsBytes(bytes!.buffer.asUint8List());
                 image.dispose();
               });
+            }
             final rect = t.getRect(label);
             expect(rect.left, greaterThanOrEqualTo(0));
             expect(rect.right, lessThanOrEqualTo(360));
@@ -118,4 +120,5 @@ void main() {
         }
       });
     }
+}
 }

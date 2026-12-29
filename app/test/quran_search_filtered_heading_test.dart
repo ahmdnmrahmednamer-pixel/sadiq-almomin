@@ -20,9 +20,10 @@ void main() {
       loader.addFont(
           Future.value(ByteData.sublistView(regular.readAsBytesSync())));
       final bold = File('assets/fonts/$family-Bold.ttf');
-      if (bold.existsSync())
+      if (bold.existsSync()) {
         loader.addFont(
             Future.value(ByteData.sublistView(bold.readAsBytesSync())));
+      }
       await loader.load();
     }
     const icons = String.fromEnvironment('MATERIAL_ICONS_FONT');
@@ -103,17 +104,19 @@ void main() {
           for (final target in [heading, badge]) {
             final rect = tester.getRect(target);
             if (rect.left < viewport.left + 16 - .5 ||
-                rect.right > viewport.right - 16 + .5)
+                rect.right > viewport.right - 16 + .5) {
               failures
                   .add('${sample.count}: label exceeds padded viewport: $rect');
+            }
             final paragraph = tester.renderObject<RenderParagraph>(target);
             expect(paragraph.maxLines, isNull);
             expect(paragraph.overflow, isNot(TextOverflow.ellipsis));
           }
           if (scale == 2 &&
-              tester.getRect(badge).top < tester.getRect(heading).bottom)
+              tester.getRect(badge).top < tester.getRect(heading).bottom) {
             failures.add(
                 '${sample.count}: active filter did not wrap below the heading');
+          }
           final dir = Platform.environment['SEARCH_HEADING_PIXELS'];
           if (dir != null) {
             await tester.runAsync(() async {

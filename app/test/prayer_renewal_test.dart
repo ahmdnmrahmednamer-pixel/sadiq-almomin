@@ -84,10 +84,13 @@ void main() {
           return true;
         }
         if (call.method == failMethod &&
-            (failId == null || call.arguments['id'] == failId))
+            (failId == null || call.arguments['id'] == failId)) {
           throw PlatformException(code: 'fixture');
+        }
         if (call.method == 'areNotificationsEnabled' ||
-            call.method == 'canScheduleExactNotifications') return true;
+            call.method == 'canScheduleExactNotifications') {
+          return true;
+        }
         return null;
       });
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger

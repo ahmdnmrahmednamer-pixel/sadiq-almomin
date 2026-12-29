@@ -5,7 +5,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../lib/features/library/shamela_book_reader_screen.dart';
+import 'package:almomin/features/library/shamela_book_reader_screen.dart';
 
 class PageAdapter implements HttpClientAdapter {
   final bool offline;
@@ -14,9 +14,10 @@ class PageAdapter implements HttpClientAdapter {
   @override
   Future<ResponseBody> fetch(
       RequestOptions o, Stream<Uint8List>? s, Future<dynamic>? c) async {
-    if (offline)
+    if (offline) {
       throw DioException.connectionError(
           requestOptions: o, reason: 'test offline');
+    }
     return ResponseBody.fromString(
         missingContent
             ? '<html><title>Unavailable</title></html>'
@@ -82,9 +83,10 @@ void main() {
     ];
     for (var i = 0; i < tokens.length; i++) {
       expect(text, contains(tokens[i]));
-      if (i > 0)
+      if (i > 0) {
         expect(
             text.indexOf(tokens[i]), greaterThan(text.indexOf(tokens[i - 1])));
+      }
     }
     expect(text, isNot(contains('MENU_EXCLUDED')));
     expect(text, isNot(contains('ACTIVE_EXCLUDED')));

@@ -30,9 +30,10 @@ void main() {
       loader.addFont(
           Future.value(ByteData.sublistView(regular.readAsBytesSync())));
       final bold = File('assets/fonts/$family-Bold.ttf');
-      if (bold.existsSync())
+      if (bold.existsSync()) {
         loader.addFont(
             Future.value(ByteData.sublistView(bold.readAsBytesSync())));
+      }
       await loader.load();
     }
     const icons = String.fromEnvironment('MATERIAL_ICONS_FONT');
@@ -106,9 +107,10 @@ void main() {
               final start = label.indexOf(word);
               final boxes = paragraph.getBoxesForSelection(TextSelection(
                   baseOffset: start, extentOffset: start + word.length));
-              if (boxes.length != 1)
+              if (boxes.length != 1) {
                 failures.add(
                     '$reference: $word split across ${boxes.length} boxes');
+              }
             }
           }
           final openRect = tester.getRect(open);
@@ -118,8 +120,9 @@ void main() {
             if (rect.left < viewport.left + 16 ||
                 rect.right > viewport.right - 16 ||
                 rect.top < viewport.top - .5 ||
-                rect.bottom > viewport.bottom + .5)
+                rect.bottom > viewport.bottom + .5) {
               failures.add('$reference: action outside padded viewport: $rect');
+            }
           }
           if (scale == 1) {
             expect(openRect.center.dy, closeTo(tafsirRect.center.dy, .5));

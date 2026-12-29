@@ -60,7 +60,7 @@ void main() {
       '/riyad-alsalihin',
       '/islamic-mutoon'
     ]) {
-      expect(RegExp("path: ['\"]" + path + "['\"]").hasMatch(router), isFalse);
+      expect(RegExp("path: ['\"]$path['\"]").hasMatch(router), isFalse);
     }
     expect(
         File('lib/features/library/islamic_library_screen.dart')

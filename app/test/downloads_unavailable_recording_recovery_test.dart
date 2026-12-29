@@ -37,11 +37,12 @@ void main() {
           .load();
     }
     final iconPath = Platform.environment['MATERIAL_ICONS_FONT'];
-    if (iconPath != null)
+    if (iconPath != null) {
       await (FontLoader('MaterialIcons')
             ..addFont(Future.value(
                 ByteData.sublistView(File(iconPath).readAsBytesSync()))))
           .load();
+    }
     await tester.runAsync(() async {
       await AudioDownloadService.instance.init();
       await StoriesService.instance.init(forceReload: true);

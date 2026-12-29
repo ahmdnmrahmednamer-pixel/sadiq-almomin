@@ -17,7 +17,7 @@ void main() {
       home: Scaffold(
         body: Column(children: [
           const TextButton(onPressed: null, child: Text('before')),
-          Focus(debugLabel: 'before', child: const SizedBox(width: 10, height: 10)),
+          const Focus(debugLabel: 'before', child: SizedBox(width: 10, height: 10)),
           AyahKeyboardFocus(
             segmentLengths: lengths,
             onOpen: opened.add,
