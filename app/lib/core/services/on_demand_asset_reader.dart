@@ -11,7 +11,7 @@ import 'package:path_provider/path_provider.dart';
 /// the device, so later reads work without a network connection.
 class OnDemandAssetReader {
   OnDemandAssetReader({Dio? dio, Future<Directory> Function()? cacheDirectory})
-      : _dio = dio ?? Dio(),
+      : _dio = dio ?? _defaultDio(),
         _cacheDirectory = cacheDirectory ?? _defaultCacheDirectory;
 
   /// The revision the downloadable assets are read from. Pinned so the bytes
@@ -25,6 +25,15 @@ class OnDemandAssetReader {
   final Dio _dio;
   final Future<Directory> Function() _cacheDirectory;
   final Map<String, Future<String>> _inFlight = <String, Future<String>>{};
+
+  /// The download is a one-off fetch of a bundled asset. Without timeouts a
+  /// stalled connection leaves [readString] waiting forever and the screen that
+  /// asked for the asset never settles, so the request fails in a bounded time
+  /// and the next read retries.
+  static Dio _defaultDio() => Dio(BaseOptions(
+        connectTimeout: const Duration(seconds: 15),
+        receiveTimeout: const Duration(seconds: 30),
+      ));
 
   static Future<Directory> _defaultCacheDirectory() async {
     final base = await getApplicationSupportDirectory();
