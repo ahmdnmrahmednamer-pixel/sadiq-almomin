@@ -182,7 +182,9 @@ class _GharibQuranScreenState extends State<GharibQuranScreen>
                                               ? AppColors.primaryGreen
                                               : Colors.grey,
                                         ),
-                                        tooltip: 'تم إتقان المفردة',
+                                        tooltip: isMastered
+                                            ? 'إلغاء وسم المفردة كمتقنة'
+                                            : 'وسم المفردة كمتقنة',
                                         onPressed: () =>
                                             service.toggleMastered(w.id),
                                       ),

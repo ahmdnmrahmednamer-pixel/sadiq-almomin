@@ -390,7 +390,9 @@ class _ProphetStoryPlayerSheetState extends State<ProphetStoryPlayerSheet> {
                                   ? AppColors.accentGold
                                   : null,
                             ),
-                            tooltip: 'مؤقت النوم',
+                            tooltip: _sleepTimerMinutes != null
+                                ? 'مؤقت النوم: $_sleepTimerMinutes دقيقة (مفعّل)'
+                                : 'مؤقت النوم (غير مفعّل)',
                             onPressed: _showSleepTimerDialog,
                           ),
                           IconButton(

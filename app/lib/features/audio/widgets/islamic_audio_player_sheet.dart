@@ -245,7 +245,14 @@ class _IslamicAudioPlayerSheetState extends State<IslamicAudioPlayerSheet> {
                         Row(
                           children: [
                             // Play/Pause Action Button
-                            GestureDetector(
+                            Semantics(
+                              button: true,
+                              label: isCurrentlyPlaying
+                                  ? 'إيقاف ${track.title}'
+                                  : 'تشغيل ${track.title}',
+                              onTap: () => _audioService.playTrack(track),
+                              excludeSemantics: true,
+                              child: GestureDetector(
                               onTap: () => _audioService.playTrack(track),
                               child: Container(
                                 width: 48,
@@ -275,6 +282,7 @@ class _IslamicAudioPlayerSheetState extends State<IslamicAudioPlayerSheet> {
                                     size: 28,
                                   ),
                                 ),
+                              ),
                               ),
                             ),
                             const SizedBox(width: 14),
